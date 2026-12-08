@@ -1,0 +1,142 @@
+$ErrorActionPreference = 'Stop'
+
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$logRoot = Join-Path $env:RUNNER_TEMP 'riboreg-ci-services'
+New-Item -ItemType Directory -Force -Path $logRoot | Out-Null
+
+$serviceProcesses = [System.Collections.Generic.List[System.Diagnostics.Process]]::new()
+$services = @{}
+$testSucceeded = $false
+
+function Start-CiService {
+    param(
+        [Parameter(Mandatory)] [string] $Name,
+        [Parameter(Mandatory)] [string] $FilePath,
+        [Parameter(Mandatory)] [string[]] $ArgumentList,
+        [Parameter(Mandatory)] [string] $WorkingDirectory
+    )
+
+    $stdout = Join-Path $logRoot "$Name.stdout.log"
+    $stderr = Join-Path $logRoot "$Name.stderr.log"
+    $process = Start-Process -FilePath $FilePath -ArgumentList $ArgumentList `
+        -WorkingDirectory $WorkingDirectory -WindowStyle Hidden -PassThru `
+        -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    $serviceProcesses.Add($process)
+    $services[$Name] = @{
+        Process = $process
+        Stdout = $stdout
+        Stderr = $stderr
+    }
+    Write-Host "Started $Name (PID $($process.Id)); logs: $stdout ; $stderr"
+}
+
+function Assert-CiServiceRunning {
+    param([Parameter(Mandatory)] [string] $Name)
+
+    $process = $services[$Name].Process
+    $process.Refresh()
+    if ($process.HasExited) {
+        throw "$Name exited before Playwright completed (PID $($process.Id), exit code $($process.ExitCode))."
+    }
+}
+
+function Test-HttpReady {
+    param([Parameter(Mandatory)] [string] $Uri)
+
+    try {
+        $response = Invoke-WebRequest -Uri $Uri -TimeoutSec 3
+        return $response.StatusCode -eq 200
+    } catch {
+        return $false
+    }
+}
+
+function Write-CiServiceLogs {
+    foreach ($name in @('api', 'worker', 'web')) {
+        if (-not $services.ContainsKey($name)) { continue }
+        foreach ($stream in @('Stdout', 'Stderr')) {
+            $path = $services[$name][$stream]
+            Write-Host "--- $name $stream ($path) ---"
+            if (Test-Path -LiteralPath $path) {
+                $log = Get-Content -LiteralPath $path -Tail 200 -ErrorAction SilentlyContinue
+                if ($log) { $log } else { Write-Host '<empty>' }
+            } else {
+                Write-Host '<log file was not created>'
+            }
+        }
+    }
+}
+
+Push-Location $repoRoot
+try {
+    $occupied = Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |
+        Where-Object { $_.LocalPort -in @(8000, 5173) }
+    if ($occupied) {
+        $listeners = $occupied | ForEach-Object { "port $($_.LocalPort), PID $($_.OwningProcess)" }
+        throw "CI smoke-test ports are already occupied: $($listeners -join '; ')"
+    }
+
+    Start-CiService -Name 'api' -FilePath 'python' -ArgumentList @(
+        '-m', 'uvicorn', 'riboreg_api.main:app', '--app-dir', 'apps/api/src',
+        '--host', '127.0.0.1', '--port', '8000'
+    ) -WorkingDirectory $repoRoot
+    Start-CiService -Name 'worker' -FilePath 'python' -ArgumentList @(
+        '-m', 'riboreg_worker.main'
+    ) -WorkingDirectory $repoRoot
+    Start-CiService -Name 'web' -FilePath 'node' -ArgumentList @(
+        'node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5173', '--strictPort'
+    ) -WorkingDirectory (Join-Path $repoRoot 'apps/web')
+
+    $apiUri = 'http://127.0.0.1:8000/openapi.json'
+    $webUri = $env:RIBOREG_WEB_URL
+    $deadline = [DateTime]::UtcNow.AddSeconds(60)
+    $ready = $false
+    while ([DateTime]::UtcNow -lt $deadline) {
+        foreach ($name in @('api', 'worker', 'web')) { Assert-CiServiceRunning -Name $name }
+        if ((Test-HttpReady -Uri $apiUri) -and (Test-HttpReady -Uri $webUri)) {
+            $ready = $true
+            break
+        }
+        Start-Sleep -Milliseconds 500
+    }
+    if (-not $ready) { throw 'API and Web did not both return HTTP 200 before the readiness deadline.' }
+
+    # Recheck process liveness and both endpoints immediately before browser launch.
+    foreach ($name in @('api', 'worker', 'web')) { Assert-CiServiceRunning -Name $name }
+    if (-not (Test-HttpReady -Uri $apiUri)) { throw "API readiness check failed immediately before Playwright: $apiUri" }
+    if (-not (Test-HttpReady -Uri $webUri)) { throw "Web readiness check failed immediately before Playwright: $webUri" }
+
+    Write-Host 'Worker process is alive. Inspecting startup logs before browser test.'
+    Write-CiServiceLogs
+
+    & pnpm --filter @riboreg/web exec node ../../tests/e2e/rna-stats-smoke.mjs
+    $playwrightExitCode = $LASTEXITCODE
+    if ($null -eq $playwrightExitCode -or $playwrightExitCode -ne 0) {
+        throw "Playwright RNA statistics smoke test failed with exit code $playwrightExitCode."
+    }
+    foreach ($name in @('api', 'worker', 'web')) { Assert-CiServiceRunning -Name $name }
+    if (-not (Test-HttpReady -Uri $apiUri)) { throw "API stopped responding after Playwright completed: $apiUri" }
+    if (-not (Test-HttpReady -Uri $webUri)) { throw "Web stopped responding after Playwright completed: $webUri" }
+    $testSucceeded = $true
+} catch {
+    Write-Host "CI browser smoke test failed: $_"
+    throw
+} finally {
+    if (-not $testSucceeded) {
+        Write-Host 'Collecting final service logs after failed startup/readiness/browser smoke test.'
+        Write-CiServiceLogs
+    }
+    foreach ($process in $serviceProcesses) {
+        try {
+            $process.Refresh()
+            if (-not $process.HasExited) {
+                Write-Host "Stopping CI-owned process PID $($process.Id)."
+                Stop-Process -Id $process.Id -Force -ErrorAction Stop
+                Wait-Process -Id $process.Id -Timeout 10 -ErrorAction SilentlyContinue
+            }
+        } catch {
+            Write-Warning "Could not stop CI-owned process PID $($process.Id): $_"
+        }
+    }
+    Pop-Location
+}

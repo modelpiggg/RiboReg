@@ -57,33 +57,6 @@ jobs:
       - name: Install Playwright Chromium
         shell: pwsh
         run: pnpm --filter @riboreg/web exec playwright install chromium
-      - name: Start API, Worker and Web for a real browser smoke test
-        id: start-services
+      - name: Run API, Worker, Web and Playwright smoke test in one process scope
         shell: pwsh
-        run: |
-          $api = Start-Process -FilePath python -ArgumentList @('-m','uvicorn','riboreg_api.main:app','--app-dir','apps/api/src','--host','127.0.0.1','--port','8000') -WorkingDirectory $PWD -WindowStyle Hidden -PassThru -RedirectStandardOutput "$env:RUNNER_TEMP\riboreg-api.log" -RedirectStandardError "$env:RUNNER_TEMP\riboreg-api-error.log"
-          $worker = Start-Process -FilePath python -ArgumentList @('-m','riboreg_worker.main') -WorkingDirectory $PWD -WindowStyle Hidden -PassThru -RedirectStandardOutput "$env:RUNNER_TEMP\riboreg-worker.log" -RedirectStandardError "$env:RUNNER_TEMP\riboreg-worker-error.log"
-          $web = Start-Process -FilePath node -ArgumentList @('node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5173') -WorkingDirectory "$PWD\apps\web" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$env:RUNNER_TEMP\riboreg-web.log" -RedirectStandardError "$env:RUNNER_TEMP\riboreg-web-error.log"
-          "RIBOREG_CI_API_PID=$($api.Id)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          "RIBOREG_CI_WORKER_PID=$($worker.Id)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          "RIBOREG_CI_WEB_PID=$($web.Id)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          $ready = $false
-          for ($i = 0; $i -lt 60; $i++) {
-            if ($api.HasExited -or $worker.HasExited -or $web.HasExited) { break }
-            try { Invoke-WebRequest -Uri 'http://127.0.0.1:8000/openapi.json' -TimeoutSec 2 | Out-Null; Invoke-WebRequest -Uri $env:RIBOREG_WEB_URL -TimeoutSec 2 | Out-Null; $ready = $true; break } catch { Start-Sleep -Seconds 1 }
-          }
-          if (-not $ready) { Get-Content "$env:RUNNER_TEMP\riboreg-api-error.log" -ErrorAction SilentlyContinue; Get-Content "$env:RUNNER_TEMP\riboreg-worker-error.log" -ErrorAction SilentlyContinue; Get-Content "$env:RUNNER_TEMP\riboreg-web-error.log" -ErrorAction SilentlyContinue; throw 'API, Worker, and Web did not become ready.' }
-      - name: Verify a real RNA statistics task in Playwright
-        shell: pwsh
-        run: pnpm --filter @riboreg/web exec node ../../tests/e2e/rna-stats-smoke.mjs
-      - name: Stop only this job's service processes
-        if: always()
-        shell: pwsh
-        run: |
-          foreach ($name in @('RIBOREG_CI_WEB_PID','RIBOREG_CI_WORKER_PID','RIBOREG_CI_API_PID')) {
-            $raw = [Environment]::GetEnvironmentVariable($name)
-            if ($raw -match '^\d+$') {
-              $process = Get-Process -Id ([int]$raw) -ErrorAction SilentlyContinue
-              if ($process) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
-            }
-          }
+        run: ./scripts/ci-browser-smoke.ps1
