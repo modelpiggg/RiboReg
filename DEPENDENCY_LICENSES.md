@@ -2,7 +2,7 @@
 
 > 按 `pylock.toml` 与 `pnpm-lock.yaml` 的精确版本生成。未在可信精确发行材料中确认的许可一律标记 `NEEDS_REVIEW`；本清单不构成法律意见。
 
-- Python：38 个锁定项；本机已安装环境与锁定版本完全匹配 33 项。公开来源核实后，当前表中仍有 Python 传递依赖需要复核。
+- Python：38 个锁定项；本机已安装环境中 36 项与锁定版本匹配。公开来源核实后，当前表中仍有 Python 传递依赖需要复核。
 - npm：378 个锁定项（包含 pnpm lock 中的 package-manager 组件）。
 - 本次从精确上游版本材料核实的关键 npm 组件：8 项；其他未知许可证未猜测。
 - 项目自有代码采用 Apache-2.0；该许可不覆盖第三方依赖或数据。
@@ -14,7 +14,7 @@
 | 仓库直接包含的第三方代码/资源 | 当前未发现复制进仓库的第三方源代码或字体；Mol*、React、Three.js、ViennaRNA 等均通过包管理器安装。内置 `rna-hairpin-demo.pdb` 是 RiboReg 人工构造的演示坐标，不是上游实验数据。 | 重新核对所有 130 个候选文件；不要把 `node_modules`、`dist` 或数据文件加入仓库。 |
 | 浏览器运行依赖 | pnpm 锁定的 `react`、`react-dom`、`molstar`、`three`。生产 Vite build 会将其代码打入前端构建产物；当前仓库不提交 `dist/`。 | 若未来发布构建包/容器，需为实际产物生成 SBOM 并保留相应许可/NOTICE。 |
 | 用户本地安装的 Python 运行依赖 | `fastapi`、`uvicorn`、`sqlalchemy`、`alembic`、`pydantic-settings`、`ViennaRNA`、`biopython`、`gemmi`。 | 本项目不把这些 wheel/binary 放进源码仓库；安装器会从配置的软件包源获取。ViennaRNA 特殊条款仍需按部署/组合分发模式判断。 |
-| 仅开发/测试依赖 | Python `pytest`、`httpx2`；npm `typescript`、`vite`、`vitest`、`@vitejs/plugin-react`、`playwright` 及其传递依赖。 | 不随源码以二进制形式分发；CI 会按锁文件安装。具体每个锁定项见下方两张全量版本表。 |
+| 仅开发/测试依赖 | Python `pytest`、标准 `httpx`；npm `typescript`、`vite`、`vitest`、`@vitejs/plugin-react`、`playwright` 及其传递依赖。 | 不随源码以二进制形式分发；CI 会按锁文件安装。具体每个锁定项见下方两张全量版本表。 |
 | 外部数据 | ENCODE eCLIP、CISBP-RNA PWM、用户 PDB/mmCIF。 | 均不随仓库分发；用户自行从官方来源获取或使用合法自有文件。项目 Apache-2.0 不改变数据授权。 |
 
 上述为按当前 `package.json`、`pyproject.toml` 和锁文件的安装/打包方式分类，不代表所有传递依赖许可已经逐包审查。`NEEDS_REVIEW` 项仍须保留并关闭；此文件不能替代法律意见。
@@ -28,14 +28,15 @@
 | `annotated-types` | `0.8.0` | `MIT` | [PyPI 0.8.0](https://pypi.org/project/annotated-types/0.8.0/) | 保留发行包版权/许可文本 |
 | `anyio` | `4.16.0` | `MIT` | [PyPI 4.16.0](https://pypi.org/project/anyio/4.16.0/) | 保留发行包版权/许可文本 |
 | `biopython` | `1.88` | `Biopython License Agreement` | [官方许可说明](https://biopython.org/docs/latest/Tutorial/chapter_introduction.html#how-is-biopython-licensed) | 官方说明部分文件另有 BSD-3-Clause 双许可；本项目通过包管理器安装，未复制其源码；若以后捆绑发行，必须审查 wheel 内逐文件许可和随包文本 |
+| `certifi` | `2026.11.20` | `MPL-2.0` | [PyPI 2026.11.20](https://pypi.org/project/certifi/2026.11.20/) | 保留发行包 LICENSE；MPL 条款适用于其覆盖文件 |
 | `click` | `8.5.1` | `BSD-3-Clause` | [PyPI 8.5.1](https://pypi.org/project/click/8.5.1/) | 保留发行包版权/许可文本 |
 | `colorama` | `0.4.6` | `NEEDS_REVIEW` | [PyPI 0.4.6](https://pypi.org/project/colorama/0.4.6/) | 检查随包 COPYING/LICENSE 和额外 NOTICE |
 | `fastapi` | `0.165.0` | `MIT` | [PyPI 0.165.0](https://pypi.org/project/fastapi/0.165.0/) | 保留发行包版权/许可文本 |
 | `gemmi` | `0.7.5` | `MPL-2.0` | [Gemmi 0.7.5 官方文档](https://gemmi.readthedocs.io/en/stable/program.html) | 项目未复制 Gemmi 源码；若修改并再分发 MPL 覆盖文件，应按文件级义务提供源码和许可文本 |
 | `h11` | `0.16.0` | `MIT` | [PyPI 0.16.0](https://pypi.org/project/h11/0.16.0/) | 保留发行包版权/许可文本 |
-| `httpcore2` | `2.17.0` | `NEEDS_REVIEW` | [PyPI 2.17.0](https://pypi.org/project/httpcore2/2.17.0/) | 检查随包 COPYING/LICENSE 和额外 NOTICE |
+| `httpcore` | `1.0.9` | `BSD-3-Clause` | [PyPI 1.0.9](https://pypi.org/project/httpcore/1.0.9/) | 保留发行包版权/许可文本 |
 | `httptools` | `0.9.0` | `MIT` | [PyPI 0.9.0](https://pypi.org/project/httptools/0.9.0/) | 保留发行包版权/许可文本 |
-| `httpx2` | `2.17.0` | `NEEDS_REVIEW` | [PyPI 2.17.0](https://pypi.org/project/httpx2/2.17.0/) | 检查随包 COPYING/LICENSE 和额外 NOTICE |
+| `httpx` | `0.29.0` | `BSD-3-Clause` | [PyPI 0.29.0](https://pypi.org/project/httpx/0.29.0/) | 保留发行包版权/许可文本 |
 | `idna` | `3.20` | `BSD-3-Clause` | [PyPI 3.20](https://pypi.org/project/idna/3.20/) | 保留发行包版权/许可文本 |
 | `iniconfig` | `2.3.1` | `MIT` | [PyPI 2.3.1](https://pypi.org/project/iniconfig/2.3.1/) | 保留发行包版权/许可文本 |
 | `mako` | `1.4.3` | `MIT` | [PyPI 1.4.3](https://pypi.org/project/mako/1.4.3/) | 保留发行包版权/许可文本 |
@@ -54,7 +55,6 @@
 | `setuptools` | `84.2.1` | `MIT` | [PyPI 84.2.1](https://pypi.org/project/setuptools/84.2.1/) | 保留发行包版权/许可文本 |
 | `sqlalchemy` | `2.1.9` | `MIT` | [PyPI 2.1.9](https://pypi.org/project/sqlalchemy/2.1.9/) | 保留发行包版权/许可文本 |
 | `starlette` | `1.10.0` | `BSD-3-Clause` | [PyPI 1.10.0](https://pypi.org/project/starlette/1.10.0/) | 保留发行包版权/许可文本 |
-| `truststore` | `0.10.5` | `NEEDS_REVIEW` | [PyPI 0.10.5](https://pypi.org/project/truststore/0.10.5/) | 检查随包 COPYING/LICENSE 和额外 NOTICE |
 | `typing-extensions` | `4.16.0` | `PSF-2.0` | [PyPI 4.16.0](https://pypi.org/project/typing-extensions/4.16.0/) | 保留发行包版权/许可文本 |
 | `typing-inspection` | `0.4.5` | `MIT` | [PyPI 0.4.5](https://pypi.org/project/typing-inspection/0.4.5/) | 保留发行包版权/许可文本 |
 | `uvicorn` | `0.55.0` | `BSD-3-Clause` | [PyPI 0.55.0](https://pypi.org/project/uvicorn/0.55.0/) | 保留发行包版权/许可文本 |

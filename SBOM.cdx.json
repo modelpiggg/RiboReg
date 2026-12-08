@@ -134,6 +134,27 @@
     },
     {
       "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/certifi/2026.11.20/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "click",
       "version": "8.5.1",
       "purl": "pkg:pypi/click@8.5.1",
@@ -234,17 +255,22 @@
     },
     {
       "type": "library",
-      "name": "httpcore2",
-      "version": "2.17.0",
-      "purl": "pkg:pypi/httpcore2@2.17.0",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-metadata"
         },
         {
           "name": "riboreg:license-source",
-          "value": "https://pypi.org/project/httpcore2/2.17.0/"
+          "value": "https://pypi.org/project/httpcore/1.0.9/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -271,17 +297,22 @@
     },
     {
       "type": "library",
-      "name": "httpx2",
-      "version": "2.17.0",
-      "purl": "pkg:pypi/httpx2@2.17.0",
+      "name": "httpx",
+      "version": "0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0",
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-metadata"
         },
         {
           "name": "riboreg:license-source",
-          "value": "https://pypi.org/project/httpx2/2.17.0/"
+          "value": "https://pypi.org/project/httpx/0.29.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -645,22 +676,6 @@
       "licenses": [
         {
           "expression": "BSD-3-Clause"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "truststore",
-      "version": "0.10.5",
-      "purl": "pkg:pypi/truststore@0.10.5",
-      "properties": [
-        {
-          "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
-        },
-        {
-          "name": "riboreg:license-source",
-          "value": "https://pypi.org/project/truststore/0.10.5/"
         }
       ]
     },

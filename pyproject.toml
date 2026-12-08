@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9", "httpx2>=2.17,<3"]
+dev = ["pytest>=8,<9", "httpx>=0.28,<0.30"]
 
 [tool.setuptools.packages.find]
 where = [
