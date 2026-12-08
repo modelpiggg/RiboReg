@@ -1,6 +1,8 @@
 packages:
   - apps/*
-onlyBuiltDependencies:
-  - esbuild
-ignoredBuiltDependencies:
-  - '@scarf/scarf'
+
+# Vite requires esbuild's platform-specific install step.
+# @scarf/scarf is pulled by swagger-ui-dist only for install telemetry; RiboReg does not use that telemetry.
+allowBuilds:
+  esbuild: true
+  '@scarf/scarf': false
