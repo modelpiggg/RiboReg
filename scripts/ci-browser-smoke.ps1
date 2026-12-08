@@ -6,7 +6,10 @@ New-Item -ItemType Directory -Force -Path $logRoot | Out-Null
 
 $serviceProcesses = [System.Collections.Generic.List[System.Diagnostics.Process]]::new()
 $services = @{}
-$testSucceeded = $false
+$testFailures = [System.Collections.Generic.List[string]]::new()
+$smokeResults = [System.Collections.Generic.List[object]]::new()
+$scriptFailed = $false
+$scriptFailure = $null
 
 function Start-CiService {
     param(
@@ -109,20 +112,55 @@ try {
     Write-Host 'Worker process is alive. Inspecting startup logs before browser test.'
     Write-CiServiceLogs
 
-    & pnpm --filter @riboreg/web exec node ../../tests/e2e/rna-stats-smoke.mjs
-    $playwrightExitCode = $LASTEXITCODE
-    if ($null -eq $playwrightExitCode -or $playwrightExitCode -ne 0) {
-        throw "Playwright RNA statistics smoke test failed with exit code $playwrightExitCode."
+    $env:RIBOREG_E2E_ARTIFACT_DIR = $logRoot
+    $smokeTests = @(
+        @{ Name = 'RNA statistics regression smoke'; Script = '../../tests/e2e/rna-stats-smoke.mjs' },
+        @{ Name = 'Seven-module comprehensive smoke'; Script = '../../tests/e2e/seven-module-smoke.mjs' }
+    )
+    foreach ($smoke in $smokeTests) {
+        Write-Host "Starting $($smoke.Name)."
+        & pnpm --filter @riboreg/web exec node $smoke.Script
+        $playwrightExitCode = $LASTEXITCODE
+        $smokeResults.Add([ordered]@{
+            name = $smoke.Name
+            script = $smoke.Script
+            exit_code = $playwrightExitCode
+            status = if ($null -eq $playwrightExitCode -or $playwrightExitCode -ne 0) { 'FAILED' } else { 'PASSED' }
+        })
+        if ($null -eq $playwrightExitCode -or $playwrightExitCode -ne 0) {
+            $testFailures.Add("$($smoke.Name) failed with exit code $playwrightExitCode")
+            Write-Host "FAILED: $($smoke.Name); continuing to collect independent smoke evidence if services remain healthy."
+        } else {
+            Write-Host "PASSED: $($smoke.Name)"
+        }
+
+        foreach ($name in @('api', 'worker', 'web')) {
+            try { Assert-CiServiceRunning -Name $name }
+            catch {
+                $testFailures.Add("$name became unavailable after $($smoke.Name): $_")
+                throw
+            }
+        }
+        if (-not (Test-HttpReady -Uri $apiUri)) { $testFailures.Add("API did not respond after $($smoke.Name): $apiUri"); throw $testFailures[-1] }
+        if (-not (Test-HttpReady -Uri $webUri)) { $testFailures.Add("Web did not respond after $($smoke.Name): $webUri"); throw $testFailures[-1] }
     }
-    foreach ($name in @('api', 'worker', 'web')) { Assert-CiServiceRunning -Name $name }
-    if (-not (Test-HttpReady -Uri $apiUri)) { throw "API stopped responding after Playwright completed: $apiUri" }
-    if (-not (Test-HttpReady -Uri $webUri)) { throw "Web stopped responding after Playwright completed: $webUri" }
-    $testSucceeded = $true
+    if ($testFailures.Count -gt 0) {
+        throw "Browser smoke suite failed: $($testFailures -join '; ')"
+    }
 } catch {
+    $scriptFailed = $true
+    $scriptFailure = $_.Exception.Message
     Write-Host "CI browser smoke test failed: $_"
     throw
 } finally {
-    if (-not $testSucceeded) {
+    Remove-Item Env:RIBOREG_E2E_ARTIFACT_DIR -ErrorAction SilentlyContinue
+    $suiteStatus = if ($scriptFailed -or $testFailures.Count -gt 0) { 'FAILED' } else { 'PASSED' }
+    [ordered]@{
+        suite_status = $suiteStatus
+        smoke_tests = @($smokeResults)
+        setup_or_suite_error = $scriptFailure
+    } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $logRoot 'smoke-suite-results.json') -Encoding utf8
+    if ($scriptFailed) {
         Write-Host 'Collecting final service logs after failed startup/readiness/browser smoke test.'
         Write-CiServiceLogs
     }

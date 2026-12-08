@@ -1,6 +1,6 @@
 # GitHub 首发文件白名单（候选）
 
-候选文件数：131。清单由当前 Git 可见且未被 `.gitignore` 排除的文件生成。仅含自有源码、必要配置、测试、文档及明确标记的合成示例；不含运行时数据。
+候选文件数：132。清单由当前 Git 可见且未被 `.gitignore` 排除的文件生成。仅含自有源码、必要配置、测试、文档及明确标记的合成示例；不含运行时数据。
 
 ## 文件清单
 
@@ -124,6 +124,7 @@
 - `tests/bioinformatics/test_snv.py`
 - `tests/bioinformatics/test_structure_mapping.py`
 - `tests/e2e/rna-stats-smoke.mjs`
+- `tests/e2e/seven-module-smoke.mjs`
 - `tests/integration/README.md`
 - `tests/integration/test_encode_file_staging.py`
 - `tests/integration/test_rbp_evidence_store.py`

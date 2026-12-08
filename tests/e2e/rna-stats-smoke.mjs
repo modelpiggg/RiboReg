@@ -1,14 +1,21 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const require = createRequire(resolve(process.cwd(), 'package.json'));
 const { chromium } = require('playwright');
 const baseUrl = process.env.RIBOREG_WEB_URL ?? 'http://127.0.0.1:5173';
+const artifactDir = process.env.RIBOREG_E2E_ARTIFACT_DIR ?? resolve(process.cwd(), '../../runtime-data/e2e');
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext();
 const page = await context.newPage();
 const errors = [];
+const summary = {
+  passed: false,
+  input_classification: 'synthetic functional test; not experimental data',
+  browser_errors: errors,
+};
 page.on('pageerror', (error) => errors.push(error.message));
 
 try {
@@ -26,6 +33,7 @@ try {
   assert.equal(response.status(), 202, 'analysis task is accepted by the API');
   const created = await response.json();
   assert.ok(created.task_id, 'API response contains the real task_id');
+  summary.task_id = created.task_id;
 
   const api = context.request;
   let task;
@@ -58,17 +66,24 @@ try {
   assert.match(afterRefresh, /9\s*nt/i);
   assert.match(afterRefresh, /66\.7/);
   assert.equal(errors.length, 0, `browser runtime errors: ${errors.join('; ')}`);
-
-  console.log(JSON.stringify({
+  Object.assign(summary, {
     passed: true,
-    input_classification: 'synthetic functional test; not experimental data',
-    task_id: created.task_id,
     status: task.status,
     result_persisted: Boolean(task.result),
     result_visible_before_refresh: true,
     result_reopened_after_refresh: true,
-    page_errors: errors,
-  }, null, 2));
+  });
+  await mkdir(artifactDir, { recursive: true });
+  await writeFile(resolve(artifactDir, 'rna-stats-results.json'), JSON.stringify(summary, null, 2));
+  console.log(JSON.stringify(summary, null, 2));
+} catch (error) {
+  summary.error = error instanceof Error ? error.stack ?? error.message : String(error);
+  summary.passed = false;
+  await mkdir(artifactDir, { recursive: true });
+  await page.screenshot({ path: resolve(artifactDir, 'rna-stats-failure.png'), fullPage: true }).catch(() => undefined);
+  await writeFile(resolve(artifactDir, 'rna-stats-results.json'), JSON.stringify(summary, null, 2));
+  console.error(JSON.stringify(summary, null, 2));
+  process.exitCode = 1;
 } finally {
   await context.close();
   await browser.close();

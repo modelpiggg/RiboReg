@@ -60,3 +60,11 @@ jobs:
       - name: Run API, Worker, Web and Playwright smoke test in one process scope
         shell: pwsh
         run: ./scripts/ci-browser-smoke.ps1
+      - name: Upload browser test evidence and service logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-smoke-evidence
+          path: ${{ runner.temp }}\riboreg-ci-services\
+          if-no-files-found: warn
+          retention-days: 7
