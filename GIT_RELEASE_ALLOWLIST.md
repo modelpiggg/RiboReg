@@ -1,6 +1,6 @@
 # GitHub 首发文件白名单（候选）
 
-候选文件数：%d。清单由当前 Git 可见且未被 `.gitignore` 排除的文件生成。仅含自有源码、必要配置、测试、文档及明确标记的合成示例；不含运行时数据。
+候选文件数：131。清单由当前 Git 可见且未被 `.gitignore` 排除的文件生成。仅含自有源码、必要配置、测试、文档及明确标记的合成示例；不含运行时数据。
 
 ## 文件清单
 
@@ -100,6 +100,7 @@
 - `scripts/backup_sqlite.py`
 - `scripts/backup_workspace.py`
 - `scripts/check.ps1`
+- `scripts/ci-browser-smoke.ps1`
 - `scripts/cleanup_workspaces.py`
 - `scripts/database.py`
 - `scripts/fetch_encode_eclip.py`
