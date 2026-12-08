@@ -1,0 +1,6884 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:4bfaf26a-85cd-4a0a-8596-52112e4f98a3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T00:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "RiboReg",
+      "version": "0.1.0-alpha.1",
+      "properties": [
+        {
+          "name": "riboreg:license-status",
+          "value": "Apache-2.0 declared for RiboReg-owned code; external dependencies and data remain separately licensed"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "alembic",
+      "version": "1.20.1",
+      "purl": "pkg:pypi/alembic@1.20.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/alembic/1.20.1/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/annotated-doc/0.0.7/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/annotated-types/0.8.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/anyio/4.16.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "biopython",
+      "version": "1.88",
+      "purl": "pkg:pypi/biopython@1.88",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "official 1.88 license statement reviewed; exact wheel file-level contents not reviewed because not redistributed"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/biopython/1.88/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Biopython License Agreement; some files also BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/click/8.5.1/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/colorama/0.4.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.165.0",
+      "purl": "pkg:pypi/fastapi@0.165.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/fastapi/0.165.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gemmi",
+      "version": "0.7.5",
+      "purl": "pkg:pypi/gemmi@0.7.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/gemmi/0.7.5/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/h11/0.16.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.17.0",
+      "purl": "pkg:pypi/httpcore2@2.17.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/httpcore2/2.17.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httptools",
+      "version": "0.9.0",
+      "purl": "pkg:pypi/httptools@0.9.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/httptools/0.9.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.17.0",
+      "purl": "pkg:pypi/httpx2@2.17.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/httpx2/2.17.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.20",
+      "purl": "pkg:pypi/idna@3.20",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/idna/3.20/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/iniconfig/2.3.1/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mako",
+      "version": "1.4.3",
+      "purl": "pkg:pypi/mako@1.4.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/mako/1.4.3/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/markupsafe/3.0.4/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.4.6",
+      "purl": "pkg:pypi/numpy@2.4.6",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/numpy/2.4.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/opentelemetry-api/1.45.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/packaging/26.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/pluggy/1.7.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/pydantic/2.14.4/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/pydantic-core/2.50.5/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic-settings",
+      "version": "2.16.3",
+      "purl": "pkg:pypi/pydantic-settings@2.16.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/pydantic-settings/2.16.3/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/pygments/2.21.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "8.4.2",
+      "purl": "pkg:pypi/pytest@8.4.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/pytest/8.4.2/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/python-dotenv/1.2.4/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/pyyaml/6.0.4/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "purl": "pkg:pypi/setuptools@84.2.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/setuptools/84.2.1/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sqlalchemy",
+      "version": "2.1.9",
+      "purl": "pkg:pypi/sqlalchemy@2.1.9",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/sqlalchemy/2.1.9/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/starlette/1.10.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/truststore/0.10.5/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/typing-extensions/4.16.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/typing-inspection/0.4.5/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "purl": "pkg:pypi/uvicorn@0.55.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/uvicorn/0.55.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "viennarna",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/viennarna@2.8.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "exact v2.8.0 COPYING reviewed; distribution/combined-product terms need maintainer assessment"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://github.com/ViennaRNA/ViennaRNA/blob/v2.8.0/COPYING"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "ViennaRNA v2.8.0 COPYING (custom terms; no SPDX identifier)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/watchfiles@1.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/watchfiles/1.3.0/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "websockets",
+      "version": "17.4",
+      "purl": "pkg:pypi/websockets@17.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://pypi.org/project/websockets/17.4/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@dimforge/rapier3d-compat",
+      "version": "0.12.0",
+      "purl": "pkg:npm/%40dimforge/rapier3d-compat@0.12.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@dimforge/rapier3d-compat/0.12.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/aix-ppc64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/aix-ppc64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/android-arm",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/android-arm@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/android-arm/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/android-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/android-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/android-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/android-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/android-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/android-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/darwin-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/darwin-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/darwin-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/darwin-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/freebsd-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/freebsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/freebsd-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-arm",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-arm@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-arm/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-ia32@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-ia32/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-loong64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-loong64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-mips64el@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-mips64el/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-ppc64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-ppc64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-riscv64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-riscv64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-s390x@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-s390x/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/linux-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/linux-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/netbsd-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/netbsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/netbsd-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/openbsd-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/openbsd-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/openbsd-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/openharmony-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/sunos-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/sunos-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/win32-arm64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/win32-arm64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/win32-ia32@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/win32-ia32/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "purl": "pkg:npm/%40esbuild/win32-x64@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@esbuild/win32-x64/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "purl": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/1.6.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@oxc-project/types",
+      "version": "0.160.0",
+      "purl": "pkg:npm/%40oxc-project/types@0.160.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@oxc-project/types/0.160.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.android-arm64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.android-arm64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.android-arm64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.android-x64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.android-x64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.android-x64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.darwin-arm64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.darwin-arm64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.darwin-arm64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.darwin-x64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.darwin-x64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.darwin-x64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.freebsd-x64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.freebsd-x64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.freebsd-x64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-arm64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-arm64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-arm64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-arm64-musl",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-arm64-musl@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-arm64-musl/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-loong64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-loong64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-loong64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-ppc64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-ppc64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-ppc64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-riscv64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-riscv64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-riscv64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-s390x",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-s390x@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-s390x/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-x64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-x64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-x64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.linux-x64-musl",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.linux-x64-musl@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.linux-x64-musl/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.netbsd-x64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.netbsd-x64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.netbsd-x64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.win32-arm64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.win32-arm64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.win32-arm64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@pnpm/exe.win32-x64",
+      "version": "12.25.1",
+      "purl": "pkg:npm/%40pnpm/exe.win32-x64@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@pnpm/exe.win32-x64/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-android-arm64/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.3.4",
+      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.1",
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rolldown/pluginutils/1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-android-arm-eabi",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-android-arm-eabi@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-android-arm64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-android-arm64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-android-arm64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-android-x64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-android-x64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-android-x64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-darwin-arm64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-darwin-arm64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-darwin-x64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-darwin-x64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-freebsd-arm64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-freebsd-arm64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-freebsd-x64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-freebsd-x64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-arm-gnueabihf",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-arm-musleabihf",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-arm64-gnu",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-arm64-musl",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-loong64-gnu",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-loong64-musl",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-ppc64-gnu",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-ppc64-musl",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-riscv64-gnu",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-riscv64-musl",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-s390x-gnu",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-linux-x64-musl",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-linux-x64-musl@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-openbsd-x64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-openbsd-x64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-openharmony-arm64",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-openharmony-arm64@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-win32-arm64-msvc",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-win32-ia32-msvc",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-win32-x64-gnu",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@rollup/rollup-win32-x64-msvc",
+      "version": "4.69.1",
+      "purl": "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@scarf/scarf",
+      "version": "1.4.0",
+      "purl": "pkg:npm/%40scarf/scarf@1.4.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@scarf/scarf/1.4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "purl": "pkg:npm/%40standard-schema/spec@1.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@standard-schema/spec/1.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@tweenjs/tween.js",
+      "version": "23.1.3",
+      "purl": "pkg:npm/%40tweenjs/tween.js@23.1.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@tweenjs/tween.js/23.1.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/argparse",
+      "version": "2.0.17",
+      "purl": "pkg:npm/%40types/argparse@2.0.17",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/argparse/2.0.17"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/benchmark",
+      "version": "2.1.5",
+      "purl": "pkg:npm/%40types/benchmark@2.1.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/benchmark/2.1.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/body-parser",
+      "version": "2.2.0",
+      "purl": "pkg:npm/%40types/body-parser@2.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/body-parser/2.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/chai",
+      "version": "5.2.3",
+      "purl": "pkg:npm/%40types/chai@5.2.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/chai/5.2.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/compression",
+      "version": "1.8.1",
+      "purl": "pkg:npm/%40types/compression@1.8.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/compression/1.8.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/connect",
+      "version": "3.4.38",
+      "purl": "pkg:npm/%40types/connect@3.4.38",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/connect/3.4.38"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/debug",
+      "version": "4.1.13",
+      "purl": "pkg:npm/%40types/debug@4.1.13",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/debug/4.1.13"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/deep-eql",
+      "version": "4.0.2",
+      "purl": "pkg:npm/%40types/deep-eql@4.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/deep-eql/4.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "purl": "pkg:npm/%40types/estree@1.0.11",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/estree/1.0.11"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/estree-jsx",
+      "version": "1.0.5",
+      "purl": "pkg:npm/%40types/estree-jsx@1.0.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/estree-jsx/1.0.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/express",
+      "version": "5.0.6",
+      "purl": "pkg:npm/%40types/express@5.0.6",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/express/5.0.6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/express-serve-static-core",
+      "version": "5.1.3",
+      "purl": "pkg:npm/%40types/express-serve-static-core@5.1.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/express-serve-static-core/5.1.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/hast",
+      "version": "3.0.5",
+      "purl": "pkg:npm/%40types/hast@3.0.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/hast/3.0.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/http-errors",
+      "version": "2.0.5",
+      "purl": "pkg:npm/%40types/http-errors@2.0.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/http-errors/2.0.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/mdast",
+      "version": "4.0.4",
+      "purl": "pkg:npm/%40types/mdast@4.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/mdast/4.0.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/ms",
+      "version": "2.1.0",
+      "purl": "pkg:npm/%40types/ms@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/ms/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/node",
+      "version": "22.20.7",
+      "purl": "pkg:npm/%40types/node@22.20.7",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/node/22.20.7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/qs",
+      "version": "6.15.1",
+      "purl": "pkg:npm/%40types/qs@6.15.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/qs/6.15.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/range-parser",
+      "version": "1.2.7",
+      "purl": "pkg:npm/%40types/range-parser@1.2.7",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/range-parser/1.2.7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/react",
+      "version": "19.2.15",
+      "purl": "pkg:npm/%40types/react@19.2.15",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/react/19.2.15"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/react-dom",
+      "version": "19.2.3",
+      "purl": "pkg:npm/%40types/react-dom@19.2.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/react-dom/19.2.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/send",
+      "version": "1.2.1",
+      "purl": "pkg:npm/%40types/send@1.2.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/send/1.2.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/serve-static",
+      "version": "2.2.0",
+      "purl": "pkg:npm/%40types/serve-static@2.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/serve-static/2.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/stats.js",
+      "version": "0.17.4",
+      "purl": "pkg:npm/%40types/stats.js@0.17.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/stats.js/0.17.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/swagger-ui-dist",
+      "version": "3.30.6",
+      "purl": "pkg:npm/%40types/swagger-ui-dist@3.30.6",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/swagger-ui-dist/3.30.6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/three",
+      "version": "0.187.0",
+      "purl": "pkg:npm/%40types/three@0.187.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/three/0.187.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/unist",
+      "version": "2.0.11",
+      "purl": "pkg:npm/%40types/unist@2.0.11",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/unist/2.0.11"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/unist",
+      "version": "3.0.3",
+      "purl": "pkg:npm/%40types/unist@3.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/unist/3.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@types/webxr",
+      "version": "0.5.24",
+      "purl": "pkg:npm/%40types/webxr@0.5.24",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@types/webxr/0.5.24"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-aix-ppc64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-aix-ppc64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-darwin-arm64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-darwin-arm64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-darwin-x64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-darwin-x64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-freebsd-arm64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-freebsd-arm64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-freebsd-x64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-freebsd-x64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-arm",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-arm@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-arm/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-arm64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-arm64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-loong64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-loong64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-mips64el",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-mips64el@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-mips64el/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-ppc64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-ppc64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-ppc64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-riscv64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-riscv64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-riscv64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-s390x",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-s390x@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-s390x/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-linux-x64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-linux-x64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-linux-x64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-netbsd-arm64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-netbsd-arm64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-netbsd-x64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-netbsd-x64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-netbsd-x64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-openbsd-arm64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-openbsd-arm64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-openbsd-x64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-openbsd-x64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-openbsd-x64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-sunos-x64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-sunos-x64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-sunos-x64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-win32-arm64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-win32-arm64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-win32-arm64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@typescript/typescript-win32-x64",
+      "version": "7.0.2",
+      "purl": "pkg:npm/%40typescript/typescript-win32-x64@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@typescript/typescript-win32-x64/7.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@ungap/structured-clone",
+      "version": "1.4.0",
+      "purl": "pkg:npm/%40ungap/structured-clone@1.4.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@ungap/structured-clone/1.4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitejs/plugin-react",
+      "version": "6.3.0",
+      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitejs/plugin-react/6.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitest/expect",
+      "version": "4.0.18",
+      "purl": "pkg:npm/%40vitest/expect@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitest/expect/4.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitest/mocker",
+      "version": "4.0.18",
+      "purl": "pkg:npm/%40vitest/mocker@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitest/mocker/4.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitest/pretty-format",
+      "version": "4.0.18",
+      "purl": "pkg:npm/%40vitest/pretty-format@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitest/pretty-format/4.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitest/runner",
+      "version": "4.0.18",
+      "purl": "pkg:npm/%40vitest/runner@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitest/runner/4.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitest/snapshot",
+      "version": "4.0.18",
+      "purl": "pkg:npm/%40vitest/snapshot@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitest/snapshot/4.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitest/spy",
+      "version": "4.0.18",
+      "purl": "pkg:npm/%40vitest/spy@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitest/spy/4.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@vitest/utils",
+      "version": "4.0.18",
+      "purl": "pkg:npm/%40vitest/utils@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/@vitest/utils/4.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "accepts",
+      "version": "2.0.0",
+      "purl": "pkg:npm/accepts@2.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/accepts/2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "argparse",
+      "version": "2.0.1",
+      "purl": "pkg:npm/argparse@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/argparse/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "assertion-error",
+      "version": "2.0.1",
+      "purl": "pkg:npm/assertion-error@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/assertion-error/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bail",
+      "version": "2.0.2",
+      "purl": "pkg:npm/bail@2.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/bail/2.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "body-parser",
+      "version": "2.4.0",
+      "purl": "pkg:npm/body-parser@2.4.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/body-parser/2.4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bytes",
+      "version": "3.1.2",
+      "purl": "pkg:npm/bytes@3.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/bytes/3.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "purl": "pkg:npm/call-bind-apply-helpers@1.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/call-bind-apply-helpers/1.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "call-bound",
+      "version": "1.0.4",
+      "purl": "pkg:npm/call-bound@1.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/call-bound/1.0.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ccount",
+      "version": "2.0.1",
+      "purl": "pkg:npm/ccount@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/ccount/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "chai",
+      "version": "6.3.0",
+      "purl": "pkg:npm/chai@6.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/chai/6.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "character-entities",
+      "version": "2.0.2",
+      "purl": "pkg:npm/character-entities@2.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/character-entities/2.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "character-entities-html4",
+      "version": "2.1.0",
+      "purl": "pkg:npm/character-entities-html4@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/character-entities-html4/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "character-entities-legacy",
+      "version": "3.0.0",
+      "purl": "pkg:npm/character-entities-legacy@3.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/character-entities-legacy/3.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "character-reference-invalid",
+      "version": "2.0.1",
+      "purl": "pkg:npm/character-reference-invalid@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/character-reference-invalid/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "comma-separated-tokens",
+      "version": "2.0.3",
+      "purl": "pkg:npm/comma-separated-tokens@2.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/comma-separated-tokens/2.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "compressible",
+      "version": "2.0.18",
+      "purl": "pkg:npm/compressible@2.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/compressible/2.0.18"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "compression",
+      "version": "1.8.2",
+      "purl": "pkg:npm/compression@1.8.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/compression/1.8.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "content-disposition",
+      "version": "2.0.1",
+      "purl": "pkg:npm/content-disposition@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/content-disposition/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "content-type",
+      "version": "2.1.0",
+      "purl": "pkg:npm/content-type@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/content-type/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cookie",
+      "version": "0.7.2",
+      "purl": "pkg:npm/cookie@0.7.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/cookie/0.7.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cookie-signature",
+      "version": "1.2.2",
+      "purl": "pkg:npm/cookie-signature@1.2.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/cookie-signature/1.2.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cors",
+      "version": "2.8.6",
+      "purl": "pkg:npm/cors@2.8.6",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/cors/2.8.6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "csstype",
+      "version": "3.2.4",
+      "purl": "pkg:npm/csstype@3.2.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/csstype/3.2.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "debug",
+      "version": "2.6.9",
+      "purl": "pkg:npm/debug@2.6.9",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/debug/2.6.9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "debug",
+      "version": "4.4.3",
+      "purl": "pkg:npm/debug@4.4.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/debug/4.4.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "decode-named-character-reference",
+      "version": "1.3.0",
+      "purl": "pkg:npm/decode-named-character-reference@1.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/decode-named-character-reference/1.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "depd",
+      "version": "2.0.0",
+      "purl": "pkg:npm/depd@2.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/depd/2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dequal",
+      "version": "2.0.3",
+      "purl": "pkg:npm/dequal@2.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/dequal/2.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "destroy",
+      "version": "1.2.0",
+      "purl": "pkg:npm/destroy@1.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/destroy/1.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "purl": "pkg:npm/detect-libc@2.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/detect-libc/2.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "devlop",
+      "version": "1.1.0",
+      "purl": "pkg:npm/devlop@1.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/devlop/1.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "purl": "pkg:npm/dunder-proto@1.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/dunder-proto/1.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ee-first",
+      "version": "1.1.1",
+      "purl": "pkg:npm/ee-first@1.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/ee-first/1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "encodeurl",
+      "version": "2.0.3",
+      "purl": "pkg:npm/encodeurl@2.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/encodeurl/2.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "purl": "pkg:npm/es-define-property@1.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/es-define-property/1.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "es-errors",
+      "version": "1.3.0",
+      "purl": "pkg:npm/es-errors@1.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/es-errors/1.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "es-module-lexer",
+      "version": "1.7.0",
+      "purl": "pkg:npm/es-module-lexer@1.7.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/es-module-lexer/1.7.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "purl": "pkg:npm/es-object-atoms@1.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/es-object-atoms/1.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "esbuild",
+      "version": "0.28.2",
+      "purl": "pkg:npm/esbuild@0.28.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/esbuild/0.28.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "escape-html",
+      "version": "1.0.3",
+      "purl": "pkg:npm/escape-html@1.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/escape-html/1.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "escape-string-regexp",
+      "version": "5.0.0",
+      "purl": "pkg:npm/escape-string-regexp@5.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/escape-string-regexp/5.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "estree-util-is-identifier-name",
+      "version": "3.0.0",
+      "purl": "pkg:npm/estree-util-is-identifier-name@3.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/estree-util-is-identifier-name/3.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "estree-walker",
+      "version": "3.0.3",
+      "purl": "pkg:npm/estree-walker@3.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/estree-walker/3.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "etag",
+      "version": "1.8.1",
+      "purl": "pkg:npm/etag@1.8.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/etag/1.8.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "expect-type",
+      "version": "1.4.0",
+      "purl": "pkg:npm/expect-type@1.4.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/expect-type/1.4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "express",
+      "version": "5.3.0",
+      "purl": "pkg:npm/express@5.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/express/5.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "extend",
+      "version": "3.0.2",
+      "purl": "pkg:npm/extend@3.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/extend/3.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fdir",
+      "version": "6.5.0",
+      "purl": "pkg:npm/fdir@6.5.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/fdir/6.5.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fflate",
+      "version": "0.8.3",
+      "purl": "pkg:npm/fflate@0.8.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/fflate/0.8.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "finalhandler",
+      "version": "2.1.1",
+      "purl": "pkg:npm/finalhandler@2.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/finalhandler/2.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "forwarded",
+      "version": "0.2.0",
+      "purl": "pkg:npm/forwarded@0.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/forwarded/0.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fp-ts",
+      "version": "2.16.11",
+      "purl": "pkg:npm/fp-ts@2.16.11",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/fp-ts/2.16.11"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fresh",
+      "version": "2.0.0",
+      "purl": "pkg:npm/fresh@2.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/fresh/2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "purl": "pkg:npm/fsevents@2.3.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/fsevents/2.3.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "function-bind",
+      "version": "1.1.2",
+      "purl": "pkg:npm/function-bind@1.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/function-bind/1.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "purl": "pkg:npm/get-intrinsic@1.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/get-intrinsic/1.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "get-proto",
+      "version": "1.0.1",
+      "purl": "pkg:npm/get-proto@1.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/get-proto/1.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gopd",
+      "version": "1.2.0",
+      "purl": "pkg:npm/gopd@1.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/gopd/1.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h264-mp4-encoder",
+      "version": "1.0.12",
+      "purl": "pkg:npm/h264-mp4-encoder@1.0.12",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/h264-mp4-encoder/1.0.12"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "purl": "pkg:npm/has-symbols@1.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/has-symbols/1.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hasown",
+      "version": "2.0.4",
+      "purl": "pkg:npm/hasown@2.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/hasown/2.0.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hast-util-to-jsx-runtime",
+      "version": "2.3.7",
+      "purl": "pkg:npm/hast-util-to-jsx-runtime@2.3.7",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/hast-util-to-jsx-runtime/2.3.7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hast-util-whitespace",
+      "version": "3.0.0",
+      "purl": "pkg:npm/hast-util-whitespace@3.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/hast-util-whitespace/3.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "html-url-attributes",
+      "version": "3.0.1",
+      "purl": "pkg:npm/html-url-attributes@3.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/html-url-attributes/3.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "http-errors",
+      "version": "2.0.1",
+      "purl": "pkg:npm/http-errors@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/http-errors/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "iconv-lite",
+      "version": "0.7.3",
+      "purl": "pkg:npm/iconv-lite@0.7.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/iconv-lite/0.7.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "immutable",
+      "version": "5.2.1",
+      "purl": "pkg:npm/immutable@5.2.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/immutable/5.2.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "inherits",
+      "version": "2.0.4",
+      "purl": "pkg:npm/inherits@2.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/inherits/2.0.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "inline-style-parser",
+      "version": "0.2.9",
+      "purl": "pkg:npm/inline-style-parser@0.2.9",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/inline-style-parser/0.2.9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "io-ts",
+      "version": "2.2.22",
+      "purl": "pkg:npm/io-ts@2.2.22",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/io-ts/2.2.22"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ipaddr.js",
+      "version": "1.9.1",
+      "purl": "pkg:npm/ipaddr.js@1.9.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/ipaddr.js/1.9.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-alphabetical",
+      "version": "2.0.1",
+      "purl": "pkg:npm/is-alphabetical@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/is-alphabetical/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-alphanumerical",
+      "version": "2.0.1",
+      "purl": "pkg:npm/is-alphanumerical@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/is-alphanumerical/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-decimal",
+      "version": "2.0.1",
+      "purl": "pkg:npm/is-decimal@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/is-decimal/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-hexadecimal",
+      "version": "2.0.1",
+      "purl": "pkg:npm/is-hexadecimal@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/is-hexadecimal/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-plain-obj",
+      "version": "4.1.0",
+      "purl": "pkg:npm/is-plain-obj@4.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/is-plain-obj/4.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-promise",
+      "version": "4.0.0",
+      "purl": "pkg:npm/is-promise@4.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/is-promise/4.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-android-arm64@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-android-arm64/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-darwin-arm64/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-darwin-x64/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-freebsd-x64/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-linux-arm64-musl/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-linux-x64-gnu/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-linux-x64-musl/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "purl": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/1.33.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "longest-streak",
+      "version": "3.1.0",
+      "purl": "pkg:npm/longest-streak@3.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/longest-streak/3.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "magic-string",
+      "version": "0.30.21",
+      "purl": "pkg:npm/magic-string@0.30.21",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/magic-string/0.30.21"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markdown-table",
+      "version": "3.1.0",
+      "purl": "pkg:npm/markdown-table@3.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/markdown-table/3.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "purl": "pkg:npm/math-intrinsics@1.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/math-intrinsics/1.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-find-and-replace",
+      "version": "3.0.5",
+      "purl": "pkg:npm/mdast-util-find-and-replace@3.0.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-find-and-replace/3.0.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-from-markdown",
+      "version": "2.1.0",
+      "purl": "pkg:npm/mdast-util-from-markdown@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-from-markdown/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-gfm",
+      "version": "3.1.0",
+      "purl": "pkg:npm/mdast-util-gfm@3.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-gfm/3.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-gfm-autolink-literal",
+      "version": "2.1.2",
+      "purl": "pkg:npm/mdast-util-gfm-autolink-literal@2.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/2.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-gfm-footnote",
+      "version": "2.1.0",
+      "purl": "pkg:npm/mdast-util-gfm-footnote@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-gfm-footnote/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-gfm-strikethrough",
+      "version": "2.0.1",
+      "purl": "pkg:npm/mdast-util-gfm-strikethrough@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-gfm-strikethrough/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-gfm-table",
+      "version": "2.0.1",
+      "purl": "pkg:npm/mdast-util-gfm-table@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-gfm-table/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-gfm-task-list-item",
+      "version": "2.0.1",
+      "purl": "pkg:npm/mdast-util-gfm-task-list-item@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-gfm-task-list-item/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-mdx-expression",
+      "version": "2.0.1",
+      "purl": "pkg:npm/mdast-util-mdx-expression@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-mdx-expression/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-mdx-jsx",
+      "version": "3.2.2",
+      "purl": "pkg:npm/mdast-util-mdx-jsx@3.2.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-mdx-jsx/3.2.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-mdxjs-esm",
+      "version": "2.0.1",
+      "purl": "pkg:npm/mdast-util-mdxjs-esm@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-mdxjs-esm/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-phrasing",
+      "version": "4.1.0",
+      "purl": "pkg:npm/mdast-util-phrasing@4.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-phrasing/4.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-to-hast",
+      "version": "13.2.2",
+      "purl": "pkg:npm/mdast-util-to-hast@13.2.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-to-hast/13.2.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-to-markdown",
+      "version": "2.2.5",
+      "purl": "pkg:npm/mdast-util-to-markdown@2.2.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-to-markdown/2.2.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdast-util-to-string",
+      "version": "4.0.0",
+      "purl": "pkg:npm/mdast-util-to-string@4.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mdast-util-to-string/4.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "media-typer",
+      "version": "1.1.1",
+      "purl": "pkg:npm/media-typer@1.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/media-typer/1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "merge-descriptors",
+      "version": "2.0.0",
+      "purl": "pkg:npm/merge-descriptors@2.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/merge-descriptors/2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "meshoptimizer",
+      "version": "1.1.1",
+      "purl": "pkg:npm/meshoptimizer@1.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/meshoptimizer/1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark",
+      "version": "4.0.3",
+      "purl": "pkg:npm/micromark@4.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark/4.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-core-commonmark",
+      "version": "2.0.4",
+      "purl": "pkg:npm/micromark-core-commonmark@2.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-core-commonmark/2.0.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-extension-gfm",
+      "version": "3.0.0",
+      "purl": "pkg:npm/micromark-extension-gfm@3.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-extension-gfm/3.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-extension-gfm-autolink-literal",
+      "version": "2.1.0",
+      "purl": "pkg:npm/micromark-extension-gfm-autolink-literal@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-extension-gfm-autolink-literal/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-extension-gfm-footnote",
+      "version": "2.1.0",
+      "purl": "pkg:npm/micromark-extension-gfm-footnote@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-extension-gfm-footnote/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-extension-gfm-strikethrough",
+      "version": "2.1.0",
+      "purl": "pkg:npm/micromark-extension-gfm-strikethrough@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-extension-gfm-strikethrough/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-extension-gfm-table",
+      "version": "2.1.2",
+      "purl": "pkg:npm/micromark-extension-gfm-table@2.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-extension-gfm-table/2.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-extension-gfm-tagfilter",
+      "version": "2.0.0",
+      "purl": "pkg:npm/micromark-extension-gfm-tagfilter@2.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-extension-gfm-tagfilter/2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-extension-gfm-task-list-item",
+      "version": "2.1.0",
+      "purl": "pkg:npm/micromark-extension-gfm-task-list-item@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-extension-gfm-task-list-item/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-factory-destination",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-factory-destination@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-factory-destination/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-factory-label",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-factory-label@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-factory-label/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-factory-space",
+      "version": "2.1.0",
+      "purl": "pkg:npm/micromark-factory-space@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-factory-space/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-factory-title",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-factory-title@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-factory-title/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-factory-whitespace",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-factory-whitespace@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-factory-whitespace/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-character",
+      "version": "2.1.1",
+      "purl": "pkg:npm/micromark-util-character@2.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-character/2.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-chunked",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-chunked@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-chunked/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-classify-character",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-classify-character@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-classify-character/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-combine-extensions",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-combine-extensions@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-combine-extensions/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-decode-numeric-character-reference",
+      "version": "2.0.2",
+      "purl": "pkg:npm/micromark-util-decode-numeric-character-reference@2.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-decode-numeric-character-reference/2.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-decode-string",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-decode-string@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-decode-string/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-edit-map",
+      "version": "1.0.0",
+      "purl": "pkg:npm/micromark-util-edit-map@1.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-edit-map/1.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-encode",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-encode@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-encode/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-html-tag-name",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-html-tag-name@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-html-tag-name/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-normalize-identifier",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-normalize-identifier@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-normalize-identifier/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-resolve-all",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-resolve-all@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-resolve-all/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-sanitize-uri",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-sanitize-uri@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-sanitize-uri/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-subtokenize",
+      "version": "2.1.0",
+      "purl": "pkg:npm/micromark-util-subtokenize@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-subtokenize/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-symbol",
+      "version": "2.0.1",
+      "purl": "pkg:npm/micromark-util-symbol@2.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-symbol/2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "micromark-util-types",
+      "version": "2.0.3",
+      "purl": "pkg:npm/micromark-util-types@2.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/micromark-util-types/2.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mime-db",
+      "version": "1.54.0",
+      "purl": "pkg:npm/mime-db@1.54.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mime-db/1.54.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mime-types",
+      "version": "3.0.2",
+      "purl": "pkg:npm/mime-types@3.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mime-types/3.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "molstar",
+      "version": "5.13.1",
+      "purl": "pkg:npm/molstar@5.13.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://raw.githubusercontent.com/molstar/molstar/v5.13.1/package.json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ms",
+      "version": "2.0.0",
+      "purl": "pkg:npm/ms@2.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/ms/2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ms",
+      "version": "2.1.3",
+      "purl": "pkg:npm/ms@2.1.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/ms/2.1.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mutative",
+      "version": "1.3.0",
+      "purl": "pkg:npm/mutative@1.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/mutative/1.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "purl": "pkg:npm/nanoid@3.3.20",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/nanoid/3.3.20"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "purl": "pkg:npm/napi-windows-process-start-time@0.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/napi-windows-process-start-time/0.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "negotiator",
+      "version": "0.6.4",
+      "purl": "pkg:npm/negotiator@0.6.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/negotiator/0.6.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "negotiator",
+      "version": "1.1.0",
+      "purl": "pkg:npm/negotiator@1.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/negotiator/1.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "object-assign",
+      "version": "4.1.1",
+      "purl": "pkg:npm/object-assign@4.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/object-assign/4.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "object-inspect",
+      "version": "1.14.0",
+      "purl": "pkg:npm/object-inspect@1.14.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/object-inspect/1.14.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "obug",
+      "version": "2.2.1",
+      "purl": "pkg:npm/obug@2.2.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/obug/2.2.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "on-finished",
+      "version": "2.4.2",
+      "purl": "pkg:npm/on-finished@2.4.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/on-finished/2.4.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "on-headers",
+      "version": "1.1.0",
+      "purl": "pkg:npm/on-headers@1.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/on-headers/1.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "once",
+      "version": "1.4.0",
+      "purl": "pkg:npm/once@1.4.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/once/1.4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "parse-entities",
+      "version": "4.0.2",
+      "purl": "pkg:npm/parse-entities@4.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/parse-entities/4.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "parseurl",
+      "version": "1.3.3",
+      "purl": "pkg:npm/parseurl@1.3.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/parseurl/1.3.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path-to-regexp",
+      "version": "8.4.2",
+      "purl": "pkg:npm/path-to-regexp@8.4.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/path-to-regexp/8.4.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pathe",
+      "version": "2.0.3",
+      "purl": "pkg:npm/pathe@2.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/pathe/2.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "purl": "pkg:npm/picocolors@1.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/picocolors/1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "purl": "pkg:npm/picomatch@4.0.7",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/picomatch/4.0.7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "playwright",
+      "version": "1.65.1",
+      "purl": "pkg:npm/playwright@1.65.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://raw.githubusercontent.com/microsoft/playwright/v1.65.1/packages/playwright/package.json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "playwright-core",
+      "version": "1.65.1",
+      "purl": "pkg:npm/playwright-core@1.65.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/playwright-core/1.65.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pnpm",
+      "version": "12.25.1",
+      "purl": "pkg:npm/pnpm@12.25.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/pnpm/12.25.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "postcss",
+      "version": "8.5.34",
+      "purl": "pkg:npm/postcss@8.5.34",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/postcss/8.5.34"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "property-information",
+      "version": "7.2.0",
+      "purl": "pkg:npm/property-information@7.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/property-information/7.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "proxy-addr",
+      "version": "2.0.8",
+      "purl": "pkg:npm/proxy-addr@2.0.8",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/proxy-addr/2.0.8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "qs",
+      "version": "6.17.1",
+      "purl": "pkg:npm/qs@6.17.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/qs/6.17.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "range-parser",
+      "version": "1.3.0",
+      "purl": "pkg:npm/range-parser@1.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/range-parser/1.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "raw-body",
+      "version": "3.0.2",
+      "purl": "pkg:npm/raw-body@3.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/raw-body/3.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "version": "19.3.1",
+      "purl": "pkg:npm/react@19.3.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/react/19.3.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://raw.githubusercontent.com/facebook/react/v19.3.1/packages/react-dom/package.json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react-markdown",
+      "version": "10.1.0",
+      "purl": "pkg:npm/react-markdown@10.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/react-markdown/10.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "remark-gfm",
+      "version": "4.0.1",
+      "purl": "pkg:npm/remark-gfm@4.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/remark-gfm/4.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "remark-parse",
+      "version": "11.0.0",
+      "purl": "pkg:npm/remark-parse@11.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/remark-parse/11.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "remark-rehype",
+      "version": "11.1.2",
+      "purl": "pkg:npm/remark-rehype@11.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/remark-rehype/11.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "remark-stringify",
+      "version": "11.0.0",
+      "purl": "pkg:npm/remark-stringify@11.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/remark-stringify/11.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rolldown",
+      "version": "1.3.4",
+      "purl": "pkg:npm/rolldown@1.3.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/rolldown/1.3.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup",
+      "version": "4.69.1",
+      "purl": "pkg:npm/rollup@4.69.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/rollup/4.69.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "router",
+      "version": "2.3.0",
+      "purl": "pkg:npm/router@2.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/router/2.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rxjs",
+      "version": "7.8.2",
+      "purl": "pkg:npm/rxjs@7.8.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/rxjs/7.8.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "purl": "pkg:npm/safe-buffer@5.2.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/safe-buffer/5.2.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "purl": "pkg:npm/safer-buffer@2.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/safer-buffer/2.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "purl": "pkg:npm/scheduler@0.28.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/scheduler/0.28.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "send",
+      "version": "1.2.1",
+      "purl": "pkg:npm/send@1.2.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/send/1.2.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "serve-static",
+      "version": "2.2.1",
+      "purl": "pkg:npm/serve-static@2.2.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/serve-static/2.2.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setprototypeof",
+      "version": "1.2.0",
+      "purl": "pkg:npm/setprototypeof@1.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/setprototypeof/1.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "side-channel",
+      "version": "1.1.1",
+      "purl": "pkg:npm/side-channel@1.1.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/side-channel/1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "side-channel-list",
+      "version": "1.0.1",
+      "purl": "pkg:npm/side-channel-list@1.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/side-channel-list/1.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "side-channel-map",
+      "version": "1.0.1",
+      "purl": "pkg:npm/side-channel-map@1.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/side-channel-map/1.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "side-channel-weakmap",
+      "version": "1.0.2",
+      "purl": "pkg:npm/side-channel-weakmap@1.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/side-channel-weakmap/1.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "siginfo",
+      "version": "2.0.0",
+      "purl": "pkg:npm/siginfo@2.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/siginfo/2.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "purl": "pkg:npm/source-map-js@1.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/source-map-js/1.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "space-separated-tokens",
+      "version": "2.0.2",
+      "purl": "pkg:npm/space-separated-tokens@2.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/space-separated-tokens/2.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "stackback",
+      "version": "0.0.2",
+      "purl": "pkg:npm/stackback@0.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/stackback/0.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "statuses",
+      "version": "2.0.2",
+      "purl": "pkg:npm/statuses@2.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/statuses/2.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "std-env",
+      "version": "3.10.0",
+      "purl": "pkg:npm/std-env@3.10.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/std-env/3.10.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "stringify-entities",
+      "version": "4.0.5",
+      "purl": "pkg:npm/stringify-entities@4.0.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/stringify-entities/4.0.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "style-to-object",
+      "version": "2.0.2",
+      "purl": "pkg:npm/style-to-object@2.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/style-to-object/2.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "swagger-ui-dist",
+      "version": "5.36.0",
+      "purl": "pkg:npm/swagger-ui-dist@5.36.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/swagger-ui-dist/5.36.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "three",
+      "version": "0.187.0",
+      "purl": "pkg:npm/three@0.187.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://raw.githubusercontent.com/mrdoob/three.js/r187/package.json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tinybench",
+      "version": "2.9.0",
+      "purl": "pkg:npm/tinybench@2.9.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/tinybench/2.9.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tinyexec",
+      "version": "1.4.0",
+      "purl": "pkg:npm/tinyexec@1.4.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/tinyexec/1.4.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "purl": "pkg:npm/tinyglobby@0.2.17",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/tinyglobby/0.2.17"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tinyrainbow",
+      "version": "3.2.0",
+      "purl": "pkg:npm/tinyrainbow@3.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/tinyrainbow/3.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "toidentifier",
+      "version": "1.0.1",
+      "purl": "pkg:npm/toidentifier@1.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/toidentifier/1.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "trim-lines",
+      "version": "3.0.1",
+      "purl": "pkg:npm/trim-lines@3.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/trim-lines/3.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "trough",
+      "version": "2.2.0",
+      "purl": "pkg:npm/trough@2.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/trough/2.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tslib",
+      "version": "2.9.1",
+      "purl": "pkg:npm/tslib@2.9.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/tslib/2.9.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "type-is",
+      "version": "2.1.0",
+      "purl": "pkg:npm/type-is@2.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/type-is/2.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typescript",
+      "version": "7.0.2",
+      "purl": "pkg:npm/typescript@7.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://www.npmjs.com/package/typescript/v/7.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "undici-types",
+      "version": "6.21.0",
+      "purl": "pkg:npm/undici-types@6.21.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/undici-types/6.21.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unified",
+      "version": "11.0.5",
+      "purl": "pkg:npm/unified@11.0.5",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/unified/11.0.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unist-util-is",
+      "version": "6.0.1",
+      "purl": "pkg:npm/unist-util-is@6.0.1",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/unist-util-is/6.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unist-util-position",
+      "version": "5.0.0",
+      "purl": "pkg:npm/unist-util-position@5.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/unist-util-position/5.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unist-util-stringify-position",
+      "version": "4.0.0",
+      "purl": "pkg:npm/unist-util-stringify-position@4.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/unist-util-stringify-position/4.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unist-util-visit",
+      "version": "5.2.0",
+      "purl": "pkg:npm/unist-util-visit@5.2.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/unist-util-visit/5.2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unist-util-visit-parents",
+      "version": "6.1.0",
+      "purl": "pkg:npm/unist-util-visit-parents@6.1.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/unist-util-visit-parents/6.1.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unpipe",
+      "version": "1.0.0",
+      "purl": "pkg:npm/unpipe@1.0.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/unpipe/1.0.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vary",
+      "version": "1.1.2",
+      "purl": "pkg:npm/vary@1.1.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/vary/1.1.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vfile",
+      "version": "6.0.3",
+      "purl": "pkg:npm/vfile@6.0.3",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/vfile/6.0.3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vfile-message",
+      "version": "4.0.4",
+      "purl": "pkg:npm/vfile-message@4.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/vfile-message/4.0.4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vite",
+      "version": "7.3.8",
+      "purl": "pkg:npm/vite@7.3.8",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/vite/7.3.8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vite",
+      "version": "8.4.0",
+      "purl": "pkg:npm/vite@8.4.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://raw.githubusercontent.com/vitejs/vite/v8.4.0/packages/vite/package.json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vitest",
+      "version": "4.0.18",
+      "purl": "pkg:npm/vitest@4.0.18",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "verified-from-exact-version-metadata"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://raw.githubusercontent.com/vitest-dev/vitest/v4.0.18/packages/vitest/package.json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "why-is-node-running",
+      "version": "2.3.0",
+      "purl": "pkg:npm/why-is-node-running@2.3.0",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/why-is-node-running/2.3.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "wrappy",
+      "version": "1.0.2",
+      "purl": "pkg:npm/wrappy@1.0.2",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/wrappy/1.0.2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zwitch",
+      "version": "2.0.4",
+      "purl": "pkg:npm/zwitch@2.0.4",
+      "properties": [
+        {
+          "name": "riboreg:license-audit-status",
+          "value": "NEEDS_REVIEW"
+        },
+        {
+          "name": "riboreg:license-source",
+          "value": "https://registry.npmjs.org/zwitch/2.0.4"
+        }
+      ]
+    }
+  ]
+}

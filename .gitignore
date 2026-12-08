@@ -1,0 +1,61 @@
+# Public-release ignore rules
+
+# Runtime user data, local databases and backups
+/runtime-data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.db-journal
+*.sqlite-journal
+/data/private/
+/uploads/
+/artifacts/
+/logs/
+*.log
+
+# Do not accidentally publish locally uploaded sequence/structure data.
+*.pdb
+!apps/web/public/demo/rna-hairpin-demo.pdb
+*.cif
+*.mmcif
+*.fasta
+!examples/synthetic-rna.fasta
+*.fa
+*.fastq
+*.fq
+
+# Secrets and private settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+*.tsbuildinfo
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.venv-*/
+
+# JavaScript
+node_modules/
+**/node_modules/
+apps/web/dist/
+coverage/
+playwright-report/
+test-results/

@@ -1,0 +1,105 @@
+/* Fixed navigation, top offset, and restrained scroll areas for long pages. */
+body{overflow-x:clip}
+.app-shell{overflow:visible;padding-top:82px}
+.topbar{position:fixed;inset:0 0 auto;z-index:1000;width:100%;height:82px;background:rgba(251,250,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(226,222,239,.72)}
+main [id]{scroll-margin-top:96px}
+
+.home-helix{position:relative;z-index:1;width:min(100%,520px);height:430px;cursor:grab;touch-action:pan-y;outline:none}
+.home-helix-loading{width:min(100%,520px);height:430px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(235,231,250,.32),rgba(251,250,255,0) 68%)}
+.home-helix.is-dragging{cursor:grabbing}
+.home-helix canvas{display:block;width:100%;height:100%}
+.home-helix-fallback{display:grid;place-items:center;cursor:default;pointer-events:none}
+.home-helix-fallback svg{width:min(100%,480px);height:auto;filter:drop-shadow(0 15px 20px #8f80c51c)}
+.hero-art .art-halo{pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:590px}
+.hero-copy>p.hero-platform-intro{max-width:560px;margin:20px 0 0;color:#656277;font-size:17px;line-height:1.78;letter-spacing:0}
+.hero-copy>p.hero-user-intro{max-width:540px;margin:13px 0 0;color:#858195;font-size:14px;line-height:1.8;letter-spacing:0}
+.hero-art{min-width:0}
+.hero-structure-chip,.hero-sequence-fragment,.hero-dot-bracket{position:absolute;z-index:2;pointer-events:none;color:#77748d}
+.hero-structure-chip{top:8%;left:3%;display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #e9e5f2;border-radius:999px;background:#fff9;color:#77728e;font-size:10px;letter-spacing:.02em}
+.structure-chip-dot{width:6px;height:6px;border-radius:50%;background:#b48da6;box-shadow:0 0 0 4px #f5edf2}
+.hero-sequence-fragment,.hero-dot-bracket{display:grid;gap:4px;padding:8px 10px;border:1px solid #efedf4;border-radius:9px;background:rgba(255,255,255,.72);box-shadow:0 8px 24px #443c6808}
+.hero-sequence-fragment{left:1%;bottom:13%}
+.hero-dot-bracket{right:0;bottom:5%}
+.hero-sequence-fragment small,.hero-dot-bracket small{color:#a09bae;font-size:8px;letter-spacing:.04em}
+.hero-sequence-fragment code,.hero-dot-bracket code{color:#776ba9;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.045em}
+.hero-dot-bracket code{color:#a67889}
+.home-helix-fallback svg{animation:none}
+
+.project-tasks-section{display:flex;flex-direction:column;min-height:0}
+.project-tasks-section>h4{flex:none;margin-bottom:12px}
+.project-task-scroll{height:340px;max-height:min(340px,50vh);min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 7px 0 0;border-radius:8px;scrollbar-width:thin;scrollbar-color:#a99dc9 #f3f1f7}
+.project-task-scroll:focus-visible{outline:2px solid #b5a9df;outline-offset:2px}
+.project-task-scroll::-webkit-scrollbar{width:9px}
+.project-task-scroll::-webkit-scrollbar-track{border-radius:8px;background:#f3f1f7}
+.project-task-scroll::-webkit-scrollbar-thumb{min-height:34px;border:2px solid #f3f1f7;border-radius:999px;background:#a99dc9}
+.project-task-list{margin:0}
+
+/* Keep the workbench as one two-column primary row, followed by a full-width history row. */
+.workspace-section .analysis-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:18px}
+.workspace-section .sequence-card,.workspace-section .result-card{min-width:0}
+.workspace-section .task-history{width:100%;max-width:none;margin:18px 0 0;padding:20px 24px}
+.task-history-heading{position:relative;margin-bottom:4px}
+.task-history-content{max-height:300px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:8px;scrollbar-width:thin;scrollbar-color:#a99dc9 #f3f1f7}
+.task-history-content::-webkit-scrollbar{width:9px}
+.task-history-content::-webkit-scrollbar-track{border-radius:8px;background:#f3f1f7}
+.task-history-content::-webkit-scrollbar-thumb{border:2px solid #f3f1f7;border-radius:999px;background:#a99dc9}
+
+/* Keep the fixed nav above every section while the shell reserves its space. */
+.topbar{position:fixed;inset:0 0 auto;min-height:82px;height:82px;z-index:1000;background:rgba(251,250,255,.97);box-shadow:0 1px 0 rgba(226,222,239,.78),0 8px 22px rgba(64,54,92,.045)}
+.visitor-tools{display:flex;align-items:center;gap:10px;flex:none;color:#928ca2;font-size:11px;white-space:nowrap}
+.visitor-export{padding:8px 10px;border:1px solid #e8e3f1;border-radius:8px;background:#fff;color:#6d628f;font:inherit;cursor:pointer}
+.visitor-export:hover{border-color:#c9c0e3;background:#faf8ff}
+.export-label-short{display:none}
+.visitor-notice{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 5vw;border-bottom:1px solid #efeaf3;background:#fff8f5;color:#776b71;font-size:13px}
+.visitor-notice button{border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
+.sequence-file-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;color:#777185;font-size:13px}
+.sequence-file-control input{max-width:65%;font:inherit}
+.sequence-file-notice{display:block;margin:-2px 0 8px;color:#817795;font-size:12px}
+.sample-create-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #f0eef5}
+.sample-create-form label{display:grid;gap:6px;color:#777185;font-size:13px}
+.sample-create-form input{width:100%;min-width:0;padding:9px 10px;border:1px solid #e7e3f0;border-radius:8px;background:#fff;color:#383449;font:inherit}
+.project-option small,.project-description,.sample-list small,.project-task-list small{font-size:13px;line-height:1.65}
+.product-heading>span,.task-pill{font-size:12px}
+.project-create-form label,.report-controls>label,.product-empty,.product-inline-error{font-size:14px}
+.task-history-content{min-height:0}
+
+@media(max-width:600px){
+  .workspace-section .analysis-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .workspace-section .task-history{margin-top:14px;padding:17px}
+  .task-history-content{max-height:320px}
+}
+
+.structure-demo-note{display:grid;grid-template-columns:minmax(210px,.75fr) minmax(0,1.25fr);align-items:center;gap:8px 18px;margin:0 0 15px;padding:13px 15px;border:1px solid #ebe7f4;border-radius:11px;background:linear-gradient(110deg,#f7f5ff,#fbf9fc 72%,#fffaf9)}
+.structure-demo-title{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:4px 9px;min-width:0}
+.structure-demo-title .demo-badge{grid-row:1/span 2;padding:6px 8px;border:1px solid #e6def0;border-radius:999px;background:#fff;color:#887598;font-size:9px;white-space:nowrap}
+.structure-demo-title strong{color:#5a5570;font-size:12px;font-weight:600}
+.structure-demo-title small{color:#9691a4;font-size:9px}
+.structure-demo-note p{margin:0;color:#817c91;font-size:10px;line-height:1.7}
+.viewer-card:has(.structure-demo-note) .viewer-stage{background:radial-gradient(ellipse at 50% 45%,#fff,#f4f2fa 75%)}
+
+@media(max-width:850px){.home-helix,.home-helix-loading{height:360px}}
+@media(max-width:600px){
+  .app-shell{padding-top:68px}
+  .topbar{height:68px;min-height:68px;padding:0 14px;gap:10px}
+  .topbar nav{min-width:0;max-width:calc(100vw - 126px);gap:17px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b9b1d3 #f3f1f7;white-space:nowrap}
+  .topbar nav::-webkit-scrollbar{height:3px}
+  .topbar nav::-webkit-scrollbar-track{background:#f3f1f7}
+  .topbar nav::-webkit-scrollbar-thumb{border-radius:3px;background:#b9b1d3}
+  .topbar nav a{flex:none}
+  .visitor-tools{gap:0}.visitor-tools>span,.export-label-wide{display:none}.export-label-short{display:inline}.visitor-export{padding:7px 8px;font-size:10px}
+  .topbar nav{max-width:calc(100vw - 156px)}
+  .sample-create-form{grid-template-columns:1fr}.visitor-notice{padding:9px 18px;font-size:12px}
+  .hero-art{min-height:285px}
+  .home-helix,.home-helix-loading{width:100%;height:300px}
+  .hero-structure-chip{top:0;left:0;font-size:9px}
+  .hero-sequence-fragment{left:0;bottom:1%}
+  .hero-dot-bracket{right:0;bottom:1%}
+  .hero-sequence-fragment,.hero-dot-bracket{padding:6px 7px}
+  .hero-sequence-fragment small,.hero-dot-bracket small{font-size:7px}
+  .hero-sequence-fragment code,.hero-dot-bracket code{font-size:9px}
+  .hero-copy>p.hero-platform-intro{margin-top:18px;font-size:15px;line-height:1.72}
+  .hero-copy>p.hero-user-intro{margin-top:10px;font-size:13px;line-height:1.72}
+  .project-task-scroll{height:320px;max-height:320px;padding-right:5px}
+  .structure-demo-note{grid-template-columns:1fr;gap:8px;margin-bottom:11px;padding:11px 12px}
+}
