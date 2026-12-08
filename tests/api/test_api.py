@@ -1,8 +1,10 @@
+from pathlib import Path
+
 import pytest
 
 from riboreg_api.main import app, database_engine, task_queue
 from riboreg_platform_core.domain.task_state import TaskStatus
-from tests.api.test_support import VisitorTestClient
+from tests.api.test_support import VisitorTestClient, request_for_workspace
 
 
 
@@ -42,11 +44,19 @@ def test_project_sequence_task_result_persistence_api_chain(monkeypatch, tmp_pat
         result = run_task(lease.payload)
         assert result["length"] == 4
         assert queue.finish(lease, TaskStatus.SUCCEEDED, result)
-        # Close/reopen the SQLite file through a fresh engine, as a new process would.
-        database_engine().dispose()
+        # Reopen the same file through a fresh engine and the same visitor cookie,
+        # as a new process/browser session would. A new identity must stay isolated.
+        database_file = (tmp_path / "riboreg.db").resolve()
+        old_engine = database_engine()
+        assert Path(old_engine.url.database).resolve() == database_file
+        old_engine.dispose()
         database_engine.cache_clear()
         task_queue.cache_clear()
-        with VisitorTestClient(app) as reopened:
+        new_engine = database_engine()
+        assert new_engine is not old_engine
+        assert Path(new_engine.url.database).resolve() == database_file
+        with VisitorTestClient(app, cookies=client.cookies) as reopened:
+            assert reopened.workspace_id == client.workspace_id
             assert len(reopened.get("/api/v1/projects").json()) == 1
             assert len(reopened.get(f"/api/v1/samples/{sample['sample_id']}/sequences").json()) == 2
             persisted = reopened.get(f"/api/v1/tasks/{task.json()['task_id']}").json()
@@ -111,6 +121,8 @@ def test_snv_worker_task_requires_saved_sequence_and_persists_wt_mut_result(monk
     """Exercise API route functions in-process to avoid Windows socketpair setup."""
     from riboreg_api.main import ProjectRequest, SampleRequest, SequenceUpload, TaskRequest
     from riboreg_api.main import project_create, sample_create, sequence_save, create_task, task_get
+    from riboreg_api.main import session_factory, transaction
+    from riboreg_api.workspace_security import issue_workspace
     from riboreg_worker.main import run_task
 
     monkeypatch.setenv("RIBOREG_DATABASE_PATH", str(tmp_path / "riboreg-snv.db"))
@@ -118,21 +130,27 @@ def test_snv_worker_task_requires_saved_sequence_and_persists_wt_mut_result(monk
     # Use the application's standard Alembic startup before accessing route functions.
     from riboreg_api.main import migrate_database
     migrate_database()
+    with transaction(session_factory(database_engine())) as session:
+        workspace, _, _ = issue_workspace(session)
+        request = request_for_workspace(workspace.workspace_id, method="POST")
     from fastapi import HTTPException
     with pytest.raises(HTTPException) as rejection:
         create_task(TaskRequest(kind="snv_analysis", sequence="GGGAAACCC", snv_position=1,
-                                snv_ref="G", snv_alt="A"), "snv-needs-version-01")
+                                snv_ref="G", snv_alt="A"), request,
+                    idempotency_key="snv-needs-version-01")
     assert rejection.value.status_code == 422
 
-    project = project_create(ProjectRequest(name="SNV API 验证"))
-    sample = sample_create(project["project_id"], SampleRequest(name="公开验证样本"))
-    version = sequence_save(sample["sample_id"], SequenceUpload(fasta=">synthetic unit fixture\nGGGAAACCC"))[0]
+    project = project_create(ProjectRequest(name="SNV API 验证"), request)
+    sample = sample_create(project["project_id"], SampleRequest(name="公开验证样本"), request)
+    version = sequence_save(sample["sample_id"], SequenceUpload(fasta=">synthetic unit fixture\nGGGAAACCC"), request)[0]
     with pytest.raises(HTTPException) as mismatch:
         create_task(TaskRequest(kind="snv_analysis", sequence_version_id=version["sequence_version_id"],
-                                snv_position=1, snv_ref="A", snv_alt="C"), "snv-ref-mismatch-01")
+                                snv_position=1, snv_ref="A", snv_alt="C"), request,
+                    idempotency_key="snv-ref-mismatch-01")
     assert mismatch.value.status_code == 422 and "REF" in mismatch.value.detail
     task = create_task(TaskRequest(kind="snv_analysis", sequence_version_id=version["sequence_version_id"],
-                                   snv_position=1, snv_ref="G", snv_alt="A"), "snv-task-api-test-01")
+                                   snv_position=1, snv_ref="G", snv_alt="A"), request,
+                       idempotency_key="snv-task-api-test-01")
     lease = task_queue().claim_next("snv-api-worker")
     assert lease and lease.task_id == task["task_id"]
     result = run_task(lease.payload)
@@ -143,7 +161,7 @@ def test_snv_worker_task_requires_saved_sequence_and_persists_wt_mut_result(monk
     assert result["motif_analysis"]["executed"] is False
     assert result["delta_mfe_kcal_mol"] == result["mut"]["mfe_kcal_mol"] - result["wt"]["mfe_kcal_mol"]
     assert task_queue().finish(lease, TaskStatus.SUCCEEDED, result)
-    persisted = task_get(lease.task_id)
+    persisted = task_get(lease.task_id, request)
     assert persisted["status"] == "Succeeded"
     assert persisted["result"]["structure_difference"]["coordinate_system"] == "1-based"
     assert persisted["provenance"]["sequence_version_id"] == version["sequence_version_id"]
@@ -171,14 +189,19 @@ def test_snv_pwm_task_http_worker_result_persists_with_effective_background(monk
     """Exercise the real API task handler, worker, and file-backed SQLite without sockets."""
     from riboreg_api.main import ProjectRequest, SampleRequest, SequenceUpload, TaskRequest
     from riboreg_api.main import create_task, migrate_database, project_create, sample_create, sequence_save, task_get
+    from riboreg_api.main import session_factory, transaction
+    from riboreg_api.workspace_security import issue_workspace
     from riboreg_worker.main import run_task
 
     monkeypatch.setenv("RIBOREG_DATABASE_PATH", str(tmp_path / "riboreg-snv-pwm.db"))
     task_queue.cache_clear(); database_engine.cache_clear()
     migrate_database()
-    project = project_create(ProjectRequest(name="PWM API 隔离验收"))
-    sample = sample_create(project["project_id"], SampleRequest(name="合成算法测试序列"))
-    sequence = sequence_save(sample["sample_id"], SequenceUpload(fasta=">synthetic algorithm fixture\nACGUACGU"))[0]
+    with transaction(session_factory(database_engine())) as session:
+        workspace, _, _ = issue_workspace(session)
+        request = request_for_workspace(workspace.workspace_id, method="POST")
+    project = project_create(ProjectRequest(name="PWM API 隔离验收"), request)
+    sample = sample_create(project["project_id"], SampleRequest(name="合成算法测试序列"), request)
+    sequence = sequence_save(sample["sample_id"], SequenceUpload(fasta=">synthetic algorithm fixture\nACGUACGU"), request)[0]
 
     task = create_task(TaskRequest(
         kind="snv_analysis", sequence_version_id=sequence["sequence_version_id"],
@@ -187,7 +210,7 @@ def test_snv_pwm_task_http_worker_result_persists_with_effective_background(monk
             {"motif_id": "A-only", "name": "A preference test", "matrix": [{"A": 1.0, "C": 0.0, "G": 0.0, "U": 0.0}]},
             {"motif_id": "C-only", "name": "C preference test", "matrix": [{"A": 0.0, "C": 1.0, "G": 0.0, "U": 0.0}]},
         ],
-    ), "stage51-pwm-handler-001")
+    ), request, idempotency_key="stage51-pwm-handler-001")
     queue = task_queue()
     lease = queue.claim_next("stage51-isolated-worker")
     assert lease and lease.task_id == task["task_id"]
@@ -198,7 +221,7 @@ def test_snv_pwm_task_http_worker_result_persists_with_effective_background(monk
     assert result["parameters"]["pwm_background"] == {base: 0.25 for base in "ACGU"}
     assert queue.finish(lease, TaskStatus.SUCCEEDED, result)
 
-    persisted = task_get(task["task_id"])
+    persisted = task_get(task["task_id"], request)
     assert persisted["status"] == "Succeeded"
     assert persisted["result"]["motif_analysis"]["parameters"]["background"] == {base: 0.25 for base in "ACGU"}
     assert persisted["result"]["motif_analysis"]["motifs"] == result["motif_analysis"]["motifs"]

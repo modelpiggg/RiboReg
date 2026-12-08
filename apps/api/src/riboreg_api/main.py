@@ -62,7 +62,7 @@ def _iso_utc(value: datetime | None) -> str | None:
 
 def _attachment_content_disposition(filename: str) -> str:
     """Return an ASCII-safe header plus RFC 5987 UTF-8 filename for downloads."""
-    fallback = "".join(char if 32 <= ord(char) < 127 and char not in '"\;%<>=' else "_" for char in filename)
+    fallback = "".join(char if 32 <= ord(char) < 127 and char not in '"\\;%<>=' else "_" for char in filename)
     fallback = fallback or "download"
     encoded = quote(filename.encode("utf-8"), safe="!#$&+-.^_`|~")
     return f"attachment; filename=\"{fallback}\"; filename*=UTF-8''{encoded}"
