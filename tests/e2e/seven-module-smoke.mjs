@@ -25,6 +25,7 @@ const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ acceptDownloads: true });
 const page = await context.newPage();
 const errors = [];
+const analysisTaskPosts = [];
 const summary = {
   passed: false,
   data_classification: 'synthetic functional fixtures; no experimental or clinical claims',
@@ -33,6 +34,11 @@ const summary = {
   browser_errors: errors,
 };
 page.on('pageerror', (error) => errors.push(error.message));
+page.on('request', (request) => {
+  if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/v1/tasks') {
+    analysisTaskPosts.push(request.url());
+  }
+});
 
 async function waitForTask(taskId, label) {
   const deadline = Date.now() + 120_000;
@@ -124,9 +130,17 @@ try {
   // RBP motif scanning uses the repository-labeled synthetic PWM, not experiment evidence.
   await workspace.getByLabel('分析方式', { exact: true }).selectOption('pwm_scan');
   await workspace.locator('#sequence-input').fill('ACG');
+  const pwmError = workspace.locator('.pwm-entry + p[role="alert"]');
+  const submitPwm = workspace.getByRole('button', { name: '提交分析任务', exact: true });
+  const postsBeforeInvalidPwm = analysisTaskPosts.length;
   await workspace.getByLabel('PWM JSON', { exact: true }).fill('{invalid');
-  await workspace.getByText('PWM 必须是有效的 JSON。', { exact: true }).waitFor({ state: 'visible' });
+  await pwmError.filter({ hasText: 'PWM 必须是有效的 JSON。' }).waitFor({ state: 'visible' });
+  assert.equal(await submitPwm.isDisabled(), true, 'invalid PWM disables task submission');
+  assert.equal(analysisTaskPosts.length, postsBeforeInvalidPwm, 'invalid PWM has not sent an analysis request');
   await workspace.getByLabel('PWM JSON', { exact: true }).fill(pwmText);
+  await pwmError.waitFor({ state: 'hidden' });
+  assert.equal(await pwmError.count(), 0, 'valid PWM clears the inline error');
+  assert.equal(await submitPwm.isDisabled(), false, 'valid PWM enables task submission');
   const motif = await submitAnalysis('pwm_scan', 'ACG', 'synthetic_pwm_hit');
   const motifText = await motif.result.innerText();
   assert.match(motifText, /候选匹配：1/);
@@ -140,6 +154,10 @@ try {
 
   // SNV requires a saved sequence and rejects a mismatched reference base before submission.
   await workspace.getByLabel('分析方式', { exact: true }).selectOption('snv_analysis');
+  const snvPwmInput = workspace.getByLabel('PWM JSON', { exact: true });
+  await snvPwmInput.fill('');
+  await pwmError.waitFor({ state: 'hidden' });
+  assert.equal(await pwmError.count(), 0, 'empty PWM remains optional in SNV mode');
   const sequenceListResponse = await context.request.get(`${baseUrl}/api/v1/samples/${sample.sample_id}/sequences`);
   assert.equal(sequenceListResponse.status(), 200);
   const savedSequences = await sequenceListResponse.json();
@@ -154,7 +172,7 @@ try {
   await workspace.getByLabel('ALT 碱基', { exact: true }).fill('U');
   await workspace.locator('.snv-validation').filter({ hasText: 'REF 不匹配' }).waitFor({ state: 'visible' });
   await workspace.getByLabel('REF 碱基', { exact: true }).fill('C');
-  await workspace.getByLabel('PWM JSON', { exact: true }).fill(pwmText);
+  await snvPwmInput.fill(pwmText);
   const snvSubmitted = page.waitForResponse((response) =>
     response.url().endsWith('/api/v1/tasks') && response.request().method() === 'POST');
   await workspace.getByRole('button', { name: '提交 SNV 分析', exact: true }).click();

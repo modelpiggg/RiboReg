@@ -136,6 +136,20 @@ export function parsePwmInput(text: string): PWMInput | undefined {
   return { pwm: validateMatrix(parsed) };
 }
 
+export function validatePwmInputForAnalysis(kind: AnalysisKind, text: string): { input?: PWMInput; error: string } {
+  const hasText = Boolean(text.trim());
+  if (kind === 'pwm_scan' && !hasText) {
+    return { error: 'PWM 扫描需要至少一个有效概率矩阵。' };
+  }
+  if (kind !== 'pwm_scan' && kind !== 'snv_analysis') return { error: '' };
+  if (kind === 'snv_analysis' && !hasText) return { error: '' };
+  try {
+    return { input: parsePwmInput(text), error: '' };
+  } catch (cause) {
+    return { error: cause instanceof Error ? cause.message : 'PWM 格式无效。' };
+  }
+}
+
 function isAnalysisKind(value: unknown): value is AnalysisKind {
   return value === 'sequence_stats' || value === 'vienna_mfe' || value === 'pwm_scan' || value === 'snv_analysis';
 }
@@ -421,9 +435,9 @@ export default function App() {
   }
 
   function readPwmInput(): PWMInput | undefined {
-    if (analysisKind !== 'pwm_scan' && analysisKind !== 'snv_analysis') return undefined;
-    if (analysisKind === 'pwm_scan' && !pwmText.trim()) throw new Error('PWM 扫描需要至少一个有效概率矩阵。');
-    return parsePwmInput(pwmText);
+    const validation = validatePwmInputForAnalysis(analysisKind, pwmText);
+    if (validation.error) throw new Error(validation.error);
+    return validation.input;
   }
 
   async function openTask(id: string) {
@@ -571,12 +585,7 @@ export default function App() {
   }
 
   const busy = state === 'loading';
-  let pwmInput: PWMInput | undefined;
-  let pwmValidationError = '';
-  if (analysisKind === 'snv_analysis' && pwmText.trim()) {
-    try { pwmInput = parsePwmInput(pwmText); }
-    catch (cause) { pwmValidationError = cause instanceof Error ? cause.message : 'PWM 格式无效。'; }
-  }
+  const { input: pwmInput, error: pwmValidationError } = validatePwmInputForAnalysis(analysisKind, pwmText);
   const temperatureValue = Number(temperatureC);
   const thresholdValue = Number(thresholdBits);
   const numericParametersValid = Boolean(temperatureC.trim() && Number.isFinite(temperatureValue) && thresholdBits.trim() && Number.isFinite(thresholdValue));
@@ -700,13 +709,13 @@ export default function App() {
                 {(!thresholdBits.trim() || !Number.isFinite(thresholdValue)) && <p className="input-error" role="alert">PWM 阈值必须是有限数值。</p>}
               </>}
               {(analysisKind === 'pwm_scan' || analysisKind === 'snv_analysis') && <label className="pwm-entry">{analysisKind === 'snv_analysis' ? '可选：PWM 概率矩阵 JSON' : 'PWM 概率矩阵 JSON'}<textarea aria-label="PWM JSON" value={pwmText} onChange={(event) => { setPwmText(event.target.value); clearCurrentAnalysis(); }} placeholder={'单 PWM：[{"A":0.97,"C":0.01,"G":0.01,"U":0.01}]\n多 PWM：[ {"motif_id":"test-a","matrix":[{"A":1,"C":0,"G":0,"U":0}]} ]'} spellCheck={false} /><small>单矩阵输入列数组；多矩阵输入包含唯一 motif_id 和 matrix 的对象数组。每列 A/C/G/U 概率和为 1。留空仅执行结构分析；PWM 匹配是算法结果，不是实验结合证据。</small></label>}
-              {analysisKind === 'snv_analysis' && pwmValidationError && <p className="input-error" role="alert">{pwmValidationError}</p>}
+              {(analysisKind === 'pwm_scan' || analysisKind === 'snv_analysis') && pwmValidationError && <p className="input-error" role="alert">{pwmValidationError}</p>}
               <div className="workflow-fields">
                 {analysisKind !== 'snv_analysis' && <>{!project && <label>项目名称<input value={projectName} onChange={(event) => setProjectName(event.target.value)} /></label>}<label>样本名称<input value={sampleName} onChange={(event) => setSampleName(event.target.value)} /></label></>}
               </div>
-              <button className="button button-primary analyze-button" aria-label={analysisKind === 'snv_analysis' ? '提交 SNV 分析' : '提交分析任务'} onClick={() => void saveAndQueue()} disabled={!sequence.trim() || sequenceNucleotideCount > 100_000 || (analysisKind === 'snv_analysis' && (!snvInputValid || !sample || !savedSequenceId || (pwmText.trim() && !pwmInput))) || busy}>{busy && taskId ? <><span className="spinner" />{taskStatus ? STATUS_LABEL[taskStatus] : 'Worker 正在计算'}</> : <>{analysisKind === 'snv_analysis' ? '提交 SNV 持久化分析' : '保存序列并提交分析'} <span aria-hidden="true">→</span></>}</button>
+              <button className="button button-primary analyze-button" aria-label={analysisKind === 'snv_analysis' ? '提交 SNV 分析' : '提交分析任务'} onClick={() => void saveAndQueue()} disabled={!sequence.trim() || sequenceNucleotideCount > 100_000 || (analysisKind === 'pwm_scan' && (!pwmInput || Boolean(pwmValidationError))) || (analysisKind === 'snv_analysis' && (!snvInputValid || !sample || !savedSequenceId || (pwmText.trim() && !pwmInput))) || busy}>{busy && taskId ? <><span className="spinner" />{taskStatus ? STATUS_LABEL[taskStatus] : 'Worker 正在计算'}</> : <>{analysisKind === 'snv_analysis' ? '提交 SNV 持久化分析' : '保存序列并提交分析'} <span aria-hidden="true">→</span></>}</button>
               <p className="multi-fasta-note">{analysisKind === 'snv_analysis' ? '只分析当前选中的序列版本，每次提交一个碱基替换。' : '多条 FASTA 都会保存，本次任务分析第一条记录。即时分析不保存项目记录，且只接受一条序列。'}</p>
-              {analysisKind !== 'snv_analysis' && <button className="text-button direct-analysis" onClick={() => void analyzeImmediately()} disabled={!sequence.trim() || sequenceNucleotideCount > 100_000 || busy}>仅即时分析，不保存项目记录</button>}
+              {analysisKind !== 'snv_analysis' && <button className="text-button direct-analysis" onClick={() => void analyzeImmediately()} disabled={!sequence.trim() || sequenceNucleotideCount > 100_000 || (analysisKind === 'pwm_scan' && (!pwmInput || Boolean(pwmValidationError))) || busy}>仅即时分析，不保存项目记录</button>}
               {taskId && <p className="task-status"><span title={taskId}>任务 {taskId.slice(0, 8)}</span> · {taskStatus ? STATUS_LABEL[taskStatus] : '提交中'}</p>}
               <p className="privacy-note"><span>◌</span>序列保存在本机体验环境。</p>
             </section>

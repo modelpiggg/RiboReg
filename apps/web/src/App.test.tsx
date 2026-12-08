@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import App, { parsePwmInput } from './App';
+import App, { parsePwmInput, validatePwmInputForAnalysis } from './App';
 
 describe('RiboReg first-run UI', () => {
   it('renders the Chinese workspace and honest empty states without sample results', () => {
@@ -36,5 +36,28 @@ describe('SNV PWM input contract', () => {
       { motif_id: 'same', matrix: [{ A: 1, C: 0, G: 0, U: 0 }] },
       { motif_id: 'same', matrix: [{ A: 1, C: 0, G: 0, U: 0 }] },
     ]))).toThrow('motif_id 必须唯一');
+  });
+});
+
+describe('PWM scan input feedback contract', () => {
+  it('requires and validates PWM for scans while keeping PWM optional for SNV', () => {
+    const validPwm = '[{"A":1,"C":0,"G":0,"U":0}]';
+    const scanRequiredError = 'PWM 扫描需要至少一个有效概率矩阵。';
+    const jsonError = 'PWM 必须是有效的 JSON。';
+
+    expect(validatePwmInputForAnalysis('pwm_scan', '')).toEqual({ error: scanRequiredError });
+    expect(validatePwmInputForAnalysis('pwm_scan', '{invalid')).toEqual({ error: jsonError });
+    expect(validatePwmInputForAnalysis('pwm_scan', validPwm)).toEqual({
+      input: { pwm: [{ A: 1, C: 0, G: 0, U: 0 }] },
+      error: '',
+    });
+
+    expect(validatePwmInputForAnalysis('snv_analysis', '')).toEqual({ error: '' });
+    expect(validatePwmInputForAnalysis('snv_analysis', '{invalid')).toEqual({ error: jsonError });
+    expect(validatePwmInputForAnalysis('snv_analysis', validPwm)).toEqual({
+      input: { pwm: [{ A: 1, C: 0, G: 0, U: 0 }] },
+      error: '',
+    });
+    expect(validatePwmInputForAnalysis('sequence_stats', '{invalid')).toEqual({ error: '' });
   });
 });
