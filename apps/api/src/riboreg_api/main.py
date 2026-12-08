@@ -358,6 +358,7 @@ def visitor_export(request: Request) -> dict[str, object]:
                            "created_at": _iso_utc(item.created_at)} for item in sequences],
             "tasks": [{"task_id": item.task_id, "kind": item.payload.get("kind"), "status": item.status,
                        "payload": item.payload, "error_code": item.error_code,
+                       "error_message": item.error_message,
                        "created_at": _iso_utc(item.created_at)} for item in tasks],
             "results": [{"result_id": item.result_id, "task_id": item.task_id,
                          "result": item.result_json, "created_at": _iso_utc(item.created_at)} for item in results],
@@ -799,6 +800,7 @@ def task_list(request: Request, project_id: str | None = None, sample_id: str | 
         rows = session.execute(query.limit(200)).all()
         return [{"task_id": task.task_id, "kind": task.payload.get("kind", "unknown"),
                  "status": task.status, "attempts": task.attempts, "error_code": task.error_code,
+                 "error_message": task.error_message,
                  "project_id": task.project_id, "sample_id": task.sample_id, "sample_name": sample_name,
                  "sequence_version_id": task.sequence_version_id, "retry_of_task_id": task.retry_of_task_id,
                  "created_at": _iso_utc(task.created_at)}

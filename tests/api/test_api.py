@@ -117,6 +117,44 @@ def test_pwm_task_api_accepts_columns_and_persists_result_parameters(monkeypatch
         assert persisted["provenance"]["algorithm"]["parameters"] == {"threshold_bits": 1.5}
 
 
+def test_pwm_task_api_worker_executes_multi_pwm_payload(monkeypatch, tmp_path):
+    import json
+    from pathlib import Path
+    from riboreg_platform_core.domain.task_state import TaskStatus
+    from riboreg_worker.main import run_task
+
+    pwms = json.loads(Path("examples/synthetic-pwm.json").read_text(encoding="utf-8"))
+    with client_for(monkeypatch, tmp_path) as client:
+        task = client.post("/api/v1/tasks", headers={"Idempotency-Key": "pwm-multi-api-01"}, json={
+            "kind": "pwm_scan", "sequence": "ACG", "pwms": pwms,
+        })
+        assert task.status_code == 202
+        lease = task_queue().claim_next("api-pwm-multi-test")
+        assert lease and lease.task_id == task.json()["task_id"]
+        result = run_task(lease.payload)
+        assert [(hit["start"], hit["end"]) for hit in result["hits"]] == [(0, 3)]
+        assert result["hits"][0]["motif_id"] == "SYNTHETIC-DEMO-1"
+        assert task_queue().finish(lease, TaskStatus.SUCCEEDED, result)
+        persisted = client.get(f"/api/v1/tasks/{lease.task_id}").json()
+        assert persisted["status"] == "Succeeded"
+        assert persisted["result"]["hits"] == result["hits"]
+
+
+def test_failed_task_api_returns_persisted_owner_error_detail(monkeypatch, tmp_path):
+    with client_for(monkeypatch, tmp_path) as client:
+        task = client.post("/api/v1/tasks", headers={"Idempotency-Key": "task-error-detail-01"}, json={
+            "kind": "sequence_stats", "sequence": "ACGU",
+        }).json()
+        lease = task_queue().claim_next("api-error-detail-test")
+        assert lease and lease.task_id == task["task_id"]
+        task_queue().fail_or_retry(lease, "ValueError", retryable=False,
+                                   error_message="输入格式不正确。")
+        response = client.get(f"/api/v1/tasks/{lease.task_id}")
+        assert response.status_code == 200
+        assert response.json()["error_code"] == "ValueError"
+        assert response.json()["error_message"] == "输入格式不正确。"
+
+
 def test_snv_worker_task_requires_saved_sequence_and_persists_wt_mut_result(monkeypatch, tmp_path):
     """Exercise API route functions in-process to avoid Windows socketpair setup."""
     from riboreg_api.main import ProjectRequest, SampleRequest, SequenceUpload, TaskRequest

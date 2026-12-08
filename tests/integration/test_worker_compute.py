@@ -17,3 +17,25 @@ def test_worker_runs_user_pwm_scan_without_calling_it_experimental_evidence():
     result = run_task({"kind": "pwm_scan", "sequence": "ACGU", "pwm": pwm})
     assert [(hit["start"], hit["end"]) for hit in result["hits"]] == [(0, 2)]
     assert result["method"] == "user-provided PWM log-odds scan"
+
+
+def test_worker_scans_browser_contract_multi_pwm_payload_and_preserves_zero_hits():
+    import json
+    from pathlib import Path
+
+    pwms = json.loads(Path("examples/synthetic-pwm.json").read_text(encoding="utf-8"))
+    hit_result = run_task({"kind": "pwm_scan", "sequence": "ACG", "pwms": pwms})
+    assert [(hit["start"], hit["end"]) for hit in hit_result["hits"]] == [(0, 3)]
+    assert hit_result["hits"][0]["motif_id"] == "SYNTHETIC-DEMO-1"
+    assert hit_result["method"] == "user-provided PWM log-odds scan"
+
+    no_hit_result = run_task({"kind": "pwm_scan", "sequence": "UUU", "pwms": pwms})
+    assert no_hit_result["hits"] == []
+    assert no_hit_result["length"] == 3
+
+
+def test_worker_rejects_malformed_multi_pwm_payload():
+    import pytest
+
+    with pytest.raises(ValueError):
+        run_task({"kind": "pwm_scan", "sequence": "ACG", "pwms": [{"matrix": []}]})

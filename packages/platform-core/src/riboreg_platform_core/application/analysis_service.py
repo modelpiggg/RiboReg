@@ -31,10 +31,37 @@ def run_analysis(payload: dict[str, Any]) -> dict[str, object]:
         effective_background = ({base: 0.25 for base in "ACGU"}
                                 if background is None else background)
         threshold = float(parameters.get("threshold_bits", 0.0))
+        pwm = payload.get("pwm")
+        pwm_specs = payload.get("pwms")
+        if pwm is not None and pwm_specs is not None:
+            raise ValueError("pwm 与 pwms 不能同时提供，请只选择一种输入格式。")
+        if pwm_specs is None:
+            hits = scan_pwm(str(composition["sequence"]), pwm or [],
+                            background=effective_background, threshold=threshold)
+        else:
+            if not isinstance(pwm_specs, list) or not pwm_specs:
+                raise ValueError("至少提供一个用户 PWM 才能执行 Motif 扫描。")
+            seen_ids: set[str] = set()
+            hits = []
+            for spec in pwm_specs:
+                if not isinstance(spec, dict) or not isinstance(spec.get("matrix"), list):
+                    raise ValueError("每个 PWM 项都必须包含 motif_id 和 matrix 概率矩阵。")
+                motif_id = spec.get("motif_id")
+                if not isinstance(motif_id, str) or not motif_id.strip():
+                    raise ValueError("多 PWM 输入的每个 motif_id 都必须是非空字符串。")
+                if motif_id in seen_ids:
+                    raise ValueError("多 PWM 输入中的 motif_id 必须唯一。")
+                seen_ids.add(motif_id)
+                name = spec.get("name")
+                if name is not None and (not isinstance(name, str) or not name.strip()):
+                    raise ValueError("PWM name 如有提供，必须是非空字符串。")
+                motif_hits = scan_pwm(str(composition["sequence"]), spec["matrix"],
+                                      background=effective_background, threshold=threshold)
+                hits.extend({**hit, "motif_id": motif_id, "motif_name": name or motif_id}
+                            for hit in motif_hits)
         return {
             **composition,
-            "hits": scan_pwm(str(composition["sequence"]), payload.get("pwm", []),
-                             background=effective_background, threshold=threshold),
+            "hits": hits,
             "method": "user-provided PWM log-odds scan",
             "parameters": {"background": effective_background, "threshold_bits": threshold},
         }

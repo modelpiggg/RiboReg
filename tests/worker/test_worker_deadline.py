@@ -3,7 +3,7 @@ import time
 
 import pytest
 
-from riboreg_worker.main import TaskCancelledError, TaskTimeoutError, run_isolated_task
+from riboreg_worker.main import RemoteTaskError, TaskCancelledError, TaskTimeoutError, run_isolated_task, run_task
 
 
 def test_isolated_task_returns_before_deadline():
@@ -31,3 +31,15 @@ def test_cancelled_isolated_task_terminates_child_process():
                           cancellation_requested=lambda: True, poll_interval=0.02)
     assert not [child for child in multiprocessing.active_children()
                 if child.name == "riboreg-analysis-task"]
+
+
+def test_isolated_worker_preserves_domain_failure_details():
+    with pytest.raises(RemoteTaskError) as caught:
+        run_isolated_task(
+            {"kind": "pwm_scan", "sequence": "ACG", "pwms": [{"matrix": []}]},
+            30,
+            runner=run_task,
+        )
+    assert caught.value.error_type == "ValueError"
+    assert "PWM" in str(caught.value)
+    assert "analysis_service.py" in caught.value.remote_traceback

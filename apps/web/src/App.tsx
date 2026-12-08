@@ -80,6 +80,7 @@ type TaskRow = {
   sample_id: string | null;
   sample_name: string | null;
   error_code: string | null;
+  error_message?: string | null;
   retry_of_task_id?: string | null;
 };
 
@@ -365,7 +366,7 @@ export default function App() {
           return;
         }
         const task = await response.json() as {
-          status: TaskStatus; kind?: unknown; error_code?: string | null;
+          status: TaskStatus; kind?: unknown; error_code?: string | null; error_message?: string | null;
           result?: Analysis | null; provenance?: Provenance | null;
         };
         if (!active) return;
@@ -378,7 +379,7 @@ export default function App() {
         if (TERMINAL.has(task.status)) {
           if (task.status === 'Failed' || task.status === 'Cancelled') {
             setError(task.status === 'Failed'
-              ? `任务失败${task.error_code ? `（${task.error_code}）` : ''}。`
+              ? `任务失败${task.error_code ? `（${task.error_code}）` : ''}${task.error_message ? `：${task.error_message}` : '。'}`
               : '任务已取消。');
             setState('error');
           } else if (task.status === 'Succeeded') {
@@ -446,7 +447,7 @@ export default function App() {
       const response = await apiFetch(`/api/v1/tasks/${id}`);
       if (!response.ok) throw new Error('无法打开该历史任务。');
       const task = await response.json() as {
-        status: TaskStatus; kind?: unknown; error_code?: string | null;
+        status: TaskStatus; kind?: unknown; error_code?: string | null; error_message?: string | null;
         result?: Analysis | null; provenance?: Provenance | null;
       };
       setTaskId(id); setTaskStatus(task.status); setProvenance(task.provenance ?? null);
@@ -458,7 +459,9 @@ export default function App() {
       if (isAnalysisKind(task.kind)) setActiveKind(task.kind);
       if (task.result) { setResult(task.result); setState('idle'); }
       else if (task.status === 'Failed' || task.status === 'Cancelled') {
-        setError(task.status === 'Failed' ? `任务失败${task.error_code ? `（${task.error_code}）` : ''}。` : '任务已取消。');
+        setError(task.status === 'Failed'
+          ? `任务失败${task.error_code ? `（${task.error_code}）` : ''}${task.error_message ? `：${task.error_message}` : '。'}`
+          : '任务已取消。');
         setState('error');
       } else if (task.status === 'Succeeded') {
         setError('任务已完成，但服务未返回结果记录。'); setState('error');
@@ -794,7 +797,7 @@ export default function App() {
                   : <div className="result-state"><div className="empty-glyph"><span>A</span><span>U</span><span>G</span><span>C</span></div><strong>结果会在这里展开</strong><p>提交后可在这里查看结果。即时分析不会保存项目记录。</p></div>}
             </section>
           </div>
-          <section className="task-history" aria-label="历史分析任务"><div className="task-history-heading"><span className="eyebrow">TASK HISTORY</span><h3>最近任务</h3></div><div className="task-history-content">{historyState === 'loading' ? <p role="status">正在读取本地任务记录…</p> : historyState === 'error' ? <p role="alert">任务历史读取失败，请检查 API 连接。</p> : tasks.length ? tasks.slice(0, 8).map((task) => <div className="task-row" key={task.task_id}><button className="task-open" onClick={() => void openTask(task.task_id)}><strong title={task.task_id}>{task.task_id.slice(0, 8)}</strong><span>{ANALYSIS_LABEL[task.kind] ?? task.kind} · {task.sample_name ?? '未关联样本'} · {STATUS_LABEL[task.status] ?? task.status} · 尝试 {task.attempts}{task.error_code ? ` · ${task.error_code}` : ''}{task.retry_of_task_id ? ` · 重试自 ${task.retry_of_task_id.slice(0, 8)}` : ''}</span><time>{new Date(task.created_at).toLocaleString('zh-CN')}</time></button>{['Queued', 'Running', 'Retrying'].includes(task.status) && <button className="text-button" onClick={() => void cancelTask(task.task_id)}>取消</button>}{task.status === 'Failed' && <button className="text-button" onClick={() => void retryTask(task.task_id)}>重试</button>}</div>) : <p>还没有本地分析任务；保存并提交后，任务会关联到项目和样本。</p>}</div></section>
+          <section className="task-history" aria-label="历史分析任务"><div className="task-history-heading"><span className="eyebrow">TASK HISTORY</span><h3>最近任务</h3></div><div className="task-history-content">{historyState === 'loading' ? <p role="status">正在读取本地任务记录…</p> : historyState === 'error' ? <p role="alert">任务历史读取失败，请检查 API 连接。</p> : tasks.length ? tasks.slice(0, 8).map((task) => <div className="task-row" key={task.task_id}><button className="task-open" onClick={() => void openTask(task.task_id)}><strong title={task.task_id}>{task.task_id.slice(0, 8)}</strong><span>{ANALYSIS_LABEL[task.kind] ?? task.kind} · {task.sample_name ?? '未关联样本'} · {STATUS_LABEL[task.status] ?? task.status} · 尝试 {task.attempts}{task.error_code ? ` · ${task.error_code}` : ''}{task.error_message ? `：${task.error_message}` : ''}{task.retry_of_task_id ? ` · 重试自 ${task.retry_of_task_id.slice(0, 8)}` : ''}</span><time>{new Date(task.created_at).toLocaleString('zh-CN')}</time></button>{['Queued', 'Running', 'Retrying'].includes(task.status) && <button className="text-button" onClick={() => void cancelTask(task.task_id)}>取消</button>}{task.status === 'Failed' && <button className="text-button" onClick={() => void retryTask(task.task_id)}>重试</button>}</div>) : <p>还没有本地分析任务；保存并提交后，任务会关联到项目和样本。</p>}</div></section>
         </section>
 
         <section className="structure-section scroll-spy-section" id="structure" ref={structureSection}>

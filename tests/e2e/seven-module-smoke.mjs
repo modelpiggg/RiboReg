@@ -49,7 +49,10 @@ async function waitForTask(taskId, label) {
     task = await response.json();
     if (task.status === 'Succeeded') break;
     if (['Failed', 'Cancelled', 'Partial'].includes(task.status)) {
-      throw new Error(`${label} ended as ${task.status}: ${JSON.stringify(task.error ?? null)}`);
+      throw new Error(`${label} ended as ${task.status}: ${JSON.stringify({
+        error_code: task.error_code ?? null,
+        error_message: task.error_message ?? null,
+      })}`);
     }
     await new Promise((resolve) => setTimeout(resolve, 350));
   }

@@ -1,6 +1,6 @@
 # GitHub 首发文件白名单（候选）
 
-候选文件数：132。清单由当前 Git 可见且未被 `.gitignore` 排除的文件生成。仅含自有源码、必要配置、测试、文档及明确标记的合成示例；不含运行时数据。
+候选文件数：133。清单由当前 Git 可见且未被 `.gitignore` 排除的文件生成。仅含自有源码、必要配置、测试、文档及明确标记的合成示例；不含运行时数据。
 
 ## 文件清单
 
@@ -68,6 +68,7 @@
 - `migrations/versions/0010_reference_motifs.py`
 - `migrations/versions/0011_guest_workspaces.py`
 - `migrations/versions/0012_workspace_csrf_token.py`
+- `migrations/versions/0013_task_error_message.py`
 - `package.json`
 - `packages/bioengine/src/riboreg_bioengine/__init__.py`
 - `packages/bioengine/src/riboreg_bioengine/motif.py`

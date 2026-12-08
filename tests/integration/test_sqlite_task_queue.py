@@ -135,7 +135,7 @@ def test_guest_workspace_migration_refuses_unsafe_downgrade(tmp_path):
     migrate(path)
     connection = sqlite3.connect(path)
     try:
-        assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0012_workspace_csrf_token"
+        assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0013_task_error_message"
         assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
     finally:
@@ -157,12 +157,32 @@ def test_queue_idempotency_claim_and_result_survive_reopen(tmp_path):
     reopened = make_engine(path)
     task = SQLiteTaskQueue(reopened).get_task(first)
     assert task == {"task_id": first, "status": "Succeeded", "attempts": 1,
-                    "error_code": None, "result": {"length": 4}, "generation": 1,
+                    "error_code": None, "error_message": None,
+                    "result": {"length": 4}, "generation": 1,
                     "provenance": {"sequence_version_id": None,
                                    "algorithm": {"name": "sequence_stats", "version": "0.1.0", "tool_version": None,
                                                   "parameters": {}},
                                    "source": None}}
     reopened.dispose()
+
+
+def test_failure_detail_survives_database_reopen(tmp_path):
+    path = tmp_path / "failure-detail.sqlite"
+    engine = make_engine(path)
+    queue = SQLiteTaskQueue(engine)
+    task_id = queue.enqueue({"kind": "pwm_scan", "sequence": "ACG"}, "failure-detail-key")
+    lease = queue.claim_next("worker-test")
+    assert lease and lease.task_id == task_id
+    assert queue.fail_or_retry(lease, "ValueError", retryable=False,
+                               error_message="PWM 必须为非空的 A/C/G/U 概率列。") == TaskStatus.FAILED
+    engine.dispose()
+
+    reopened_engine = make_engine(path)
+    persisted = SQLiteTaskQueue(reopened_engine).get_task(task_id)
+    assert persisted["status"] == "Failed"
+    assert persisted["error_code"] == "ValueError"
+    assert persisted["error_message"] == "PWM 必须为非空的 A/C/G/U 概率列。"
+    reopened_engine.dispose()
 
 
 def test_atomic_competing_claims_only_one_wins(tmp_path):

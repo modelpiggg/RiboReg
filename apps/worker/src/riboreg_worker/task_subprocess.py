@@ -9,6 +9,7 @@ unreliable. The selected callable is imported after the child reports booted.
 from __future__ import annotations
 
 from importlib import import_module
+import traceback
 from typing import Any
 
 
@@ -22,7 +23,8 @@ def run_callable(connection: Any, module_name: str, qualname: str, payload: obje
         connection.send(("ok", target(payload)))
     except BaseException as exc:
         try:
-            connection.send(("error", type(exc).__name__, str(exc)[:1000]))
+            connection.send(("error", type(exc).__name__, str(exc)[:1000],
+                             "".join(traceback.format_tb(exc.__traceback__))[-8000:]))
         except (BrokenPipeError, EOFError, OSError):
             pass
     finally:

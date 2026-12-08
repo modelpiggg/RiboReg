@@ -6,6 +6,8 @@ import threading
 import time
 import hashlib
 import multiprocessing
+import sys
+import traceback
 from pathlib import Path
 from alembic import command
 from alembic.config import Config
@@ -65,6 +67,15 @@ class TaskCancelledError(RuntimeError):
     """A running task was stopped after its owner requested cancellation."""
 
 
+class RemoteTaskError(RuntimeError):
+    """An exception reported by the isolated task process."""
+
+    def __init__(self, error_type: str, message: str, remote_traceback: str = ""):
+        super().__init__(message)
+        self.error_type = error_type
+        self.remote_traceback = remote_traceback
+
+
 def _stop_child(process: multiprocessing.Process) -> None:
     if not process.is_alive():
         process.join(timeout=0)
@@ -121,7 +132,7 @@ def run_isolated_task(payload: object, timeout_seconds: int, *,
                     process.join(timeout=1)
                     raise RuntimeError("Analysis process exited during startup.") from exc
                 if ready[0] == "error":
-                    raise RuntimeError(f"{ready[1]}: {ready[2]}")
+                    raise RemoteTaskError(ready[1], ready[2], ready[3] if len(ready) > 3 else "")
                 if ready[0] == "starting":
                     continue
                 if ready[0] != "ready":
@@ -159,8 +170,9 @@ def run_isolated_task(payload: object, timeout_seconds: int, *,
                     _stop_child(process)
                 if message[0] == "ok":
                     return message[1]
-                _, error_type, error_message = message
-                raise RuntimeError(f"{error_type}: {error_message}")
+                _, error_type, error_message, *remote_traceback = message
+                raise RemoteTaskError(error_type, error_message,
+                                       remote_traceback[0] if remote_traceback else "")
             if not process.is_alive():
                 process.join(timeout=0)
                 if parent.poll():
@@ -204,15 +216,22 @@ def main() -> None:
                 queue.finish(lease, TaskStatus.SUCCEEDED, result)
         except TaskCancelledError:
             queue.finish(lease, TaskStatus.CANCELLED)
-        except TaskTimeoutError:
-            queue.fail_or_retry(lease, "task_timeout", retryable=False)
+        except TaskTimeoutError as exc:
+            queue.fail_or_retry(lease, "task_timeout", retryable=False, error_message=str(exc))
+        except RemoteTaskError as exc:
+            detail = exc.args[0] if exc.error_type == "ValueError" else "任务执行失败，请联系维护者并提供任务 ID。"
+            print(f"Analysis task failed task_id={lease.task_id} kind={lease.payload.get('kind')} error_type={exc.error_type}", file=sys.stderr, flush=True)
+            if exc.remote_traceback:
+                print(exc.remote_traceback, file=sys.stderr, flush=True)
+            queue.fail_or_retry(lease, exc.error_type, retryable=exc.error_type != "ValueError",
+                                error_message=detail, delay_seconds=min(300, 5 * (2 ** max(0, lease.generation - 1))))
         except Exception as exc:
-            if lease.payload.get("kind") == "rbp_evidence_import":
-                # This job contains public source data only; log the concise failure
-                # reason so import failures can be diagnosed without dumping payloads.
-                print(f"RBP evidence import failed: {type(exc).__name__}: {exc}", flush=True)
+            print(f"Analysis task failed task_id={lease.task_id} kind={lease.payload.get('kind')} error_type={type(exc).__name__}", file=sys.stderr, flush=True)
+            traceback.print_tb(exc.__traceback__, file=sys.stderr)
             delay = min(300, 5 * (2 ** max(0, lease.generation - 1)))
-            queue.fail_or_retry(lease, type(exc).__name__, retryable=not isinstance(exc, ValueError), delay_seconds=delay)
+            detail = str(exc) if isinstance(exc, ValueError) else "任务执行失败，请联系维护者并提供任务 ID。"
+            queue.fail_or_retry(lease, type(exc).__name__, retryable=not isinstance(exc, ValueError),
+                                error_message=detail, delay_seconds=delay)
         finally:
             stop.set()
             heartbeat.join(timeout=1)

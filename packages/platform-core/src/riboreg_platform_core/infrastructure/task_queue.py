@@ -212,13 +212,15 @@ class SQLiteTaskQueue:
                     source_id=source_id or task.payload.get("_source_id"), generation=lease.generation, result_json=result, created_at=now,
                 ))
             task.status = status.value
+            task.error_code = task.error_message = None
             task.lease_owner = task.lease_token = None
             task.lease_expires_at = task.heartbeat_at = None
             task.updated_at = now
             return True
         return self._immediate(op)
 
-    def fail_or_retry(self, lease: Lease, error_code: str, *, retryable: bool, delay_seconds: int = 5) -> TaskStatus | None:
+    def fail_or_retry(self, lease: Lease, error_code: str, *, retryable: bool,
+                      error_message: str | None = None, delay_seconds: int = 5) -> TaskStatus | None:
         now = utcnow()
         def op(session: Session) -> TaskStatus | None:
             task = self._valid_running(session, lease, now)
@@ -231,7 +233,8 @@ class SQLiteTaskQueue:
             else:
                 target = TaskStatus.FAILED
             validate_transition(TaskStatus(task.status), target)
-            task.status, task.error_code = target.value, error_code
+            task.status, task.error_code = target.value, error_code[:96]
+            task.error_message = error_message[:1000] if error_message else None
             task.available_at = now + timedelta(seconds=max(0, delay_seconds))
             task.lease_owner = task.lease_token = None
             task.lease_expires_at = task.heartbeat_at = None
@@ -251,6 +254,7 @@ class SQLiteTaskQueue:
                           TaskStatus.RETRYING if task.attempts < task.max_attempts else TaskStatus.FAILED)
                 validate_transition(TaskStatus(task.status), target)
                 task.status, task.error_code = target.value, "worker_lease_expired"
+                task.error_message = "Worker 任务租约已过期，任务已重新排队或失败。"
                 task.available_at = now + timedelta(seconds=max(0, retry_delay_seconds))
                 task.lease_generation += 1
                 task.lease_owner = task.lease_token = None
@@ -269,7 +273,8 @@ class SQLiteTaskQueue:
             algorithm = session.get(AlgorithmRecord, latest.algorithm_id) if latest and latest.algorithm_id else None
             source = session.get(DataSourceRecord, latest.source_id) if latest and latest.source_id else None
             return {"task_id": task.task_id, "status": task.status, "attempts": task.attempts,
-                    "error_code": task.error_code, "result": latest.result_json if latest else None,
+                    "error_code": task.error_code, "error_message": task.error_message,
+                    "result": latest.result_json if latest else None,
                     "generation": latest.generation if latest else None,
                     "provenance": ({"sequence_version_id": task.sequence_version_id,
                                     "algorithm": {"name": algorithm.name, "version": algorithm.version,
