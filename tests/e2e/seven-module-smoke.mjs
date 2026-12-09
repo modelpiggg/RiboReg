@@ -243,6 +243,14 @@ try {
   await structureSection.getByLabel('重置视角', { exact: true }).click();
 
   const hairpinSequence = 'GCGCGAAAACGCGC';
+  const mappingSequenceSelect = structureSection.getByLabel('选择 RNA 序列', { exact: true });
+  await mappingSequenceSelect.waitFor({ state: 'visible', timeout: 30_000 });
+  assert.equal(await mappingSequenceSelect.isEnabled(), true, 'viewer has loaded the selected sample sequence list');
+  const existingSequenceOptions = await mappingSequenceSelect.locator('option').evaluateAll((options) =>
+    options.map((option) => option.value).filter(Boolean));
+  assert.ok(existingSequenceOptions.length > 0, 'viewer has existing sequence options before the new sequence is saved');
+  assert.equal(await structureSection.getByLabel('选择 RNA 样本', { exact: true }).inputValue(), sample.sample_id,
+    'viewer remains on the same sample while a sequence is saved');
   const hairpinStats = await submitAnalysis('sequence_stats', `>synthetic_hairpin_demo\n${hairpinSequence}`, 'synthetic_hairpin_sequence');
   assert.match(await hairpinStats.result.innerText(), /14\s*nt/i);
   const versionsHttp = await context.request.get(`${baseUrl}/api/v1/samples/${sample.sample_id}/sequences`);
@@ -254,7 +262,15 @@ try {
   await uploadInput.setInputFiles(demoPath);
   await structureSection.locator('.viewer-status').filter({ hasText: /已加载并保存 rna-hairpin-demo\.pdb/i })
     .waitFor({ state: 'visible', timeout: 30_000 });
-  await structureSection.getByLabel('选择 RNA 序列', { exact: true }).selectOption(hairpinVersion.sequence_version_id);
+  await page.waitForFunction((sequenceVersionId) => {
+    const selector = document.querySelector('section#structure.structure-section.scroll-spy-section select[aria-label="选择 RNA 序列"]');
+    return selector && Array.from(selector.options).some((option) => option.value === sequenceVersionId);
+  }, hairpinVersion.sequence_version_id, { timeout: 30_000 });
+  assert.equal(await mappingSequenceSelect.locator('option').evaluateAll((options, sequenceVersionId) =>
+    options.filter((option) => option.value === sequenceVersionId).length, hairpinVersion.sequence_version_id),
+  1, 'newly saved sequence appears exactly once without reloading the page');
+  await mappingSequenceSelect.selectOption(hairpinVersion.sequence_version_id);
+  summary.modules.structure_viewer.sequence_refreshed_without_page_reload = true;
   const mappingSubmit = page.waitForResponse((response) =>
     response.url().endsWith('/api/v1/structure-mapping-tasks') && response.request().method() === 'POST');
   await structureSection.getByRole('button', { name: '提交序列映射', exact: true }).click();

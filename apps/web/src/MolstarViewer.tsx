@@ -4,7 +4,7 @@ import type { PluginUIContext } from 'molstar/lib/mol-plugin-ui/context';
 import type { SchemaItem } from 'molstar/lib/mol-model/structure/structure/element/schema';
 
 type SampleOption = { sample_id: string; name: string };
-type Props = { sampleId?: string; samples?: SampleOption[]; onSampleChange?: (sampleId: string) => void; mappingTaskId?: string };
+type Props = { sampleId?: string; sequenceRevision?: number; samples?: SampleOption[]; onSampleChange?: (sampleId: string) => void; mappingTaskId?: string };
 type Representation = 'cartoon' | 'ball-and-stick' | 'spacefill';
 type ColorMode = 'rna-base' | 'element-symbol' | 'chain-id';
 type Sequence = { sequence_version_id: string; version: number; normalized_sequence: string; created_at: string };
@@ -73,7 +73,7 @@ async function applyStructureRepresentation(plugin: PluginUIContext, representat
   }
 }
 
-export function MolstarViewer({ sampleId, samples = [], onSampleChange, mappingTaskId }: Props) {
+export function MolstarViewer({ sampleId, sequenceRevision = 0, samples = [], onSampleChange, mappingTaskId }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const viewerFrame = useRef<HTMLDivElement>(null);
   const pluginRef = useRef<PluginUIContext | null>(null);
@@ -204,7 +204,7 @@ export function MolstarViewer({ sampleId, samples = [], onSampleChange, mappingT
       setSampleDataState('error');
     });
     return () => { active = false; };
-  }, [sampleId]);
+  }, [sampleId, sequenceRevision]);
 
   useEffect(() => {
     if (!ready || !sampleId || sampleDataState !== 'ready' || !assetId || assetId === loadedAssetId || loadingAssetId.current === assetId) return;

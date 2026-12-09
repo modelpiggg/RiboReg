@@ -166,6 +166,7 @@ export default function App() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [sample, setSample] = useState<Sample | null>(null);
   const [samples, setSamples] = useState<Sample[]>([]);
+  const [sequenceRevision, setSequenceRevision] = useState(0);
   const [savedSequences, setSavedSequences] = useState<SavedSequence[]>([]);
   const [savedSequenceId, setSavedSequenceId] = useState('');
   const [snvPosition, setSnvPosition] = useState('');
@@ -554,6 +555,7 @@ export default function App() {
       }
       const records = await saved.json() as Array<{ sequence_version_id: string }>;
       if (!records.length) throw new Error('FASTA 中没有可提交的序列记录。');
+      setSequenceRevision((revision) => revision + 1);
       const queued = await apiFetch('/api/v1/tasks', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
@@ -803,7 +805,7 @@ export default function App() {
         <section className="structure-section scroll-spy-section" id="structure" ref={structureSection}>
           <div className="section-intro"><div><span className="eyebrow">MOLECULAR VIEWER</span><h2>查看 RNA 与三维结构的对应关系。</h2></div><p>选择已保存序列和结构文件，查看 RNA 链匹配结果；近似匹配需确认。</p></div>
           {loadViewer
-            ? <Suspense fallback={<div className="viewer-card viewer-stage" role="status">正在加载三维结构浏览器…</div>}><MolstarViewer sampleId={sample?.sample_id} samples={samples} onSampleChange={(id) => setSample(samples.find((item) => item.sample_id === id) ?? null)} mappingTaskId={mappingTaskId} /></Suspense>
+            ? <Suspense fallback={<div className="viewer-card viewer-stage" role="status">正在加载三维结构浏览器…</div>}><MolstarViewer sampleId={sample?.sample_id} sequenceRevision={sequenceRevision} samples={samples} onSampleChange={(id) => setSample(samples.find((item) => item.sample_id === id) ?? null)} mappingTaskId={mappingTaskId} /></Suspense>
             : <div className="viewer-card viewer-deferred viewer-stage" role="status"><span className="orbit-mark"><i /><i /><i /></span><p>滚动到这里时再加载 Mol*，不影响前面的序列分析。</p></div>}
         </section>
 
