@@ -206,7 +206,8 @@ try {
     reason: 'No real ENCODE source file is bundled/imported into a new database.' };
 
   // The viewer and mapping are tested only with the explicitly artificial repository PDB.
-  const structureSection = page.locator('#structure');
+  const structureSection = page.locator('section#structure.structure-section.scroll-spy-section');
+  assert.equal(await structureSection.count(), 1, 'structure selector uniquely identifies the page section');
   await structureSection.scrollIntoViewIfNeeded();
   await structureSection.locator('.structure-demo-note').waitFor({ state: 'visible', timeout: 120_000 });
   const molstarHost = structureSection.locator('.molstar-host[data-ready="true"]');
