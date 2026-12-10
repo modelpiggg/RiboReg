@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:4bfaf26a-85cd-4a0a-8596-52112e4f98a3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T00:00:00Z",
+    "timestamp": "2026-12-10T00:00:00Z",
     "component": {
       "type": "application",
       "name": "RiboReg",
@@ -33,7 +33,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -54,7 +54,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -75,7 +75,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -96,7 +96,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -117,17 +117,17 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "official 1.88 license statement reviewed; exact wheel file-level contents not reviewed because not redistributed"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
-          "value": "https://pypi.org/project/biopython/1.88/"
+          "value": "https://biopython.org/docs/latest/Tutorial/chapter_introduction.html#how-is-biopython-licensed"
         }
       ],
       "licenses": [
         {
           "license": {
-            "name": "Biopython License Agreement; some files also BSD-3-Clause"
+            "name": "Biopython License Agreement"
           }
         }
       ]
@@ -140,7 +140,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -161,7 +161,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -182,11 +182,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://pypi.org/project/colorama/0.4.6/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -198,7 +203,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -219,11 +224,11 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
-          "value": "https://pypi.org/project/gemmi/0.7.5/"
+          "value": "https://gemmi.readthedocs.io/en/stable/program.html"
         }
       ],
       "licenses": [
@@ -240,7 +245,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -261,7 +266,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -282,7 +287,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -303,7 +308,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -324,7 +329,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -345,7 +350,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -366,7 +371,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -387,7 +392,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -408,11 +413,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://pypi.org/project/numpy/2.4.6/"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -424,11 +434,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
-          "value": "https://pypi.org/project/opentelemetry-api/1.45.3/"
+          "value": "https://pypi.org/pypi/opentelemetry-api/1.45.3/json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -440,11 +455,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
-          "value": "https://pypi.org/project/packaging/26.4/"
+          "value": "https://pypi.org/pypi/packaging/26.4/json"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
         }
       ]
     },
@@ -456,7 +476,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -477,7 +497,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -498,7 +518,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -519,7 +539,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -540,7 +560,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -561,7 +581,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -582,7 +602,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -603,7 +623,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -624,7 +644,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -645,7 +665,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -666,7 +686,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -687,7 +707,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -708,7 +728,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -729,7 +749,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -750,17 +770,17 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "exact v2.8.0 COPYING reviewed; distribution/combined-product terms need maintainer assessment"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
-          "value": "https://github.com/ViennaRNA/ViennaRNA/blob/v2.8.0/COPYING"
+          "value": "https://pypi.org/project/ViennaRNA/2.8.0/"
         }
       ],
       "licenses": [
         {
           "license": {
-            "name": "ViennaRNA v2.8.0 COPYING (custom terms; no SPDX identifier)"
+            "name": "CUSTOM (ViennaRNA COPYING; no SPDX identifier)"
           }
         }
       ]
@@ -773,7 +793,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -794,7 +814,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -815,11 +835,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@dimforge/rapier3d-compat/0.12.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -832,10 +857,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/aix-ppc64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -848,10 +876,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/android-arm/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -864,10 +895,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/android-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -880,10 +914,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/android-x64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -896,10 +933,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/darwin-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -912,10 +952,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/darwin-x64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -928,10 +971,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/freebsd-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -944,10 +990,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/freebsd-x64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -960,10 +1009,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-arm/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -976,10 +1028,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -992,10 +1047,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-ia32/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1008,10 +1066,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-loong64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1024,10 +1085,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-mips64el/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1040,10 +1104,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-ppc64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1056,10 +1123,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-riscv64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1072,10 +1142,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-s390x/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1088,10 +1161,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/linux-x64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1104,10 +1180,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/netbsd-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1120,10 +1199,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/netbsd-x64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1136,10 +1218,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/openbsd-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1152,10 +1237,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/openbsd-x64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1168,10 +1256,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/openharmony-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1184,10 +1275,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/sunos-x64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1200,10 +1294,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/win32-arm64/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1216,10 +1313,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@esbuild/win32-ia32/0.28.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1231,11 +1331,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@esbuild/win32-x64/0.28.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1247,11 +1352,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/1.6.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1263,11 +1373,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@oxc-project/types/0.160.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1280,10 +1395,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.android-arm64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1296,10 +1414,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.android-x64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1312,10 +1433,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.darwin-arm64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1328,10 +1452,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.darwin-x64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1344,10 +1471,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.freebsd-x64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1360,10 +1490,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-arm64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1376,10 +1509,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-arm64-musl/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1392,10 +1528,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-loong64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1408,10 +1547,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-ppc64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1424,10 +1566,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-riscv64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1440,10 +1585,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-s390x/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1456,10 +1604,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-x64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1472,10 +1623,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.linux-x64-musl/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1488,10 +1642,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.netbsd-x64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1504,10 +1661,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.win32-arm64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1520,10 +1680,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@pnpm/exe.win32-x64/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1536,10 +1699,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1552,10 +1718,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-android-arm64/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1568,10 +1737,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1584,10 +1756,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1600,10 +1775,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1616,10 +1794,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1632,10 +1813,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1648,10 +1832,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1664,10 +1851,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1680,10 +1870,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1696,10 +1889,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1712,10 +1908,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1728,10 +1927,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1744,10 +1946,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1760,10 +1965,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/1.3.4"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1775,11 +1983,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/1.3.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1791,11 +2004,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@rolldown/pluginutils/1.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -1808,10 +2026,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1824,10 +2045,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-android-arm64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1840,10 +2064,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-android-x64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1856,10 +2083,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1872,10 +2102,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1888,10 +2121,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1904,10 +2140,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1920,10 +2159,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1936,10 +2178,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1952,10 +2197,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1968,10 +2216,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -1984,10 +2235,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2000,10 +2254,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2016,10 +2273,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2032,10 +2292,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2048,10 +2311,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2064,10 +2330,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2080,10 +2349,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2096,10 +2368,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2112,10 +2387,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2128,10 +2406,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2144,10 +2425,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2160,10 +2444,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2176,10 +2463,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/4.69.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2191,11 +2481,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/4.69.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2207,11 +2502,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/4.69.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2223,11 +2523,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@scarf/scarf/1.4.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -2239,11 +2544,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@standard-schema/spec/1.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2255,11 +2565,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@tweenjs/tween.js/23.1.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2271,11 +2586,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/argparse/2.0.17"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2287,11 +2607,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/benchmark/2.1.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2303,11 +2628,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/body-parser/2.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2319,11 +2649,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/chai/5.2.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2335,11 +2670,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/compression/1.8.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2351,11 +2691,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/connect/3.4.38"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2367,11 +2712,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/debug/4.1.13"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2383,11 +2733,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/deep-eql/4.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2399,11 +2754,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/estree/1.0.11"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2415,11 +2775,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/estree-jsx/1.0.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2431,11 +2796,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/express/5.0.6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2447,11 +2817,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/express-serve-static-core/5.1.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2463,11 +2838,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/hast/3.0.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2479,11 +2859,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/http-errors/2.0.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2495,11 +2880,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/mdast/4.0.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2511,11 +2901,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/ms/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2527,11 +2922,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/node/22.20.7"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2543,11 +2943,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/qs/6.15.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2559,11 +2964,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/range-parser/1.2.7"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2575,11 +2985,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/react/19.2.15"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2591,11 +3006,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/react-dom/19.2.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2607,11 +3027,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/send/1.2.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2623,11 +3048,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/serve-static/2.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2639,11 +3069,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/stats.js/0.17.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2655,11 +3090,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/swagger-ui-dist/3.30.6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2671,11 +3111,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/three/0.187.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2687,11 +3132,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/unist/2.0.11"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2703,11 +3153,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/unist/3.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2719,11 +3174,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@types/webxr/0.5.24"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -2736,10 +3196,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2752,10 +3215,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2768,10 +3234,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2784,10 +3253,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2800,10 +3272,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2816,10 +3291,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-arm/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2832,10 +3310,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2848,10 +3329,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2864,10 +3348,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-mips64el/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2880,10 +3367,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-ppc64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2896,10 +3386,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-riscv64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2912,10 +3405,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-s390x/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2928,10 +3424,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-linux-x64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2944,10 +3443,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2960,10 +3462,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-netbsd-x64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2976,10 +3481,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -2992,10 +3500,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-openbsd-x64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -3008,10 +3519,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-sunos-x64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -3024,10 +3538,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/@typescript/typescript-win32-arm64/7.0.2"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -3039,11 +3556,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@typescript/typescript-win32-x64/7.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -3055,11 +3577,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@ungap/structured-clone/1.4.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "ISC"
         }
       ]
     },
@@ -3071,11 +3598,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitejs/plugin-react/6.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3087,11 +3619,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitest/expect/4.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3103,11 +3640,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitest/mocker/4.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3119,11 +3661,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitest/pretty-format/4.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3135,11 +3682,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitest/runner/4.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3151,11 +3703,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitest/snapshot/4.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3167,11 +3724,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitest/spy/4.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3183,11 +3745,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/@vitest/utils/4.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3199,11 +3766,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/accepts/2.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3215,11 +3787,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/argparse/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Python-2.0"
         }
       ]
     },
@@ -3231,11 +3808,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/assertion-error/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3247,11 +3829,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/bail/2.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3263,11 +3850,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/body-parser/2.4.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3279,11 +3871,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/bytes/3.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3295,11 +3892,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/call-bind-apply-helpers/1.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3311,11 +3913,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/call-bound/1.0.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3327,11 +3934,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/ccount/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3343,11 +3955,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/chai/6.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3359,11 +3976,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/character-entities/2.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3375,11 +3997,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/character-entities-html4/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3391,11 +4018,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/character-entities-legacy/3.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3407,11 +4039,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/character-reference-invalid/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3423,11 +4060,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/comma-separated-tokens/2.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3439,11 +4081,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/compressible/2.0.18"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3455,11 +4102,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/compression/1.8.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3471,11 +4123,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/content-disposition/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3487,11 +4144,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/content-type/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3503,11 +4165,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/cookie/0.7.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3519,11 +4186,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/cookie-signature/1.2.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3535,11 +4207,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/cors/2.8.6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3551,11 +4228,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/csstype/3.2.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3567,11 +4249,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/debug/2.6.9"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3583,11 +4270,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/debug/4.4.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3599,11 +4291,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/decode-named-character-reference/1.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3615,11 +4312,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/depd/2.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3631,11 +4333,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/dequal/2.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3647,11 +4354,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/destroy/1.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3663,11 +4375,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/detect-libc/2.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -3679,11 +4396,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/devlop/1.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3695,11 +4417,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/dunder-proto/1.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3711,11 +4438,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/ee-first/1.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3727,11 +4459,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/encodeurl/2.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3743,11 +4480,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/es-define-property/1.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3759,11 +4501,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/es-errors/1.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3775,11 +4522,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/es-module-lexer/1.7.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3791,11 +4543,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/es-object-atoms/1.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3807,11 +4564,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/esbuild/0.28.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3823,11 +4585,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/escape-html/1.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3839,11 +4606,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/escape-string-regexp/5.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3855,11 +4627,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/estree-util-is-identifier-name/3.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3871,11 +4648,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/estree-walker/3.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3887,11 +4669,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/etag/1.8.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3903,11 +4690,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/expect-type/1.4.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -3919,11 +4711,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/express/5.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3935,11 +4732,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/extend/3.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3951,11 +4753,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/fdir/6.5.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3967,11 +4774,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/fflate/0.8.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3983,11 +4795,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/finalhandler/2.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -3999,11 +4816,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/forwarded/0.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4015,11 +4837,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/fp-ts/2.16.11"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4031,11 +4858,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/fresh/2.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4048,10 +4880,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/fsevents/2.3.3"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4063,11 +4898,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/function-bind/1.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4079,11 +4919,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/get-intrinsic/1.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4095,11 +4940,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/get-proto/1.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4111,11 +4961,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/gopd/1.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4127,11 +4982,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/h264-mp4-encoder/1.0.12"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4143,11 +5003,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/has-symbols/1.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4159,11 +5024,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/hasown/2.0.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4175,11 +5045,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/hast-util-to-jsx-runtime/2.3.7"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4191,11 +5066,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/hast-util-whitespace/3.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4207,11 +5087,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/html-url-attributes/3.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4223,11 +5108,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/http-errors/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4239,11 +5129,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/iconv-lite/0.7.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4255,11 +5150,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/immutable/5.2.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4271,11 +5171,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/inherits/2.0.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "ISC"
         }
       ]
     },
@@ -4287,11 +5192,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/inline-style-parser/0.2.9"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4303,11 +5213,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/io-ts/2.2.22"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4319,11 +5234,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/ipaddr.js/1.9.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4335,11 +5255,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/is-alphabetical/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4351,11 +5276,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/is-alphanumerical/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4367,11 +5297,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/is-decimal/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4383,11 +5318,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/is-hexadecimal/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4399,11 +5339,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/is-plain-obj/4.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4415,11 +5360,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/is-promise/4.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4431,11 +5381,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/lightningcss/1.33.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
         }
       ]
     },
@@ -4448,10 +5403,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-android-arm64/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4464,10 +5422,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-darwin-arm64/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4480,10 +5441,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-darwin-x64/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4496,10 +5460,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-freebsd-x64/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4512,10 +5479,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4528,10 +5498,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4544,10 +5517,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-linux-arm64-musl/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4560,10 +5536,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-linux-x64-gnu/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4576,10 +5555,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-linux-x64-musl/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4592,10 +5574,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/1.33.0"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -4607,11 +5592,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/1.33.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
         }
       ]
     },
@@ -4623,11 +5613,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/longest-streak/3.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4639,11 +5634,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/magic-string/0.30.21"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4655,11 +5655,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/markdown-table/3.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4671,11 +5676,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/math-intrinsics/1.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4687,11 +5697,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-find-and-replace/3.0.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4703,11 +5718,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-from-markdown/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4719,11 +5739,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-gfm/3.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4735,11 +5760,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/2.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4751,11 +5781,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-gfm-footnote/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4767,11 +5802,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-gfm-strikethrough/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4783,11 +5823,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-gfm-table/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4799,11 +5844,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-gfm-task-list-item/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4815,11 +5865,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-mdx-expression/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4831,11 +5886,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-mdx-jsx/3.2.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4847,11 +5907,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-mdxjs-esm/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4863,11 +5928,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-phrasing/4.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4879,11 +5949,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-to-hast/13.2.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4895,11 +5970,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-to-markdown/2.2.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4911,11 +5991,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mdast-util-to-string/4.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4927,11 +6012,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/media-typer/1.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4943,11 +6033,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/merge-descriptors/2.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4959,11 +6054,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/meshoptimizer/1.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4975,11 +6075,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark/4.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -4991,11 +6096,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-core-commonmark/2.0.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5007,11 +6117,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-extension-gfm/3.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5023,11 +6138,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-extension-gfm-autolink-literal/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5039,11 +6159,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-extension-gfm-footnote/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5055,11 +6180,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-extension-gfm-strikethrough/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5071,11 +6201,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-extension-gfm-table/2.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5087,11 +6222,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-extension-gfm-tagfilter/2.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5103,11 +6243,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-extension-gfm-task-list-item/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5119,11 +6264,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-factory-destination/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5135,11 +6285,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-factory-label/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5151,11 +6306,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-factory-space/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5167,11 +6327,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-factory-title/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5183,11 +6348,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-factory-whitespace/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5199,11 +6369,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-character/2.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5215,11 +6390,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-chunked/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5231,11 +6411,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-classify-character/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5247,11 +6432,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-combine-extensions/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5263,11 +6453,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-decode-numeric-character-reference/2.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5279,11 +6474,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-decode-string/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5295,11 +6495,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-edit-map/1.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5311,11 +6516,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-encode/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5327,11 +6537,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-html-tag-name/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5343,11 +6558,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-normalize-identifier/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5359,11 +6579,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-resolve-all/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5375,11 +6600,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-sanitize-uri/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5391,11 +6621,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-subtokenize/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5407,11 +6642,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-symbol/2.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5423,11 +6663,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/micromark-util-types/2.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5439,11 +6684,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mime-db/1.54.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5455,11 +6705,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mime-types/3.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5471,7 +6726,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -5492,11 +6747,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/ms/2.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5508,11 +6768,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/ms/2.1.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5524,11 +6789,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/mutative/1.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5540,11 +6810,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/nanoid/3.3.20"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5556,11 +6831,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/napi-windows-process-start-time/0.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5572,11 +6852,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/negotiator/0.6.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5588,11 +6873,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/negotiator/1.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5604,11 +6894,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/object-assign/4.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5620,11 +6915,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/object-inspect/1.14.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5636,11 +6936,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/obug/2.2.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5652,11 +6957,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/on-finished/2.4.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5668,11 +6978,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/on-headers/1.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5684,11 +6999,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/once/1.4.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "ISC"
         }
       ]
     },
@@ -5700,11 +7020,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/parse-entities/4.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5716,11 +7041,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/parseurl/1.3.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5732,11 +7062,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/path-to-regexp/8.4.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5748,11 +7083,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/pathe/2.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5764,11 +7104,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/picocolors/1.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "ISC"
         }
       ]
     },
@@ -5780,11 +7125,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/picomatch/4.0.7"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5796,7 +7146,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -5817,11 +7167,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/playwright-core/1.65.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -5834,10 +7189,13 @@
         {
           "name": "riboreg:license-audit-status",
           "value": "NEEDS_REVIEW"
-        },
+        }
+      ],
+      "licenses": [
         {
-          "name": "riboreg:license-source",
-          "value": "https://registry.npmjs.org/pnpm/12.25.1"
+          "license": {
+            "name": "NEEDS_REVIEW"
+          }
         }
       ]
     },
@@ -5849,11 +7207,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/postcss/8.5.34"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5865,11 +7228,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/property-information/7.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5881,11 +7249,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/proxy-addr/2.0.8"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5897,11 +7270,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/qs/6.17.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -5913,11 +7291,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/range-parser/1.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5929,11 +7312,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/raw-body/3.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -5945,7 +7333,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -5966,7 +7354,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -5987,11 +7375,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/react-markdown/10.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6003,11 +7396,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/remark-gfm/4.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6019,11 +7417,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/remark-parse/11.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6035,11 +7438,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/remark-rehype/11.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6051,11 +7459,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/remark-stringify/11.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6067,11 +7480,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/rolldown/1.3.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6083,11 +7501,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/rollup/4.69.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6099,11 +7522,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/router/2.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6115,11 +7543,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/rxjs/7.8.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -6131,11 +7564,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/safe-buffer/5.2.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6147,11 +7585,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/safer-buffer/2.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6163,11 +7606,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/scheduler/0.28.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6179,11 +7627,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/send/1.2.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6195,11 +7648,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/serve-static/2.2.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6211,11 +7669,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/setprototypeof/1.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "ISC"
         }
       ]
     },
@@ -6227,11 +7690,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/side-channel/1.1.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6243,11 +7711,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/side-channel-list/1.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6259,11 +7732,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/side-channel-map/1.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6275,11 +7753,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/side-channel-weakmap/1.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6291,11 +7774,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/siginfo/2.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "ISC"
         }
       ]
     },
@@ -6307,11 +7795,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/source-map-js/1.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
         }
       ]
     },
@@ -6323,11 +7816,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/space-separated-tokens/2.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6339,11 +7837,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/stackback/0.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6355,11 +7858,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/statuses/2.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6371,11 +7879,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/std-env/3.10.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6387,11 +7900,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/stringify-entities/4.0.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6403,11 +7921,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/style-to-object/2.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6419,11 +7942,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/swagger-ui-dist/5.36.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
         }
       ]
     },
@@ -6435,7 +7963,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -6456,11 +7984,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/tinybench/2.9.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6472,11 +8005,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/tinyexec/1.4.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6488,11 +8026,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/tinyglobby/0.2.17"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6504,11 +8047,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/tinyrainbow/3.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6520,11 +8068,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/toidentifier/1.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6536,11 +8089,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/trim-lines/3.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6552,11 +8110,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/trough/2.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6568,11 +8131,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/tslib/2.9.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "0BSD"
         }
       ]
     },
@@ -6584,11 +8152,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/type-is/2.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6600,7 +8173,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -6621,11 +8194,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/undici-types/6.21.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6637,11 +8215,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/unified/11.0.5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6653,11 +8236,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/unist-util-is/6.0.1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6669,11 +8257,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/unist-util-position/5.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6685,11 +8278,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/unist-util-stringify-position/4.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6701,11 +8299,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/unist-util-visit/5.2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6717,11 +8320,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/unist-util-visit-parents/6.1.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6733,11 +8341,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/unpipe/1.0.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6749,11 +8362,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/vary/1.1.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6765,11 +8383,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/vfile/6.0.3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6781,11 +8404,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/vfile-message/4.0.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6797,11 +8425,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/vite/7.3.8"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6813,7 +8446,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -6834,7 +8467,7 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "verified-from-exact-version-metadata"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
@@ -6855,11 +8488,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/why-is-node-running/2.3.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     },
@@ -6871,11 +8509,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/wrappy/1.0.2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "ISC"
         }
       ]
     },
@@ -6887,11 +8530,16 @@
       "properties": [
         {
           "name": "riboreg:license-audit-status",
-          "value": "NEEDS_REVIEW"
+          "value": "verified-from-exact-version-license-source"
         },
         {
           "name": "riboreg:license-source",
           "value": "https://registry.npmjs.org/zwitch/2.0.4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
         }
       ]
     }

@@ -73,6 +73,13 @@ function redactDiagnosticText(value) {
     .replace(/((?:^|\n)\s*(?:-\s*)?(?:cookie|set-cookie|authorization|proxy-authorization|x-csrf-token|x-api-key)\s*:\s*)[^\r\n]*/gi, '$1[REDACTED]')
     .replace(/\briboreg_visitor=[^;\s,]+/gi, 'riboreg_visitor=[REDACTED]');
 }
+function serializeDiagnostic(value) {
+  const sensitiveField = /^(?:cookie|set-cookie|authorization|proxy-authorization|x-csrf-token|x-api-key|csrf[_-]?token|access[_-]?token|refresh[_-]?token)$/i;
+  return JSON.stringify(value, (key, item) => {
+    if (typeof item !== 'string') return item;
+    return sensitiveField.test(key) ? '[REDACTED]' : redactDiagnosticText(item);
+  }, 2);
+}
 function isSameOrigin(url) {
   try { return new URL(url).origin === baseOrigin; } catch { return false; }
 }
@@ -790,8 +797,8 @@ try {
   await Promise.allSettled(taskListObservationPromises);
   summary.task_list_observations = taskListObservations;
   await mkdir(artifactDir, { recursive: true });
-  await writeFile(resolve(artifactDir, 'seven-module-results.json'), JSON.stringify(summary, null, 2));
-  console.log(JSON.stringify(summary, null, 2));
+  await writeFile(resolve(artifactDir, 'seven-module-results.json'), serializeDiagnostic(summary));
+  console.log(serializeDiagnostic(summary));
 } catch (error) {
   summary.error = redactDiagnosticText(error instanceof Error ? error.stack ?? error.message : String(error));
   summary.passed = false;
@@ -799,8 +806,8 @@ try {
   summary.task_list_observations = taskListObservations;
   await mkdir(artifactDir, { recursive: true });
   await page.screenshot({ path: resolve(artifactDir, 'seven-module-failure.png'), fullPage: true }).catch(() => undefined);
-  await writeFile(resolve(artifactDir, 'seven-module-results.json'), JSON.stringify(summary, null, 2));
-  console.error(JSON.stringify(summary, null, 2));
+  await writeFile(resolve(artifactDir, 'seven-module-results.json'), serializeDiagnostic(summary));
+  console.error(serializeDiagnostic(summary));
   process.exitCode = 1;
 } finally {
   await context.close();

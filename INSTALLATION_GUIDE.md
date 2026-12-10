@@ -2,7 +2,7 @@
 
 本指南对应 Windows 10/11 x64、Python 3.11、Node.js 26.14.x 和 pnpm 12.25.1。请在仓库根目录执行命令。首次安装需要连接所配置的 Python 包源和 npm registry；若出现网络或 registry 权限错误，请先解决本机网络访问问题，不要跳过依赖安装或使用其他版本锁文件。
 
-**验收边界（2026-12-10）**：GitHub Windows Runner 已在干净 runner 安装锁定依赖，完成 Python 全量测试、前端测试/构建和浏览器 smoke；其中 CI #15 的七模块 Mol* Ball & Stick 状态断言失败，详见 README。维护者受限执行环境中的全新包安装被 WinError 10013 阻断，因此本机“从零安装”尚未验证；这不是依赖安装成功的证据。
+**验收边界（2026-12-10）**：GitHub Windows Runner 已在干净 runner 安装锁定依赖，完成 Python 全量测试、前端测试/构建和浏览器 smoke；其中 CI #15 的七模块 Mol* Ball & Stick 状态断言失败，详见 README。受限执行环境早期遇到 WinError 10013；之后 Windows 宿主机上的 frozen pnpm 安装成功。全新 Python venv 从零安装尚未在独立干净机器上复验；该项仍未验证。
 
 推荐先在激活的 Python 3.11 环境中运行 `scripts\setup.ps1`，它会检查版本、安装 Python/前端依赖并创建新的 `runtime-data\local\riboreg.sqlite3`。若目标数据库已存在，脚本默认拒绝迁移或覆盖。随后运行 `scripts\start.ps1`，浏览器打开 `http://127.0.0.1:5173`；在另一终端运行 `scripts\verify.ps1`，关闭时运行 `scripts\stop.ps1`。脚本仅按 PID、启动时间和命令行核对自己记录的服务，不会停止其他同名进程。手动启动方式仍见下文。
 

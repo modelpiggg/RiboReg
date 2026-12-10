@@ -6,7 +6,43 @@
 
 RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP 实验证据、变异影响计算和分析报告放在同一个本地工作台中。程序面向课程项目、方法演示和研究原型；它不是临床诊断工具，也不把算法预测当作实验验证。
 
-> **预览版说明**：`v0.1.0-alpha.1` 面向 Windows 本地安装和体验。GitHub Windows CI 已在干净 runner 完成依赖安装、Python 全量测试、前端测试与构建；当前第 15 次 CI 的七模块浏览器 smoke 在 Mol* Ball & Stick 表示切换断言处失败，本地完整 smoke 曾通过。维护者本机的干净前端安装受网络套接字权限阻断，不能据此宣称任意新机器安装已验证。RiboReg 自有代码依 Apache-2.0 授权；第三方软件和数据仍遵循各自条款。
+> **预览版说明**：`v0.1.0-alpha.1` 面向 Windows 本地安装和体验。GitHub Windows CI 已在干净 runner 完成依赖安装、Python 全量测试、前端测试与构建；当前第 15 次 CI 的七模块浏览器 smoke 在 Mol* Ball & Stick 表示切换断言处失败，本地完整 smoke 曾通过。维护者 Windows 宿主机上的 `pnpm install --frozen-lockfile` 后续已成功；完整的全新 Python 环境仍未在独立干净机器上复验，因此不宣称任意新机器安装已验证。RiboReg 自有代码依 Apache-2.0 授权；第三方软件和数据仍遵循各自条款。
+
+## 界面预览
+
+以下为此前真实浏览器验收截图，按画面核对后整理；不是当前提交新截取的截图。公开图不含会话 Cookie 或私人序列。RBP 和 SNV 的已保存截图证据当前不齐，因此这里不放 API 输出或合成占位图冒充浏览器结果。完整截图索引和来源说明见 [`docs/validation/screenshots/README.md`](docs/validation/screenshots/README.md)。
+
+![项目概览](docs/validation/screenshots/01-project-overview-desktop.png)
+
+*项目概览：项目与样本查看、近期任务入口。项目编辑/删除尚未实现。*
+
+![1EHZ tRNA-Phe 序列统计](docs/validation/screenshots/02-public-tRNA-Phe-sequence-statistics.png)
+
+*RCSB PDB 1EHZ 的酵母 tRNA-Phe chain A；76 nt、GC 53.9%。修饰碱基在序列统计/MFE 中按母碱基归一。*
+
+<details>
+<summary>结构浏览：1EHZ 映射和三种表示（展开）</summary>
+
+![1EHZ 序列与残基映射](docs/validation/screenshots/06-1EHZ-sequence-residue-mapping.png)
+
+<div>
+<img src="docs/validation/screenshots/06-1EHZ-cartoon.png" alt="1EHZ Cartoon 表示" width="32%">
+<img src="docs/validation/screenshots/06-1EHZ-ball-and-stick.png" alt="1EHZ Ball and Stick 表示" width="32%">
+<img src="docs/validation/screenshots/06-1EHZ-spacefill.png" alt="1EHZ Spacefill 表示" width="32%">
+</div>
+
+截图来自历史验收。映射页显示用户提供文件且来源未核验，不代表 RiboReg 自动确认 PDB 来源；GitHub Windows CI #15 的 Ball & Stick 状态切换断言失败，不能宣称该交互已在 Runner 稳定通过。
+
+</details>
+
+<details>
+<summary>单任务分析报告预览（展开）</summary>
+
+![单任务报告预览](docs/validation/screenshots/07-single-task-report-preview.png)
+
+报告对应成功完成的序列统计任务；当前支持单任务报告，不支持多模块综合报告。
+
+</details>
 
 ## 项目目标与特点
 
@@ -185,6 +221,13 @@ pnpm --filter @riboreg/web build
 ```
 
 GitHub Actions 的 Windows CI 使用干净 runner 安装锁定依赖，运行 Python 全量测试、Vitest、TypeScript/Vite 构建，并启动隔离 API、Worker、Web，执行 Chromium WebGL 探针及三个真实浏览器 smoke。提交 `783df4a` 对应的 CI #15 中，Python、前端测试/构建、WebGL 探针、RNA 统计和独立报告 smoke 通过；七模块 smoke 在 Mol* Ball & Stick 表示切换断言失败。相同候选代码的本地完整浏览器 smoke 已通过。CI 失败和本地通过并列记录，不代表三维浏览器行为已在 Windows runner 稳定通过。
+
+## 已核验的公开数据案例
+
+- **RCSB PDB 1EHZ**：酵母 tRNA-Phe，auth chain A，76 个聚合物残基；历史隔离测试中序列映射 identity/coverage 均为 100%。ViennaRNA 2.8.0 在 37 °C 对母碱基归一化序列计算 MFE −22.40 kcal/mol。预测不模拟化学修饰；原始 PDB 文件不随仓库分发。
+- **ENCODE ENCFF613UUR / ENCSR381VNR**：本地隔离验证导入 20,810 条 SRSF9/K562/eCLIP/GRCh38 genomic intervals，并通过查询接口检索。新数据库默认没有该数据；原始 BED.gz 不随仓库分发。peak 区间不是转录本级结合结论。
+
+案例校验值、方法和边界见 [`DATA_SOURCES_AND_ATTRIBUTION.md`](DATA_SOURCES_AND_ATTRIBUTION.md) 及本机课程交付材料；截图和测试没有把合成 PWM/SNV 说成实验结果。
 
 ## 数据来源与引用
 

@@ -19,9 +19,9 @@ RiboReg 使用多个独立授权的 Python 与 npm 组件。发布副本不捆�
 
 ## 全量依赖与 NOTICE 状态
 
-`DEPENDENCY_LICENSES.md` 列出 `pylock.toml` 与 `pnpm-lock.yaml` 中的 416 个精确组件版本。仍有多个 npm/Python 传递依赖需逐包复核。本次生成的 `SBOM.cdx.json` 是带 `NEEDS_REVIEW` 属性的组件身份清单；未确认许可证的包没有填造许可证表达式，因此它不是完整合规 SBOM。NOTICE 是维护者检查草稿，不表示所有第三方 NOTICE 义务已经关闭。
+`DEPENDENCY_LICENSES.md` 列出 `pylock.toml` 与 `pnpm-lock.yaml` 中的 416 个精确组件版本。本轮对 Windows frozen install 中 259 个 npm 组件采用精确版本 package.json 许可字段；Python 此前 4 个待核条目改为精确版本许可字段/表达式。仍有 111 个未安装平台变体保留 NEEDS_REVIEW。更新后的 `SBOM.cdx.json` 与该清单匹配：305 个组件有精确来源支持的 SPDX 表达式或明确标注的自定义许可名称；111 个未安装平台变体保留 `NEEDS_REVIEW`，没有填造许可证表达式。因此它是带审核状态的依赖清单，不是完整合规保证。NOTICE 是维护者检查草稿，不表示所有第三方 NOTICE 义务已经关闭。
 
-GitHub Windows CI 曾在干净 runner 成功安装锁定依赖；本维护者环境随后进行的干净隔离安装被 Windows 网络套接字权限（WinError 10013）阻断。`DEPENDENCY_LICENSES.md` 中的 NEEDS_REVIEW 项仍未关闭。不能仅凭包名、默认分支或主依赖许可推断传递依赖许可；在所有需复核条目完成精确发行件核对前，本清单仍是审计草稿。
+GitHub Windows CI 曾在干净 runner 成功安装锁定依赖；受限执行环境早期遇到 Windows 网络套接字权限（WinError 10013）；后续宿主机 frozen pnpm 安装已成功。独立全新 Python 环境仍需单独验收。`DEPENDENCY_LICENSES.md` 中的 NEEDS_REVIEW 项仍未关闭。不能仅凭包名、默认分支或主依赖许可推断传递依赖许可；剩余 111 项主要是非 Windows 平台的可选二进制变体，不是本仓库直接分发内容；它们在跨平台支持或打包之前仍需按精确发行件复核。本 NOTICE 仍是源码预览的维护者审计草稿，不应当作二进制再分发 notice bundle。
 
 ## 数据与模型边界
 
