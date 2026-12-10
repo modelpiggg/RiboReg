@@ -5,5 +5,13 @@ const require = createRequire(resolve(process.cwd(), 'package.json'));
 const { chromium } = require('playwright');
 
 export function launchRiboRegChromium() {
-  return chromium.launch({ channel: 'chromium', headless: true });
+  const args = process.env.RIBOREG_E2E_SWIFTSHADER === '1'
+    ? [
+        '--use-gl=angle',
+        '--use-angle=swiftshader-webgl',
+        '--enable-unsafe-swiftshader',
+      ]
+    : [];
+
+  return chromium.launch({ channel: 'chromium', headless: true, args });
 }

@@ -205,6 +205,12 @@ try {
             Evidence = @('rna-stats-smoke.log', 'rna-stats-results.json', 'rna-stats-failure.png')
         },
         @{
+            Name = 'WebGL software rendering probe'
+            Script = '../../tests/e2e/webgl-probe.mjs'
+            LogFile = 'webgl-probe.log'
+            Evidence = @('webgl-probe.log', 'webgl-probe-results.json')
+        },
+        @{
             Name = 'Seven-module comprehensive smoke'
             Script = '../../tests/e2e/seven-module-smoke.mjs'
             LogFile = 'seven-module-smoke.log'

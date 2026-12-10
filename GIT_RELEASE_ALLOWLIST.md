@@ -1,4 +1,10 @@
-# GitHub 首发文件白名单（候选）  候选文件数：136。当前已跟踪 133 个文件，本轮新增候选文件 3 个。清单依据当前 Git 跟踪文件及未忽略候选文件生成；不含 .git 和被 .gitignore 排除的 runtime-data。仅含项目源码、必要配置、测试、文档及明确标记的合成示例。
+# GitHub 首发文件白名单（候选）
+
+
+候选文件数：137。当前已跟踪 136 个文件，本轮新增候选文件 1 个。清单依据当前 Git 跟踪文件及未忽略候选文件生成；不含 .git 和被 .gitignore 排除的 runtime-data。仅含项目源码、必要配置、测试、文档及明确标记的合成示例。
+
+## 文件清单
+
 - `.github/workflows/windows-ci.yml`
 - `.gitignore`
 - `.node-version`
@@ -123,6 +129,7 @@
 - `tests/e2e/report-module-smoke.mjs`
 - `tests/e2e/rna-stats-smoke.mjs`
 - `tests/e2e/seven-module-smoke.mjs`
+- `tests/e2e/webgl-probe.mjs`
 - `tests/integration/README.md`
 - `tests/integration/test_encode_file_staging.py`
 - `tests/integration/test_rbp_evidence_store.py`

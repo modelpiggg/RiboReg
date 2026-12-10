@@ -16,6 +16,7 @@ jobs:
       RIBOREG_DATABASE_PATH: ${{ github.workspace }}\runtime-data\ci.sqlite3
       RIBOREG_ENV: test
       RIBOREG_WEB_URL: http://127.0.0.1:5173
+      RIBOREG_E2E_SWIFTSHADER: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
