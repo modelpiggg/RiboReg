@@ -6,7 +6,7 @@
 
 RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP 实验证据、变异影响计算和分析报告放在同一个本地工作台中。程序面向课程项目、方法演示和研究原型；它不是临床诊断工具，也不把算法预测当作实验验证。
 
-> **预览版说明**：`v0.1.0-alpha.1` 面向 Windows 本地安装和体验。干净依赖安装仍需在网络可用环境验证；Python 测试和浏览器验收结果见发布检查报告。RiboReg 自有代码依 Apache-2.0 授权；第三方软件和数据仍遵循各自条款。
+> **预览版说明**：`v0.1.0-alpha.1` 面向 Windows 本地安装和体验。GitHub Windows CI 已在干净 runner 完成依赖安装、Python 全量测试、前端测试与构建；当前第 15 次 CI 的七模块浏览器 smoke 在 Mol* Ball & Stick 表示切换断言处失败，本地完整 smoke 曾通过。维护者本机的干净前端安装受网络套接字权限阻断，不能据此宣称任意新机器安装已验证。RiboReg 自有代码依 Apache-2.0 授权；第三方软件和数据仍遵循各自条款。
 
 ## 项目目标与特点
 
@@ -184,9 +184,7 @@ pnpm test
 pnpm --filter @riboreg/web build
 ```
 
-GitHub Actions 的 Windows CI 会在干净 runner 执行 Python 全量测试、前端测试/构建，并启动隔离 API、Worker 和 Web 后运行 Playwright 序列统计 smoke test。此配置尚未在本轮实际 GitHub runner 上运行，合并前应确认 Actions 全绿。
-
-Windows 上部分 Starlette TestClient 测试可能在 asyncio socketpair 启动阶段受本机环境影响；遇到阻塞时请在普通 PowerShell 有界重跑并记录实际结果，不要把未执行测试算作通过。
+GitHub Actions 的 Windows CI 使用干净 runner 安装锁定依赖，运行 Python 全量测试、Vitest、TypeScript/Vite 构建，并启动隔离 API、Worker、Web，执行 Chromium WebGL 探针及三个真实浏览器 smoke。提交 `783df4a` 对应的 CI #15 中，Python、前端测试/构建、WebGL 探针、RNA 统计和独立报告 smoke 通过；七模块 smoke 在 Mol* Ball & Stick 表示切换断言失败。相同候选代码的本地完整浏览器 smoke 已通过。CI 失败和本地通过并列记录，不代表三维浏览器行为已在 Windows runner 稳定通过。
 
 ## 数据来源与引用
 
@@ -198,8 +196,9 @@ Windows 上部分 Starlette TestClient 测试可能在 asyncio socketpair 启动
 - PWM 匹配是算法预测，不是 eCLIP 或结合实验结果。
 - 项目编辑/删除操作尚未提供。
 - 修饰核苷酸的 Mol* 配色仍有默认颜色回退，颜色图例需进一步完善。
-- Python 全量 pytest 曾在 Windows TestClient socketpair 初始化阻塞；非 API 测试及浏览器 HTTP 流程另有通过证据。
-- Worker deadline 已从子进程 ready 后开始计时；当前候选专项测试 3/3 通过（短任务、超时终止、后续任务继续）。干净 Windows runner 尚未复核。
+- GitHub Windows CI #15 的全量 Python pytest 已通过；维护者本机独立干净 Python 安装仍因网络套接字权限未完成，不能等同于全新机器安装验收。
+- Worker deadline 从子进程 ready 后开始计时；候选专项测试曾通过短任务、超时终止及超时后继续处理。该证据不代替本轮重新运行。
+- CI #15 的 Mol* Ball & Stick 表示切换断言未通过；目前没有证据表明是应用业务代码缺陷，需在后续 runner 运行中复核。
 - 本地 Windows 验收不证明 Linux 兼容，也不构成公网匿名写服务安全验收。
 - 依赖许可清单仍有待复核项；ViennaRNA 2.8.0 有独立的自定义条款。
 

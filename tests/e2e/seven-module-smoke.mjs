@@ -68,6 +68,11 @@ const summary = {
   browser_diagnostics: browserDiagnostics,
 };
 const baseOrigin = new URL(baseUrl).origin;
+function redactDiagnosticText(value) {
+  return String(value)
+    .replace(/((?:^|\n)\s*(?:-\s*)?(?:cookie|set-cookie|authorization|proxy-authorization|x-csrf-token|x-api-key)\s*:\s*)[^\r\n]*/gi, '$1[REDACTED]')
+    .replace(/\briboreg_visitor=[^;\s,]+/gi, 'riboreg_visitor=[REDACTED]');
+}
 function isSameOrigin(url) {
   try { return new URL(url).origin === baseOrigin; } catch { return false; }
 }
@@ -162,7 +167,7 @@ async function waitForTask(taskId, label) {
         url,
         elapsed_ms: Date.now() - startedAt,
         error_type: error instanceof Error ? error.name : typeof error,
-        error: error instanceof Error ? error.message : String(error),
+        error: redactDiagnosticText(error instanceof Error ? error.message : String(error)),
       };
     }
   };
@@ -184,7 +189,7 @@ async function waitForTask(taskId, label) {
         const failure = {
           task_id: taskId,
           error_type: error.name,
-          error: error.message,
+          error: redactDiagnosticText(error.message),
           duration_ms: elapsedMs,
           last_observed_task_status: lastObservedStatus,
           remaining_ms: Math.max(0, deadline - Date.now()),
@@ -788,7 +793,7 @@ try {
   await writeFile(resolve(artifactDir, 'seven-module-results.json'), JSON.stringify(summary, null, 2));
   console.log(JSON.stringify(summary, null, 2));
 } catch (error) {
-  summary.error = error instanceof Error ? error.stack ?? error.message : String(error);
+  summary.error = redactDiagnosticText(error instanceof Error ? error.stack ?? error.message : String(error));
   summary.passed = false;
   await Promise.allSettled(taskListObservationPromises);
   summary.task_list_observations = taskListObservations;

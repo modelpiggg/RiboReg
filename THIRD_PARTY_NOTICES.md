@@ -21,7 +21,7 @@ RiboReg 使用多个独立授权的 Python 与 npm 组件。发布副本不捆�
 
 `DEPENDENCY_LICENSES.md` 列出 `pylock.toml` 与 `pnpm-lock.yaml` 中的 416 个精确组件版本。仍有多个 npm/Python 传递依赖需逐包复核。本次生成的 `SBOM.cdx.json` 是带 `NEEDS_REVIEW` 属性的组件身份清单；未确认许可证的包没有填造许可证表达式，因此它不是完整合规 SBOM。NOTICE 是维护者检查草稿，不表示所有第三方 NOTICE 义务已经关闭。
 
-首次安装 registry 被 Windows socket 权限拦截。待网络可用后，应安装所有锁定依赖并扫描每个精确发行包的 LICENSE/COPYING、NOTICE、版权声明与 SPDX 元数据，再更新两份清单。不能仅凭包名、默认分支或主依赖许可推断传递依赖许可。
+GitHub Windows CI 曾在干净 runner 成功安装锁定依赖；本维护者环境随后进行的干净隔离安装被 Windows 网络套接字权限（WinError 10013）阻断。`DEPENDENCY_LICENSES.md` 中的 NEEDS_REVIEW 项仍未关闭。不能仅凭包名、默认分支或主依赖许可推断传递依赖许可；在所有需复核条目完成精确发行件核对前，本清单仍是审计草稿。
 
 ## 数据与模型边界
 

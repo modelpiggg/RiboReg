@@ -10,7 +10,11 @@ First public-source preview candidate.
 - PDB/mmCIF mapping and Mol* structure viewing.
 - Windows 10/11 x64 local-run instructions.
 
-This alpha does not include ENCODE source files or CISBP-RNA matrices. It has
-not completed a clean-machine install or full Python test run in the current
-validation environment. See README.md and release readiness reports before
-using it for research workflows.
+This alpha does not include ENCODE source files or CISBP-RNA matrices. GitHub
+Windows CI run #15 passed the complete Python suite, frontend tests/build,
+WebGL probe, RNA statistics smoke and report smoke. Its seven-module smoke
+failed at the Mol* Ball & Stick representation-switch assertion; the same
+candidate passed the local browser suite, so runner behavior remains to be
+rechecked. A clean install on the maintainer's Windows host was blocked by
+network socket permissions. This is a course/research prototype, not a
+clinical tool or a validated public online service.
