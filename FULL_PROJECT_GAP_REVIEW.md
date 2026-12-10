@@ -1,48 +1,73 @@
-# 首次公开发布差距审查与整改优先级
+# RiboReg v0.1.0-alpha.1 首发差距审查与当前发布判断
 
-审查对象：独立发布副本 `runtime-data/github-release/repo`。全部候选修改和测试数据均位于该副本；原项目源码、Git 历史和主数据库未作为写入目标。
+> 本文件保留初始候选阶段发现的问题，并依据 2026-12-10 的最新 Windows CI 结果更新。若历史记录与当前状态不一致，以本文件第 5 节的当前结论为准。
 
-## 源码覆盖核对
+## 1. 发布对象与范围
 
-| 范围 | 原项目 | 当前候选 | 状态 |
-|---|---:|---:|---|
-| `apps` | 25 | 26 | 原文件完整；新增轻量 Worker subprocess target；候选版本号及许可元数据已更新 |
-| `packages` | 24 | 24 | 对应完整 |
-| `migrations` | 13 | 13 | 完整迁移链 |
-| `scripts` | 8 | 12 | 原数据库、备份、清理、ENCODE 工具完整；新增 Windows setup/start/stop/verify |
-| `tests` | 29 | 25 | 原 5 个本机 Edge/CDP 脚本未纳入；新增便携 Playwright smoke，更新 API 测试客户端 |
+本次评估对象为 RiboReg v0.1.0-alpha.1 源码预览，当前支持范围为 Windows x64、CPython 3.11 与 Node.js 26.14.x。它面向本地课程项目、方法演示和研究原型，不是可直接部署的公网服务，也不包含二进制安装包、容器镜像或预置实验数据。
 
-文件数相符不代表模块验收通过。历史数据库、ENCODE 原始文件、CISBP-RNA 矩阵、用户上传结构、Artifact、私人截图及原项目 Git 历史均不包含。仓库示例 FASTA/PWM 与 PDB 坐标明确标为合成/人工构造演示。
+仓库当前有 145 个跟踪文件，与 GIT_RELEASE_ALLOWLIST.md 中的 145 项清单一致。源码仓库不包含用户数据库、上传文件、任务 Artifact、运行日志、ENCODE 原始文件或 CISBP-RNA PWM 矩阵。内置 RNA 发卡 PDB 是人工构造的演示坐标，不是实验结构。
 
-## 剩余差距（按优先级）
+## 2. 已完成的验收
 
-### P0：公开发布前关闭
+### 2.1 干净 Windows Runner 验收
 
-1. **Python API 测试受当前 Windows 执行环境阻塞。** 原 Starlette TestClient、独立最小 FastAPI 测试和候选 HTTPX ASGITransport 测试均在事件循环创建 socketpair/self-pipe 时阻塞；堆栈进入 `socket.accept` fallback。候选测试客户端已换成 ASGITransport/SelectorEventLoop 以便在正常 Windows runner 执行，但本机限制仍在路由调用前阻止请求。必须在普通 Windows 或 GitHub runner 完成 API 全量验证。
-2. **干净依赖安装未验证。** 本轮探测：Python index 为 Aliyun 镜像，npm registry 为官方 `registry.npmjs.org`；两者均返回 WinError 10013。当前进程继承代理变量，但未读取其值或修改网络设置；现有证据不能将故障精确归因于具体代理规则或 OS socket 限制。
-3. **依赖许可未全量闭环。** Python 38 项、npm 378 项精确版本已有清单，仍有大量 `NEEDS_REVIEW`。维护者授权的 Apache-2.0 已应用于 RiboReg 自有代码；ViennaRNA 2.8.0 使用自定义 COPYING 条款，未来二进制捆绑/收费组合需另行判断。
-4. **七模块真实业务验收未完成。** 本轮没有完成真实 Uvicorn+浏览器闭环；ENCODE ENCFF613UUR 和 PDB 1EHZ 获取被同一网络限制阻碍。新数据库不预置 ENCODE；CISBP-RNA 原始 SRSF9 PWM 不随仓库提供，授权未确认；没有完整核验的真实人类 SNV 候选。
+GitHub Actions Windows CI #25（2026-12-10，历史重写后的提交 d112b15）在干净 Windows Server 2025 Runner 上通过：
 
-### P1：首次安装与使用体验
+- Python 全量测试；
+- 前端测试与生产构建；
+- 独立 CI 数据库初始化与迁移；
+- Playwright Chromium 安装；
+- API、Worker、Web 联合启动；
+- RNA 统计、WebGL 探测、七模块综合浏览器 smoke 与独立报告 smoke。
 
-1. 新增 Windows `setup.ps1`、`start.ps1`、`stop.ps1`、`verify.ps1`。setup 的跳过依赖安装模式已在候选副本成功创建全新隔离数据库；PowerShell 语法通过。start/verify 完整流程因前端依赖未安装及 loopback 限制未验证。
-2. Windows Actions 工作流和便携 Playwright 序列统计 smoke 已加入，但尚未在 GitHub runner 实际执行。
-3. 项目编辑/删除入口未实现，README 已披露。
+这证明当前锁定配置在该 Windows Runner 上可安装并完成本轮自动化验收，但不等于已在多台 Windows 10/11 用户设备上完成独立安装验证。
 
-### P2：Alpha 后续改善
+### 2.2 七模块浏览器路径
 
-1. 自动下载每个精确发行件的 LICENSE/COPYING/NOTICE 并生成完整 SBOM。
-2. 补充各页中文操作教程及更多真实浏览器业务路径。
-3. Linux 支持仍需独立锁文件和实际环境验收；当前声明范围为 Windows x64 / CPython 3.11。
+本轮浏览器验收覆盖项目与样本选择、序列统计、结构浏览、任务路径、报告路径及刷新恢复等综合流程。Mol* 的 Ball & Stick、Spacefill、Cartoon 表示切换、颜色模式、链选择、序列刷新、合成结构映射、残基选择、刷新恢复和不支持格式反馈均通过。
 
-## 本轮修复及测试证据
+必须注意：七模块 smoke 使用合成 FASTA、合成 PWM 和人工构造的 RNA 发卡 PDB。它验证的是应用功能路径，不代表真实 ENCODE 数据导入、真实 PDB 跨结构映射或实验结论已经通过本轮 CI 验证。README 中的 1EHZ 截图属于历史浏览器验收证据，不应与本轮合成数据 CI 混为一谈。
 
-1. Worker 使用轻量 subprocess target，并通过 `starting` / `ready` 消息区分模块加载和计算时间；任务硬期限从 ready 后开始。
-2. Worker deadline 测试改为核对 ready 后的计算耗时、终止耗时、子进程清理及超时后继续处理短任务；本轮 3/3 通过。
-3. Python 非 API 集合（unit、bioinformatics、integration、worker）本轮候选源码测试为 **81 passed、2 skipped**。
-4. 设置 HTTPX ASGITransport/SelectorEventLoop API test facade，保留路由、中间件、cookie/CSRF 和数据库断言；本机 loopback/self-pipe 被 OS/执行环境阻断，因此 API 测试仍未通过或执行至断言。
-5. 安装脚本以 PID、进程启动时间和命令行为停止保护；setup 拒绝意外覆盖既有数据库，start 拒绝已占用端口。
+### 2.3 Git 历史与发布文件
 
-## 结论
+main 与修复分支的可达提交历史已重写为 GitHub noreply 作者/提交者邮箱。远程镜像重新克隆后再次核验，所有可达提交的作者与提交者邮箱均为 noreply 地址；提交树中未发现私人邮箱域名。一次性历史清理工作流已从最终分支树和保留的提交历史中移除。
 
-候选已可作为**私有 GitHub CI 诊断候选**，不等于所有测试通过。当前仍非 `PUBLIC_RELEASE_READY`；需要在有正常网络和 loopback 权限的 Windows runner 上完成依赖安装、Python API/全量测试、前端构建、Playwright smoke 和官方数据获取验收，再决定公开 alpha。
+## 3. 仍需明确披露的限制
+
+### 3.1 真实数据与科学验证
+
+- 新数据库默认没有 ENCODE eCLIP 记录；用户须自行从官方 accession 获取文件并按来源信息导入。
+- CISBP-RNA M00087_2.00 的再分发权限尚未确认，因此不随仓库提供。
+- 当前 CI 不验证真实 ENCODE 导入或真实 PDB 映射。历史 1EHZ 截图可作为既有界面证据，但不能替代当前版本的完整真实数据回归。
+- 尚未完成真实人类 SNV 的联合验证；合成变异只用于演示计算流程。
+- RBP 结合与 PWM 命中属于数据查询或算法计算结果，不应表述为独立实验验证。
+
+### 3.2 依赖许可证与分发方式
+
+DEPENDENCY_LICENSES.md 与 SBOM.cdx.json 覆盖锁定依赖版本。当前仍有 111 个未安装平台变体标记为 NEEDS_REVIEW，主要是本次 Windows x64 安装未选取的其他操作系统/CPU 可选包。它们不作为当前源码预览中的捆绑二进制分发；但这不构成跨平台许可证审查完成的证明。
+
+ViennaRNA 2.8.0 使用其自定义 COPYING 条款。当前仓库不捆绑 ViennaRNA 二进制；未来若打包、收费分发或组合再分发，必须先按精确许可条款进行专项审查。当前结论仅适用于源码预览和用户自行安装依赖，不适用于二进制再分发、容器镜像或商业产品。
+
+### 3.3 功能与安装范围
+
+- 项目编辑/删除入口尚未实现。
+- 报告模块当前以单任务报告为主，不支持多模块综合报告。
+- GitHub Runner 的干净安装与测试已通过，但仍需收集普通 Windows 10/11 用户设备上的独立安装反馈。
+- Linux/macOS 尚无对应锁文件和完整环境验收。
+
+### 3.4 安全边界
+
+当前版本定位为本地使用。尚未完成公网匿名写服务的安全验收，也尚未在仓库设置中启用专用的私密漏洞报告渠道。公开源码预览不应被理解为可直接部署到公网的服务；正式对外运营前必须完成身份隔离、限流、上传配额、Worker 超时、备份恢复及私密安全报告渠道配置。
+
+## 4. 初始候选阶段的历史问题
+
+初始候选审查时，Python API 测试受到本机 loopback/socketpair 权限限制，干净依赖安装和七模块真实浏览器闭环也尚未在 GitHub Runner 上完成。上述问题已由后续 Windows CI 工作流解决到“干净 Windows Server 2025 Runner 自动化验收通过”的程度；本节仅保留问题演进记录，不代表当前 CI 仍处于未执行状态。
+
+## 5. 当前发布判断（2026-12-10）
+
+**可发布范围：** 可作为 Windows x64 本地运行的源码 Alpha 预览，前提是公开前由仓库维护者在 GitHub 设置中启用私密漏洞报告渠道，并保留本文件、README、安装指南和第三方许可审计状态中的限制说明。
+
+**暂不发布范围：** 不发布二进制安装包或容器镜像；不宣称 Linux/macOS 支持；不提供公网匿名写入服务；不捆绑 ENCODE、CISBP-RNA 或 ViennaRNA 等第三方数据/二进制；不将算法输出表述为实验验证或临床结论。
+
+本文件是工程验收与发布边界记录，不构成法律意见或生物医学有效性声明。
