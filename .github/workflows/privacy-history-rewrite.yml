@@ -1,0 +1,86 @@
+name: One-time Git history privacy cleanup
+
+on:
+  push:
+    branches:
+      - fix/ci-molstar-representation-wait
+    paths:
+      - .github/workflows/privacy-history-rewrite.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  scrub-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Rewrite commit email metadata and remove this one-time workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAFE_EMAIL: 182472057+modelpiggg@users.noreply.github.com
+          SAFE_NAME: Xinyi Wang
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUTH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --no-tags "$AUTH_URL" riboreg-history
+          cd riboreg-history
+          git fetch --prune --tags origin
+          git switch --create fix/ci-molstar-representation-wait --track origin/fix/ci-molstar-representation-wait
+          git branch --force main origin/main
+
+          git config user.name "$SAFE_NAME"
+          git config user.email "$SAFE_EMAIL"
+          git rm .github/workflows/privacy-history-rewrite.yml
+          git commit -m "chore: remove one-time history cleanup workflow"
+
+          python -m pip install --disable-pip-version-check git-filter-repo
+          git filter-repo --force --email-callback 'return b"182472057+modelpiggg@users.noreply.github.com" if email.lower().endswith(b"@" + b"qq.com") else email'
+
+          PRIVATE_DOMAIN="$(printf '@%s' 'qq.com')"
+          echo "Reachable branch emails:"
+          git log --branches --tags --format='%ae%n%ce' | sort -u
+          if git log --branches --tags --format='%ae%n%ce' | grep -F "$PRIVATE_DOMAIN"; then
+            echo "A private-domain author or committer email remains." >&2
+            exit 1
+          fi
+          if git log --branches --tags --format='%ae%n%ce' | grep -Ev '^[^@]+@users\.noreply\.github\.com$'; then
+            echo "An unexpected non-noreply commit email remains." >&2
+            exit 1
+          fi
+          while IFS= read -r revision; do
+            if git grep -I -n -F "$PRIVATE_DOMAIN" "$revision" --; then
+              echo "The private email domain appears in repository content." >&2
+              exit 1
+            fi
+          done < <(git rev-list --branches --tags)
+
+          git remote remove origin || true
+          git push --force --atomic "$AUTH_URL" --all
+
+          cd ..
+          git clone --mirror "$AUTH_URL" riboreg-verify.git
+          REMOTE_EMAILS="$(git --git-dir=riboreg-verify.git log --all --format='%ae%n%ce' | sort -u)"
+          echo "Remote mirror emails:"
+          printf '%s\n' "$REMOTE_EMAILS"
+          if printf '%s\n' "$REMOTE_EMAILS" | grep -F "$PRIVATE_DOMAIN"; then
+            echo "Remote verification found a private-domain commit email." >&2
+            exit 1
+          fi
+          if printf '%s\n' "$REMOTE_EMAILS" | grep -Ev '^[^@]+@users\.noreply\.github\.com$'; then
+            echo "Remote verification found an unexpected commit email." >&2
+            exit 1
+          fi
+          if git --git-dir=riboreg-verify.git cat-file -e "refs/heads/fix/ci-molstar-representation-wait:.github/workflows/privacy-history-rewrite.yml" 2>/dev/null; then
+            echo "Temporary workflow remains in the final tree." >&2
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/windows-ci.yml/dispatches" \
+            -d '{"ref":"fix/ci-molstar-representation-wait"}'
+          echo "History cleanup and remote verification completed."
