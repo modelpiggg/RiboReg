@@ -520,7 +520,11 @@ try {
   for (const mode of ['Ball & Stick', 'Spacefill', 'Cartoon']) {
     const modeButton = structureSection.getByRole('group', { name: '结构表示' }).getByRole('button', { name: mode, exact: true });
     const startedAt = Date.now();
-    await modeButton.click();
+    // Do not make Playwright's click helper wait for a navigation while Mol*
+    // rebuilds a representation. Under Windows SwiftShader the render work can
+    // keep the page busy; dispatch the real DOM click and assert the resulting
+    // selected/idle UI state below instead.
+    await modeButton.dispatchEvent('click');
     try {
       // Mol* rebuilds the active representation. On Windows CI's SwiftShader
       // software renderer this can take longer than a normal DOM interaction.
