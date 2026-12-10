@@ -116,7 +116,7 @@ $env:RIBOREG_PYTHON = (Get-Command python).Source
 ### 1. 获取源码并建立 Python 环境
 
 ```powershell
-git clone <GitHub 仓库地址>
+git clone https://github.com/modelpiggg/RiboReg.git
 cd RiboReg
 conda env create -f environment.yml
 conda activate riboreg
