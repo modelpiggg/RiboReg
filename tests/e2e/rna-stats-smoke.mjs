@@ -1,13 +1,11 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { launchRiboRegChromium } from './playwright-browser.mjs';
 
-const require = createRequire(resolve(process.cwd(), 'package.json'));
-const { chromium } = require('playwright');
 const baseUrl = process.env.RIBOREG_WEB_URL ?? 'http://127.0.0.1:5173';
 const artifactDir = process.env.RIBOREG_E2E_ARTIFACT_DIR ?? resolve(process.cwd(), '../../runtime-data/e2e');
-const browser = await chromium.launch({ headless: true });
+const browser = await launchRiboRegChromium();
 const context = await browser.newContext();
 const page = await context.newPage();
 const errors = [];

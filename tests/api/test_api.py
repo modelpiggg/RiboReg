@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from riboreg_api import main as api_main
 from riboreg_api.main import app, database_engine, task_queue
 from riboreg_platform_core.domain.task_state import TaskStatus
 from tests.api.test_support import VisitorTestClient, request_for_workspace
@@ -283,6 +284,37 @@ def test_artifact_upload_download_metadata_and_hash(monkeypatch, tmp_path):
         assert metadata["size_bytes"] == len(content)
         downloaded = client.get(f"/api/v1/artifacts/{metadata['artifact_id']}")
         assert downloaded.content == content
+
+
+def test_structure_listing_uses_read_quota_and_uploads_remain_limited(monkeypatch, tmp_path):
+    monkeypatch.setattr(api_main, "_request_buckets", {})
+    with client_for(monkeypatch, tmp_path) as client:
+        project = client.post("/api/v1/projects", json={"name": "结构列表限流回归"}).json()
+        sample = client.post(
+            f"/api/v1/projects/{project['project_id']}/samples", json={"name": "结构样本"}
+        ).json()
+        api_main._request_buckets.clear()
+
+        listing = f"/api/v1/samples/{sample['sample_id']}/structures"
+        responses = [client.get(listing) for _ in range(13)]
+        assert all(response.status_code == 200 for response in responses)
+        assert not any(bucket[1] == "upload" for bucket in api_main._request_buckets)
+
+        api_main._request_buckets.clear()
+        uploads = [client.post(listing, content=b"", headers={"X-Filename": "invalid.pdb"}) for _ in range(13)]
+        assert all(response.status_code == 422 for response in uploads[:12])
+        assert uploads[12].status_code == 429
+
+
+def test_private_api_read_limit_is_isolated_by_workspace(monkeypatch, tmp_path):
+    monkeypatch.setattr(api_main, "_request_buckets", {})
+    monkeypatch.setattr(api_main, "_WORKSPACE_API_REQUEST_LIMIT_PER_MINUTE", 2)
+    monkeypatch.setattr(api_main, "_CLIENT_API_REQUEST_LIMIT_PER_MINUTE", 10)
+    with client_for(monkeypatch, tmp_path) as first:
+        with VisitorTestClient(app) as second:
+            first_reads = [first.get("/api/v1/projects") for _ in range(3)]
+            assert [response.status_code for response in first_reads] == [200, 200, 429]
+            assert second.get("/api/v1/projects").status_code == 200
 
 
 def test_failed_task_manual_retry_creates_linked_task(monkeypatch, tmp_path):

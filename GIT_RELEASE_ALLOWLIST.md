@@ -1,28 +1,7 @@
-# GitHub 首发文件白名单（候选）
-
-候选文件数：133。清单由当前 Git 可见且未被 `.gitignore` 排除的文件生成。仅含自有源码、必要配置、测试、文档及明确标记的合成示例；不含运行时数据。
-
-## 文件清单
-
+# GitHub 首发文件白名单（候选）  候选文件数：136。当前已跟踪 133 个文件，本轮新增候选文件 3 个。清单依据当前 Git 跟踪文件及未忽略候选文件生成；不含 .git 和被 .gitignore 排除的 runtime-data。仅含项目源码、必要配置、测试、文档及明确标记的合成示例。
 - `.github/workflows/windows-ci.yml`
 - `.gitignore`
 - `.node-version`
-- `ARCHITECTURE.md`
-- `CHANGELOG.md`
-- `CONTRIBUTING.md`
-- `DATA_SOURCES_AND_ATTRIBUTION.md`
-- `DEPENDENCY_LICENSES.md`
-- `FULL_PROJECT_GAP_REVIEW.md`
-- `GIT_RELEASE_ALLOWLIST.md`
-- `INSTALLATION_GUIDE.md`
-- `LICENSE`
-- `LICENSE_DECISION.md`
-- `NOTICE`
-- `README.md`
-- `RELEASE_NOTES.md`
-- `SBOM.cdx.json`
-- `SECURITY.md`
-- `THIRD_PARTY_NOTICES.md`
 - `alembic.ini`
 - `apps/api/src/riboreg_api/__init__.py`
 - `apps/api/src/riboreg_api/main.py`
@@ -30,18 +9,19 @@
 - `apps/web/index.html`
 - `apps/web/package.json`
 - `apps/web/public/demo/rna-hairpin-demo.pdb`
+- `apps/web/public/favicon.svg`
+- `apps/web/src/api-client.ts`
 - `apps/web/src/App.test.tsx`
 - `apps/web/src/App.tsx`
+- `apps/web/src/experience-polish.css`
 - `apps/web/src/HomeHelix.tsx`
+- `apps/web/src/main.tsx`
 - `apps/web/src/MolstarViewer.tsx`
+- `apps/web/src/product-modules.css`
 - `apps/web/src/ProductModules.test.tsx`
 - `apps/web/src/ProductModules.tsx`
 - `apps/web/src/RbpEvidenceWorkspace.css`
 - `apps/web/src/RbpEvidenceWorkspace.tsx`
-- `apps/web/src/api-client.ts`
-- `apps/web/src/experience-polish.css`
-- `apps/web/src/main.tsx`
-- `apps/web/src/product-modules.css`
 - `apps/web/src/structure-viewer.css`
 - `apps/web/src/styles.css`
 - `apps/web/src/vite-env.d.ts`
@@ -50,11 +30,21 @@
 - `apps/worker/src/riboreg_worker/__init__.py`
 - `apps/worker/src/riboreg_worker/main.py`
 - `apps/worker/src/riboreg_worker/task_subprocess.py`
+- `ARCHITECTURE.md`
+- `CHANGELOG.md`
+- `CONTRIBUTING.md`
+- `DATA_SOURCES_AND_ATTRIBUTION.md`
+- `DEPENDENCY_LICENSES.md`
 - `docs/guides/PUBLIC_GUEST_WORKSPACES.md`
 - `environment.yml`
 - `examples/README.md`
 - `examples/synthetic-pwm.json`
 - `examples/synthetic-rna.fasta`
+- `FULL_PROJECT_GAP_REVIEW.md`
+- `GIT_RELEASE_ALLOWLIST.md`
+- `INSTALLATION_GUIDE.md`
+- `LICENSE`
+- `LICENSE_DECISION.md`
 - `migrations/env.py`
 - `migrations/versions/0001_initial.py`
 - `migrations/versions/0002_sequence_source_provenance.py`
@@ -69,6 +59,7 @@
 - `migrations/versions/0011_guest_workspaces.py`
 - `migrations/versions/0012_workspace_csrf_token.py`
 - `migrations/versions/0013_task_error_message.py`
+- `NOTICE`
 - `package.json`
 - `packages/bioengine/src/riboreg_bioengine/__init__.py`
 - `packages/bioengine/src/riboreg_bioengine/motif.py`
@@ -76,8 +67,8 @@
 - `packages/bioengine/src/riboreg_bioengine/reference_motifs.py`
 - `packages/bioengine/src/riboreg_bioengine/sequence.py`
 - `packages/bioengine/src/riboreg_bioengine/snv.py`
-- `packages/bioengine/src/riboreg_bioengine/structure.py`
 - `packages/bioengine/src/riboreg_bioengine/structure_mapping.py`
+- `packages/bioengine/src/riboreg_bioengine/structure.py`
 - `packages/platform-core/src/riboreg_platform_core/__init__.py`
 - `packages/platform-core/src/riboreg_platform_core/application/__init__.py`
 - `packages/platform-core/src/riboreg_platform_core/application/analysis_service.py`
@@ -98,6 +89,9 @@
 - `pnpm-workspace.yaml`
 - `pylock.toml`
 - `pyproject.toml`
+- `README.md`
+- `RELEASE_NOTES.md`
+- `SBOM.cdx.json`
 - `scripts/backup_sqlite.py`
 - `scripts/backup_workspace.py`
 - `scripts/check.ps1`
@@ -111,6 +105,7 @@
 - `scripts/stop.ps1`
 - `scripts/update-python-lock.ps1`
 - `scripts/verify.ps1`
+- `SECURITY.md`
 - `tests/api/test_api.py`
 - `tests/api/test_artifact_download_contract.py`
 - `tests/api/test_rbp_evidence_api.py`
@@ -124,6 +119,8 @@
 - `tests/bioinformatics/test_reference_motifs.py`
 - `tests/bioinformatics/test_snv.py`
 - `tests/bioinformatics/test_structure_mapping.py`
+- `tests/e2e/playwright-browser.mjs`
+- `tests/e2e/report-module-smoke.mjs`
 - `tests/e2e/rna-stats-smoke.mjs`
 - `tests/e2e/seven-module-smoke.mjs`
 - `tests/integration/README.md`
@@ -137,3 +134,4 @@
 - `tests/integration/test_workspace_cleanup_files.py`
 - `tests/unit/test_task_state.py`
 - `tests/worker/test_worker_deadline.py`
+- `THIRD_PARTY_NOTICES.md`

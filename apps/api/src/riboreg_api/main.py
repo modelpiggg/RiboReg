@@ -90,6 +90,10 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="RiboReg API", version="0.1.0-alpha.1", lifespan=lifespan)
 
 _request_buckets: dict[tuple[str, str], list[float]] = {}
+_PUBLIC_REQUEST_LIMIT_PER_MINUTE = 240
+_WORKSPACE_API_REQUEST_LIMIT_PER_MINUTE = 240
+_CLIENT_API_REQUEST_LIMIT_PER_MINUTE = 1200
+_UPLOAD_REQUEST_LIMIT_PER_MINUTE = 12
 
 
 @app.middleware("http")
@@ -110,7 +114,7 @@ async def visitor_security(request: Request, call_next):
             bucket_key = (client, "public")
             now = time.monotonic()
             hits = [stamp for stamp in _request_buckets.get(bucket_key, []) if now - stamp < 60]
-            if len(hits) >= 240:
+            if len(hits) >= _PUBLIC_REQUEST_LIMIT_PER_MINUTE:
                 return JSONResponse(status_code=429, headers={"Retry-After": "60"}, content={"detail": "请求较多，请稍后再试。"})
             hits.append(now)
             _request_buckets[bucket_key] = hits
@@ -147,14 +151,27 @@ async def visitor_security(request: Request, call_next):
                 if not csrf or not expected_csrf or not hmac.compare_digest(csrf, expected_csrf):
                     return JSONResponse(status_code=403, content={"detail": "请求校验失败，请刷新页面后重试。"})
             client = request.client.host if request.client else "unknown"
-            bucket_key = (client, "upload" if "upload" in path or "structures" in path else "api")
+            is_file_upload = method in {"POST", "PUT", "PATCH"} and (
+                "upload" in path or path.endswith("/structures") or path == "/api/v1/artifacts"
+            )
             now = time.monotonic()
-            hits = [stamp for stamp in _request_buckets.get(bucket_key, []) if now - stamp < 60]
-            limit = 12 if bucket_key[1] == "upload" else 240
-            if len(hits) >= limit:
-                return JSONResponse(status_code=429, headers={"Retry-After": "60"}, content={"detail": "请求较多，请稍后再试。"})
-            hits.append(now)
-            _request_buckets[bucket_key] = hits
+            buckets = (
+                [((client, "upload"), _UPLOAD_REQUEST_LIMIT_PER_MINUTE)]
+                if is_file_upload
+                else [
+                    ((request.state.workspace_id, "api"), _WORKSPACE_API_REQUEST_LIMIT_PER_MINUTE),
+                    ((client, "api_total"), _CLIENT_API_REQUEST_LIMIT_PER_MINUTE),
+                ]
+            )
+            updated_buckets = []
+            for bucket_key, limit in buckets:
+                hits = [stamp for stamp in _request_buckets.get(bucket_key, []) if now - stamp < 60]
+                if len(hits) >= limit:
+                    return JSONResponse(status_code=429, headers={"Retry-After": "60"}, content={"detail": "请求较多，请稍后再试。"})
+                hits.append(now)
+                updated_buckets.append((bucket_key, hits))
+            for bucket_key, hits in updated_buckets:
+                _request_buckets[bucket_key] = hits
     response = await call_next(request)
     if request.state.workspace_id and 'refreshed_cookie' in locals() and refreshed_cookie:
         response.set_cookie(COOKIE_NAME, request.cookies.get(COOKIE_NAME, ""), max_age=retention_days() * 86400,

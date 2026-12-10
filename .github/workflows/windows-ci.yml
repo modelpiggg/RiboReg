@@ -56,7 +56,7 @@ jobs:
           python scripts/database.py upgrade --path $env:RIBOREG_DATABASE_PATH
       - name: Install Playwright Chromium
         shell: pwsh
-        run: pnpm --filter @riboreg/web exec playwright install chromium
+        run: pnpm --filter @riboreg/web exec playwright install chromium --no-shell
       - name: Run API, Worker, Web and Playwright smoke test in one process scope
         shell: pwsh
         run: ./scripts/ci-browser-smoke.ps1
