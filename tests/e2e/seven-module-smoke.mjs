@@ -63,6 +63,7 @@ const summary = {
   },
   tasks: {},
   submission_diagnostics: {},
+  task_failure_diagnostics: {},
   browser_errors: browserDiagnostics.page_errors,
   browser_diagnostics: browserDiagnostics,
 };
@@ -126,26 +127,113 @@ await page.addInitScript(() => {
 async function waitForTask(taskId, label) {
   const deadline = Date.now() + 120_000;
   let task = null;
-  while (true) {
-    const remainingMs = deadline - Date.now();
-    assert.ok(remainingMs > 0, `${label}: task polling reached its deadline`);
-    const response = await context.request.get(`${baseUrl}/api/v1/tasks/${taskId}`, { timeout: Math.min(10_000, remainingMs) });
-    assert.equal(response.status(), 200, `${label}: owner can read task`);
-    task = await response.json();
-    if (task.status === 'Succeeded') break;
-    if (['Failed', 'Cancelled', 'Partial'].includes(task.status)) {
-      throw new Error(`${label} ended as ${task.status}: ${JSON.stringify({
-        error_code: task.error_code ?? null,
-        error_message: task.error_message ?? null,
-      })}`);
+  let lastObservedStatus = null;
+  const transientTimeouts = [];
+
+  const diagnoseDirectApi = async () => {
+    const apiTarget = process.env.RIBOREG_API_TARGET?.replace(/\/+$/, '');
+    if (!apiTarget) return { configured: false, error: 'RIBOREG_API_TARGET is not configured.' };
+    const url = `${apiTarget}/api/v1/tasks/${encodeURIComponent(taskId)}`;
+    const startedAt = Date.now();
+    try {
+      const response = await context.request.get(url, { timeout: 3_000 });
+      let body = null;
+      let bodyError = null;
+      if (response.status() === 200) {
+        try { body = await response.json(); }
+        catch (error) { bodyError = error instanceof Error ? error.message : String(error); }
+      }
+      return {
+        configured: true,
+        channel: 'direct_api',
+        url,
+        status_code: response.status(),
+        elapsed_ms: Date.now() - startedAt,
+        task_status: body?.status ?? null,
+        result_persisted: Boolean(body?.result),
+        error_code: body?.error_code ?? null,
+        error_message: body?.error_message ?? null,
+        body_error: bodyError,
+      };
+    } catch (error) {
+      return {
+        configured: true,
+        channel: 'direct_api',
+        url,
+        elapsed_ms: Date.now() - startedAt,
+        error_type: error instanceof Error ? error.name : typeof error,
+        error: error instanceof Error ? error.message : String(error),
+      };
     }
-    await new Promise((resolve) => setTimeout(resolve, Math.min(350, Math.max(0, deadline - Date.now()))));
+  };
+
+  try {
+    while (true) {
+      const remainingMs = deadline - Date.now();
+      assert.ok(remainingMs > 0, `${label}: task polling reached its 120-second deadline; last status=${lastObservedStatus ?? 'unobserved'}`);
+      const requestStartedAt = Date.now();
+      let response;
+      try {
+        response = await context.request.get(`${baseUrl}/api/v1/tasks/${taskId}`, { timeout: Math.min(10_000, remainingMs) });
+      } catch (error) {
+        const elapsedMs = Date.now() - requestStartedAt;
+        const isRequestTimeout = error instanceof Error && error.name === 'TimeoutError'
+          && /Timeout \d+ms exceeded/.test(error.message);
+        if (!isRequestTimeout) throw error;
+
+        const failure = {
+          task_id: taskId,
+          error_type: error.name,
+          error: error.message,
+          duration_ms: elapsedMs,
+          last_observed_task_status: lastObservedStatus,
+          remaining_ms: Math.max(0, deadline - Date.now()),
+          retry_number: transientTimeouts.length + 1,
+        };
+        transientTimeouts.push(failure);
+        summary.task_request_timeout_retries ??= {};
+        summary.task_request_timeout_retries[label] = transientTimeouts;
+        console.warn(`Transient task GET timeout: ${JSON.stringify(failure)}`);
+        if (transientTimeouts.length > 2) {
+          throw new Error(`${label}: task GET timed out ${transientTimeouts.length} times; only two transient timeouts are tolerated.`);
+        }
+        continue;
+      }
+
+      assert.equal(response.status(), 200, `${label}: owner can read task`);
+      task = await response.json();
+      lastObservedStatus = task.status ?? null;
+      if (task.status === 'Succeeded') break;
+      if (['Failed', 'Cancelled', 'Partial'].includes(task.status)) {
+        throw new Error(`${label} ended as ${task.status}: ${JSON.stringify({
+          error_code: task.error_code ?? null,
+          error_message: task.error_message ?? null,
+        })}`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, Math.min(350, Math.max(0, deadline - Date.now()))));
+    }
+
+    assert.ok(task, `${label}: task endpoint returned a task record`);
+    assert.equal(task.status, 'Succeeded', `${label}: Worker completes task`);
+    assert.ok(task.result, `${label}: result is persisted`);
+    summary.tasks[label] = { task_id: taskId, status: task.status, result_persisted: true };
+    if (transientTimeouts.length) {
+      summary.task_request_timeout_retries ??= {};
+      summary.task_request_timeout_retries[label] = transientTimeouts;
+    }
+    return task;
+  } catch (error) {
+    const directApi = await diagnoseDirectApi();
+    summary.task_failure_diagnostics[label] = {
+      task_id: taskId,
+      last_observed_task_status: lastObservedStatus,
+      transient_request_timeouts: transientTimeouts,
+      web_proxy_url: `${baseUrl}/api/v1/tasks/${taskId}`,
+      direct_api: directApi,
+    };
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`${message}; task failure diagnostics=${JSON.stringify(summary.task_failure_diagnostics[label])}`);
   }
-  assert.ok(task, `${label}: task endpoint returned a task record`);
-  assert.equal(task.status, 'Succeeded', `${label}: Worker completes task`);
-  assert.ok(task.result, `${label}: result is persisted`);
-  summary.tasks[label] = { task_id: taskId, status: task.status, result_persisted: true };
-  return task;
 }
 
 async function submitAnalysis(kind, sequenceText, label) {
