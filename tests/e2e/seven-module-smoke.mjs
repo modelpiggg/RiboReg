@@ -36,6 +36,8 @@ const browserDiagnostics = {
 const taskListObservations = [];
 const taskListObservationPromises = [];
 const analysisTaskPosts = [];
+const submissionRequestEvents = [];
+const pageNavigationEvents = [];
 const summary = {
   passed: false,
   data_classification: 'synthetic functional fixtures; no experimental or clinical claims',
@@ -60,6 +62,7 @@ const summary = {
     reports: { status: 'NOT RUN' },
   },
   tasks: {},
+  submission_diagnostics: {},
   browser_errors: browserDiagnostics.page_errors,
   browser_diagnostics: browserDiagnostics,
 };
@@ -95,9 +98,16 @@ page.on('requestfailed', (request) => {
   } else browserDiagnostics.external_failed_requests.push(failure);
 });
 page.on('request', (request) => {
-  if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/v1/tasks') {
-    analysisTaskPosts.push(request.url());
+  if (!isSameOrigin(request.url())) return;
+  const path = new URL(request.url()).pathname;
+  if (request.method() === 'POST' && (path === '/api/v1/tasks' || /^\/api\/v1\/samples\/[^/]+\/sequences$/.test(path))) {
+    const event = { method: request.method(), path, observed_at: Date.now() };
+    submissionRequestEvents.push(event);
+    if (path === '/api/v1/tasks') analysisTaskPosts.push(event);
   }
+});
+page.on('framenavigated', (frame) => {
+  if (frame === page.mainFrame()) pageNavigationEvents.push({ url: frame.url(), observed_at: Date.now() });
 });
 process.on('unhandledRejection', (reason) => {
   browserDiagnostics.node_unhandled_rejections.push(reason instanceof Error ? reason.stack ?? reason.message : String(reason));
@@ -140,12 +150,110 @@ async function waitForTask(taskId, label) {
 
 async function submitAnalysis(kind, sequenceText, label) {
   const workspace = page.locator('#workspace');
-  await workspace.getByLabel('分析方式', { exact: true }).selectOption(kind);
+  const analysisSelect = workspace.getByLabel('分析方式', { exact: true });
+  await analysisSelect.selectOption(kind);
   await workspace.locator('#sequence-input').fill(sequenceText);
-  const submitted = page.waitForResponse((response) =>
-    response.url().includes('/api/v1/tasks') && response.request().method() === 'POST', { timeout: 30_000 });
-  await workspace.getByRole('button', { name: '提交分析任务', exact: true }).click();
-  const response = await submitted;
+  const submitButton = workspace.getByRole('button', { name: '提交分析任务', exact: true });
+  const requestBaseline = submissionRequestEvents.length;
+  const navigationBaseline = pageNavigationEvents.length;
+  const failedRequestBaseline = browserDiagnostics.same_origin_failed_requests.length;
+  const pageErrorBaseline = browserDiagnostics.page_errors.length;
+  const beforeClick = {
+    analysis_kind: await analysisSelect.inputValue(),
+    input_length: sequenceText.replace(/^>[^\n]*\n/, '').replace(/\s/g, '').length,
+    submit_button_disabled: await submitButton.isDisabled(),
+  };
+  const saveResponse = page.waitForResponse((candidate) => {
+    if (candidate.request().method() !== 'POST') return false;
+    return /^\/api\/v1\/samples\/[^/]+\/sequences$/.test(new URL(candidate.url()).pathname);
+  }, { timeout: 30_000 }).then((response) => ({ kind: 'sequence_saved', response }))
+    .catch((error) => ({ kind: 'sequence_save_timeout', error: error instanceof Error ? error.message : String(error) }));
+  const taskResponse = page.waitForResponse((candidate) =>
+    new URL(candidate.url()).pathname === '/api/v1/tasks' && candidate.request().method() === 'POST', { timeout: 30_000 })
+    .then((response) => ({ kind: 'task_response', response }))
+    .catch((error) => ({ kind: 'task_response_timeout', error: error instanceof Error ? error.message : String(error) }));
+  const errorState = workspace.locator('.result-card .error-state');
+  const productError = errorState.waitFor({ state: 'visible', timeout: 30_000 })
+    .then(async () => ({ kind: 'product_error', text: await errorState.innerText() }))
+    .catch(() => null);
+
+  const readFailureSnapshot = async (phase) => {
+    const errorVisible = await errorState.isVisible().catch(() => false);
+    const resultCardText = await workspace.locator('.result-card').innerText().catch(() => '<result card unavailable>');
+    const snapshot = {
+      phase,
+      before_click: beforeClick,
+      after_click: {
+        analysis_kind: await analysisSelect.inputValue().catch(() => '<select unavailable>'),
+        input_length: await workspace.locator('#sequence-input').inputValue().then((value) => value.replace(/\s/g, '').length).catch(() => null),
+        submit_button_disabled: await submitButton.isDisabled().catch(() => true),
+      },
+      page_url: page.url(),
+      error_state_visible: errorVisible,
+      error_state_text: errorVisible ? await errorState.innerText().catch(() => '<error text unavailable>') : null,
+      result_card_text: resultCardText,
+      task_post_observed: submissionRequestEvents.slice(requestBaseline).some((event) => event.path === '/api/v1/tasks'),
+      requests: submissionRequestEvents.slice(requestBaseline),
+      navigations: pageNavigationEvents.slice(navigationBaseline),
+      page_errors: browserDiagnostics.page_errors.slice(pageErrorBaseline),
+      failed_requests: browserDiagnostics.same_origin_failed_requests.slice(failedRequestBaseline),
+    };
+    summary.submission_diagnostics[label] = snapshot;
+    await mkdir(artifactDir, { recursive: true });
+    snapshot.failure_screenshot = `analysis-submit-${label.replace(/[^a-z0-9_-]/gi, '-')}-failure.png`;
+    await page.screenshot({ path: resolve(artifactDir, snapshot.failure_screenshot), fullPage: true }).catch(() => undefined);
+    return snapshot;
+  };
+
+  await submitButton.click();
+  const saveOutcome = await Promise.race([saveResponse, productError]);
+  if (saveOutcome?.kind === 'product_error') {
+    const snapshot = await readFailureSnapshot('sequence_save_error_state');
+    throw new Error(`${label}: product displayed an error before task submission: ${saveOutcome.text}; diagnostics=${JSON.stringify(snapshot)}`);
+  }
+  if (saveOutcome?.kind !== 'sequence_saved') {
+    const snapshot = await readFailureSnapshot('sequence_save_response_missing');
+    throw new Error(`${label}: sequence save response was not observed: ${saveOutcome?.error ?? 'product error state was not available'}; diagnostics=${JSON.stringify(snapshot)}`);
+  }
+  const savedResponse = saveOutcome.response;
+  let savedRecords;
+  try { savedRecords = await savedResponse.json(); }
+  catch (error) {
+    const snapshot = await readFailureSnapshot('sequence_save_json_parse');
+    snapshot.sequence_save = { status: savedResponse.status(), parse_error: error instanceof Error ? error.message : String(error) };
+    summary.submission_diagnostics[label] = snapshot;
+    throw new Error(`${label}: sequence save response JSON could not be parsed; diagnostics=${JSON.stringify(snapshot)}`);
+  }
+  const savedRecordSummary = {
+    status: savedResponse.status(),
+    top_level_type: Array.isArray(savedRecords) ? 'array' : typeof savedRecords,
+    record_count: Array.isArray(savedRecords) ? savedRecords.length : null,
+    first_record_keys: Array.isArray(savedRecords) && savedRecords[0] && typeof savedRecords[0] === 'object'
+      ? Object.keys(savedRecords[0]).sort() : [],
+    sequence_version_id: Array.isArray(savedRecords) ? savedRecords[0]?.sequence_version_id ?? null : null,
+  };
+  summary.submission_diagnostics[label] = { before_click: beforeClick, sequence_save: savedRecordSummary };
+  assert.equal(savedResponse.status(), 201, `${label}: sequence save returns Created; ${JSON.stringify(savedRecordSummary)}`);
+  assert.ok(Array.isArray(savedRecords) && savedRecords.length > 0, `${label}: sequence save response contains records; ${JSON.stringify(savedRecordSummary)}`);
+  assert.ok(savedRecordSummary.sequence_version_id, `${label}: sequence save response contains a sequence_version_id; ${JSON.stringify(savedRecordSummary)}`);
+
+  const taskOutcome = await Promise.race([taskResponse, productError]);
+  if (taskOutcome?.kind === 'product_error') {
+    const snapshot = await readFailureSnapshot('task_submit_error_state');
+    snapshot.sequence_save = savedRecordSummary;
+    throw new Error(`${label}: product displayed an error before a task response: ${taskOutcome.text}; diagnostics=${JSON.stringify(snapshot)}`);
+  }
+  if (taskOutcome?.kind !== 'task_response') {
+    const snapshot = await readFailureSnapshot('task_submit_response_timeout');
+    snapshot.sequence_save = savedRecordSummary;
+    throw new Error(`${label}: task POST response was not observed: ${taskOutcome?.error ?? 'product error state was not available'}; diagnostics=${JSON.stringify(snapshot)}`);
+  }
+  const response = taskOutcome.response;
+  summary.submission_diagnostics[label] = {
+    ...summary.submission_diagnostics[label],
+    task_post_observed: submissionRequestEvents.slice(requestBaseline).some((event) => event.path === '/api/v1/tasks'),
+    task_response_status: response.status(),
+  };
   assert.equal(response.status(), 202, `${label}: API accepts task`);
   const created = await response.json();
   assert.ok(created.task_id, `${label}: response includes task_id`);
