@@ -14,9 +14,9 @@
 
 - RiboReg 自有代码采用 Apache-2.0；第三方依赖和数据保持各自授权边界。
 - CISBP-RNA 原始矩阵及 ENCODE 原始数据不随代码分发。
-- GitHub Windows CI #15（提交 `783df4a`）：Python 全量测试、前端测试与构建、WebGL 探针、RNA 统计 smoke 和独立报告 smoke 通过；七模块 smoke 在 Mol* Ball & Stick 表示切换断言失败。本地完整浏览器 smoke 曾通过，该 runner 差异仍待复核。
-- CI 的依赖安装在干净 Windows runner 成功。维护者 Windows 宿主机后续完成了 `pnpm install --frozen-lockfile`；独立全新 Python 环境仍未从零复验，不能据此宣称任意新机器安装已验证。
+- GitHub Windows CI #20（提交 `d95590c`）：Python 全量测试、前端测试与构建、WebGL 探针、RNA 统计 smoke、七模块综合 smoke 和独立报告 smoke 全部通过。七模块浏览器验收使用合成序列、合成 PWM 和人工构造演示 PDB；真实 ENCODE 导入及真实 PDB 映射不在本轮验收范围。
+- CI #20 在干净 Windows Server 2025 runner 完成依赖安装与全量验证；不同 Windows 10/11 用户设备仍需按安装指南独立验证。
 - Worker deadline 使用子进程 ready 握手后计时；既有专项测试记录短任务、超时终止和后续任务继续处理均通过。
-- 全量依赖许可证审计未完成，第三方清单仍含 NEEDS_REVIEW。
+- 第三方依赖许可证清单仍有 `NEEDS_REVIEW` 项；本仓库不捆绑 ENCODE 原始文件或 CISBP-RNA PWM。该 alpha 不作为第三方依赖二进制再分发包。
 - 没有完成真实人类 SNV 联合验证；项目编辑/删除入口仍缺少；部分修饰核苷酸颜色主题待改进。
 - 当前版本仅定位为本地预览，不宣称可直接安全开放匿名公网写入。

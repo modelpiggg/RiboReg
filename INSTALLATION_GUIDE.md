@@ -2,7 +2,7 @@
 
 本指南对应 Windows 10/11 x64、Python 3.11、Node.js 26.14.x 和 pnpm 12.25.1。请在仓库根目录执行命令。首次安装需要连接所配置的 Python 包源和 npm registry；若出现网络或 registry 权限错误，请先解决本机网络访问问题，不要跳过依赖安装或使用其他版本锁文件。
 
-**验收边界（2026-12-10）**：GitHub Windows Runner 已在干净 runner 安装锁定依赖，完成 Python 全量测试、前端测试/构建和浏览器 smoke；其中 CI #15 的七模块 Mol* Ball & Stick 状态断言失败，详见 README。受限执行环境早期遇到 WinError 10013；之后 Windows 宿主机上的 frozen pnpm 安装成功。全新 Python venv 从零安装尚未在独立干净机器上复验；该项仍未验证。
+**验收边界（2026-12-10）**：GitHub Windows CI #20 已在干净 Windows Server 2025 runner 安装依赖，并通过 Python 全量测试、前端测试/构建、WebGL 探测、七模块综合浏览器 smoke 和独立报告 smoke。七模块 smoke 使用合成数据和人工构造演示结构，不等同于真实 ENCODE 数据或真实 PDB 映射验收。CI 结果证明该 runner 上的干净安装与测试流程可用，但不替代不同 Windows 10/11 用户设备上的独立安装验证。
 
 推荐先在激活的 Python 3.11 环境中运行 `scripts\setup.ps1`，它会检查版本、安装 Python/前端依赖并创建新的 `runtime-data\local\riboreg.sqlite3`。若目标数据库已存在，脚本默认拒绝迁移或覆盖。随后运行 `scripts\start.ps1`，浏览器打开 `http://127.0.0.1:5173`；在另一终端运行 `scripts\verify.ps1`，关闭时运行 `scripts\stop.ps1`。脚本仅按 PID、启动时间和命令行核对自己记录的服务，不会停止其他同名进程。手动启动方式仍见下文。
 
@@ -63,4 +63,4 @@ ENCODE 和 CISBP-RNA 原始文件不包含在源码包。执行 `python scripts/
 - 任务一直排队：确认 Worker 使用同一数据库并保持运行。
 - API 无法连接：确认 8000 端口服务运行；Vite 代理默认目标是 127.0.0.1:8000。
 - ViennaRNA 无法导入：确认 64 位 Python 3.11，并重新检查 pip 安装输出和 `python -m pip check`。
-- Windows TestClient/pytest 卡住：受限执行环境可能无法创建临时目录或 loopback socket；GitHub Windows CI #15 的全量 pytest 已通过。遇到该问题时保留错误记录，不要跳过 API 测试并宣称全量通过。
+- Windows TestClient/pytest 卡住：若本机受限执行环境无法创建临时目录或 loopback socket，请保留错误记录并核对权限；GitHub Windows CI #20 的全量 Python 测试已通过。不要跳过 API 测试并宣称全量通过。
