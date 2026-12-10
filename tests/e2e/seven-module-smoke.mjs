@@ -519,9 +519,42 @@ try {
   summary.modules.structure_viewer.demo_structure_loaded = true;
   for (const mode of ['Ball & Stick', 'Spacefill', 'Cartoon']) {
     const modeButton = structureSection.getByRole('group', { name: '结构表示' }).getByRole('button', { name: mode, exact: true });
-    await modeButton.click();
-    await structureSection.locator('.viewer-status').filter({ hasText: `已切换为 ${mode}` }).waitFor({ state: 'visible' });
-    summary.modules.structure_viewer.representations_tested.push(mode);
+    const startedAt = Date.now();
+    // Do not make Playwright's click helper wait for a navigation while Mol*
+    // rebuilds a representation. Under Windows SwiftShader the render work can
+    // keep the page busy; dispatch the real DOM click and assert the resulting
+    // selected/idle UI state below instead.
+    await modeButton.dispatchEvent('click');
+    try {
+      // Mol* rebuilds the active representation. On Windows CI's SwiftShader
+      // software renderer this can take longer than a normal DOM interaction.
+      // Wait for the actual selected state and the user-visible completion
+      // message, rather than treating a fixed 30-second delay as a product bug.
+      await page.waitForFunction(({ sectionSelector, mode }) => {
+        const section = document.querySelector(sectionSelector);
+        const group = section?.querySelector('[role="group"][aria-label="结构表示"]');
+        const button = [...(group?.querySelectorAll('button') ?? [])]
+          .find((candidate) => candidate.textContent?.trim() === mode);
+        const status = section?.querySelector('.viewer-status');
+        return button?.getAttribute('aria-pressed') === 'true'
+          && button.disabled === false
+          && (status?.textContent ?? '').includes(`已切换为 ${mode}`);
+      }, { sectionSelector: 'section#structure.structure-section.scroll-spy-section', mode }, { timeout: 120_000 });
+    } catch (error) {
+      const state = await structureSection.evaluate((section) => ({
+        status: section.querySelector('.viewer-status')?.textContent?.trim() ?? null,
+        buttons: [...section.querySelectorAll('[role="group"][aria-label="结构表示"] button')].map((button) => ({
+          label: button.textContent?.trim() ?? '',
+          pressed: button.getAttribute('aria-pressed'),
+          disabled: button.disabled,
+        })),
+      })).catch(() => null);
+      throw new Error(`Mol* representation ${mode} did not reach its selected, idle state within 120 seconds; state=${JSON.stringify(state)}; cause=${error instanceof Error ? error.message : String(error)}`);
+    }
+    summary.modules.structure_viewer.representations_tested.push({
+      mode,
+      duration_ms: Date.now() - startedAt,
+    });
   }
   const colorSelect = structureSection.getByLabel('颜色模式', { exact: true });
   const legend = structureSection.getByLabel('颜色图例', { exact: true });
@@ -612,15 +645,28 @@ try {
   assert.equal(restoredProjectSamples.status(), 200, 'project samples remain available after page reload');
   const restoredSamples = await restoredProjectSamples.json();
   assert.ok(restoredSamples.some((item) => item.sample_id === sample.sample_id), 'the mapped sample is still associated with the project');
-  const restoredSampleButton = projectsSection.locator('.project-detail-card .sample-list')
-    .getByRole('button', { name: '进入分析', exact: true });
-  await restoredSampleButton.waitFor({ state: 'visible', timeout: 30_000 });
+  // A reload resets ProjectOverview's in-memory selection. Re-select the
+  // project created by this test before opening its exact sample; otherwise
+  // the first project in the list may belong to an earlier test/demo workspace.
+  const restoredProjectOption = projectsSection.locator('.project-options .project-option')
+    .filter({ hasText: project.name });
+  await restoredProjectOption.waitFor({ state: 'visible', timeout: 30_000 });
+  assert.equal(await restoredProjectOption.count(), 1, 'the created project is uniquely selectable after reload');
+  await restoredProjectOption.click();
+  const restoredSampleRow = projectsSection.locator('.project-detail-card .sample-list li')
+    .filter({ hasText: sample.sample_id.slice(0, 8) });
+  await restoredSampleRow.waitFor({ state: 'visible', timeout: 30_000 });
+  assert.equal(await restoredSampleRow.count(), 1, 'the exact created sample is listed under the selected project');
+  const restoredSampleButton = restoredSampleRow.getByRole('button', { name: '进入分析', exact: true });
   await restoredSampleButton.click();
+  // MolstarViewer is intentionally lazy-loaded only when its section enters
+  // the viewport. Enter the structure section before asserting its controls.
+  await structureSection.scrollIntoViewIfNeeded();
+  await structureSection.getByLabel('选择 RNA 样本', { exact: true }).waitFor({ state: 'visible', timeout: 120_000 });
   await page.waitForFunction((sampleId) => {
     const selector = document.querySelector('section#structure.structure-section.scroll-spy-section select[aria-label="选择 RNA 样本"]');
     return selector && selector.value === sampleId;
   }, sample.sample_id, { timeout: 30_000 });
-  await structureSection.scrollIntoViewIfNeeded();
   await structureSection.locator('.molstar-host[data-ready="true"]').waitFor({ state: 'visible', timeout: 120_000 });
   await structureSection.locator('.viewer-status').filter({ hasText: /已加载并保存 rna-hairpin-demo\.pdb|已加载 rna-hairpin-demo\.pdb/ })
     .waitFor({ state: 'visible', timeout: 120_000 });
@@ -788,6 +834,17 @@ try {
     }
     return true;
   });
+  // A full-page reload can legitimately abort an in-flight same-origin
+  // polling request. Keep this visible as a separate diagnostic, but do not
+  // classify a browser-cancelled request as an application/network failure
+  // when it coincides with an explicitly observed main-frame navigation.
+  const expectedNavigationAborts = browserDiagnostics.same_origin_failed_requests.filter((failure) =>
+    failure.error === 'net::ERR_ABORTED'
+      && pageNavigationEvents.some((navigation) => Math.abs(navigation.observed_at - failure.observed_at) <= 1_500));
+  browserDiagnostics.expected_navigation_aborts = expectedNavigationAborts;
+  browserDiagnostics.same_origin_failed_requests = browserDiagnostics.same_origin_failed_requests
+    .filter((failure) => !expectedNavigationAborts.includes(failure));
+  summary.page_navigation_events = pageNavigationEvents;
   for (const kind of ['page_errors', 'unexpected_console_errors', 'unhandled_rejections', 'same_origin_server_errors',
     'same_origin_failed_requests', 'external_failed_requests', 'node_unhandled_rejections']) {
     const failures = browserDiagnostics[kind];

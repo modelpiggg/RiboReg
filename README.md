@@ -6,7 +6,7 @@
 
 RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP 实验证据、变异影响计算和分析报告放在同一个本地工作台中。程序面向课程项目、方法演示和研究原型；它不是临床诊断工具，也不把算法预测当作实验验证。
 
-> **预览版说明**：`v0.1.0-alpha.1` 面向 Windows 本地安装和体验。GitHub Windows CI 已在干净 runner 完成依赖安装、Python 全量测试、前端测试与构建；当前第 15 次 CI 的七模块浏览器 smoke 在 Mol* Ball & Stick 表示切换断言处失败，本地完整 smoke 曾通过。维护者 Windows 宿主机上的 `pnpm install --frozen-lockfile` 后续已成功；完整的全新 Python 环境仍未在独立干净机器上复验，因此不宣称任意新机器安装已验证。RiboReg 自有代码依 Apache-2.0 授权；第三方软件和数据仍遵循各自条款。
+> **预览版说明**：`v0.1.0-alpha.1` 面向 Windows 本地安装和体验。GitHub Windows CI #20 已在干净 Windows Server 2025 runner 完成依赖安装、Python 全量测试、前端测试与构建，以及 API、Worker、Web 和 Chromium 浏览器验收；RNA 统计、WebGL 探测、七模块综合 smoke 和独立报告 smoke 均通过。七模块测试使用仓库内明确标记的合成数据，不代表真实 ENCODE 数据导入或真实 PDB 映射已完成验收。CI 的干净 runner 结果不等同于已在多台 Windows 10/11 用户设备上完成安装验证。RiboReg 自有代码依 Apache-2.0 授权；第三方软件和数据仍遵循各自条款。
 
 ## 界面预览
 
@@ -31,7 +31,7 @@ RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP �
 <img src="docs/validation/screenshots/06-1EHZ-spacefill.png" alt="1EHZ Spacefill 表示" width="32%">
 </div>
 
-截图来自历史验收。映射页显示用户提供文件且来源未核验，不代表 RiboReg 自动确认 PDB 来源；GitHub Windows CI #15 的 Ball & Stick 状态切换断言失败，不能宣称该交互已在 Runner 稳定通过。
+截图来自历史验收。映射页显示用户提供文件且来源未核验，不代表 RiboReg 自动确认 PDB 来源。GitHub Windows CI #20 已在合成演示结构上通过 Ball & Stick、Spacefill、Cartoon 三种表示及映射交互；真实 PDB 的跨结构验收仍需用户使用自己的文件验证。
 
 </details>
 
@@ -220,7 +220,7 @@ pnpm test
 pnpm --filter @riboreg/web build
 ```
 
-GitHub Actions 的 Windows CI 使用干净 runner 安装锁定依赖，运行 Python 全量测试、Vitest、TypeScript/Vite 构建，并启动隔离 API、Worker、Web，执行 Chromium WebGL 探针及三个真实浏览器 smoke。提交 `783df4a` 对应的 CI #15 中，Python、前端测试/构建、WebGL 探针、RNA 统计和独立报告 smoke 通过；七模块 smoke 在 Mol* Ball & Stick 表示切换断言失败。相同候选代码的本地完整浏览器 smoke 已通过。CI 失败和本地通过并列记录，不代表三维浏览器行为已在 Windows runner 稳定通过。
+GitHub Actions 的 Windows CI 在干净 Windows runner 上安装依赖，运行 Python 全量测试、Vitest、TypeScript/Vite 构建，并启动隔离 API、Worker、Web，执行 Chromium WebGL 探针及浏览器 smoke。CI #20（提交 `d95590c`）的 Python 全量测试、前端测试/构建、RNA 统计、WebGL 探针、七模块综合 smoke 和独立报告 smoke 全部通过。七模块综合测试使用仓库内合成 FASTA、合成 PWM 和人工构造的 RNA 发卡 PDB；它验证功能路径，不构成真实 ENCODE 数据导入、真实 PDB 映射或实验结论的证据。
 
 ## 已核验的公开数据案例
 
@@ -239,9 +239,9 @@ GitHub Actions 的 Windows CI 使用干净 runner 安装锁定依赖，运行 Py
 - PWM 匹配是算法预测，不是 eCLIP 或结合实验结果。
 - 项目编辑/删除操作尚未提供。
 - 修饰核苷酸的 Mol* 配色仍有默认颜色回退，颜色图例需进一步完善。
-- GitHub Windows CI #15 的全量 Python pytest 已通过；维护者本机独立干净 Python 安装仍因网络套接字权限未完成，不能等同于全新机器安装验收。
+- GitHub Windows CI #20 已在干净 Windows Server 2025 runner 完成依赖安装、全量 Python 测试、前端构建和浏览器 smoke；这不等同于已在多台 Windows 10/11 用户设备上完成独立安装验收。
 - Worker deadline 从子进程 ready 后开始计时；候选专项测试曾通过短任务、超时终止及超时后继续处理。该证据不代替本轮重新运行。
-- CI #15 的 Mol* Ball & Stick 表示切换断言未通过；目前没有证据表明是应用业务代码缺陷，需在后续 runner 运行中复核。
+- CI #20 已通过合成演示结构上的三种 Mol* 表示切换、颜色模式、链选择、序列刷新、合成映射、残基选择、刷新恢复和不支持格式反馈；真实 PDB 的映射仍需独立验收。
 - 本地 Windows 验收不证明 Linux 兼容，也不构成公网匿名写服务安全验收。
 - 依赖许可清单仍有待复核项；ViennaRNA 2.8.0 有独立的自定义条款。
 
