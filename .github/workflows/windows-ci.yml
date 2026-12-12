@@ -50,6 +50,12 @@ jobs:
         run: |
           pnpm test
           pnpm --filter @riboreg/web build
+      - name: Verify generated source archive excludes local environments and private runtime data
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'riboreg-source-archive-check.zip'
+          git archive --format=zip --output=$archive HEAD
+          python scripts/check_release_archive.py $archive
       - name: Initialize a new isolated CI database
         shell: pwsh
         run: |

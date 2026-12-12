@@ -92,7 +92,7 @@ def _stop_child(process: multiprocessing.Process) -> None:
 def run_isolated_task(payload: object, timeout_seconds: int, *,
                       runner=run_task, cancellation_requested=None,
                       poll_interval: float = 0.2,
-                      startup_timeout_seconds: int = 60):
+                      startup_timeout_seconds: int = 120):
     """Run one task in a killable process so the deadline also works on Windows.
 
     The child computes and returns a value only. The parent remains the sole owner
@@ -111,19 +111,25 @@ def run_isolated_task(payload: object, timeout_seconds: int, *,
     process = context.Process(target=run_callable,
                               args=(child, runner_module, runner_qualname, payload),
                               name="riboreg-analysis-task")
+    startup_started = time.monotonic()
+    startup_deadline = startup_started + startup_timeout_seconds
     process.start()
     child.close()
     try:
-        startup_deadline = time.monotonic() + startup_timeout_seconds
+        startup_stage = "spawn_bootstrap"
         while True:
             if cancellation_requested and cancellation_requested():
                 _stop_child(process)
                 raise TaskCancelledError("Task cancelled by workspace owner.")
             startup_remaining = startup_deadline - time.monotonic()
             if startup_remaining <= 0:
+                pid = process.pid
+                exit_code = process.exitcode if not process.is_alive() else None
                 _stop_child(process)
                 raise TaskTimeoutError(
-                    f"Analysis process did not start within {startup_timeout_seconds}s."
+                    "Analysis process did not become ready within "
+                    f"{startup_timeout_seconds}s (pid={pid}, stage={startup_stage}, "
+                    f"exit_code={exit_code}, elapsed={time.monotonic() - startup_started:.2f}s)."
                 )
             if parent.poll(min(max(0.01, poll_interval), startup_remaining)):
                 try:
@@ -134,6 +140,7 @@ def run_isolated_task(payload: object, timeout_seconds: int, *,
                 if ready[0] == "error":
                     raise RemoteTaskError(ready[1], ready[2], ready[3] if len(ready) > 3 else "")
                 if ready[0] == "starting":
+                    startup_stage = "target_module_import"
                     continue
                 if ready[0] != "ready":
                     raise RuntimeError("Analysis process did not send its ready signal.")
@@ -206,9 +213,13 @@ def main() -> None:
         heartbeat.start()
         try:
             timeout_seconds = max(30, min(7200, int(os.environ.get("RIBOREG_TASK_TIMEOUT_SECONDS", "900"))))
+            startup_timeout_seconds = max(
+                30, min(600, int(os.environ.get("RIBOREG_WORKER_STARTUP_TIMEOUT_SECONDS", "120")))
+            )
             result = run_isolated_task(
                 lease.payload, timeout_seconds,
                 cancellation_requested=lambda: queue.cancellation_requested(lease),
+                startup_timeout_seconds=startup_timeout_seconds,
             )
             if queue.cancellation_requested(lease):
                 queue.finish(lease, TaskStatus.CANCELLED)

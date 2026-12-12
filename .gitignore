@@ -51,6 +51,22 @@ build/
 dist/
 .venv/
 .venv-*/
+venv/
+venvs/
+.venv311/
+pyvenv.cfg
+site-packages/
+Scripts/python.exe
+Scripts/pythonw.exe
+
+# Local application settings, service state, and credentials
+runtime-data/
+services.json
+*.pid
+*.token
+*.secret
+*.sqlite3-journal
+*.sqlite-journal
 
 # JavaScript
 node_modules/
