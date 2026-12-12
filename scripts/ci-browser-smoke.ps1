@@ -3,7 +3,8 @@ param([switch]$ReportOnly)
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$logBaseRoot = Join-Path $env:RUNNER_TEMP 'riboreg-ci-services'
+$tempRoot = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } elseif ($env:TEMP) { $env:TEMP } else { [IO.Path]::GetTempPath() }
+$logBaseRoot = Join-Path $tempRoot 'riboreg-ci-services'
 New-Item -ItemType Directory -Force -Path $logBaseRoot | Out-Null
 $runId = '{0}-{1}' -f [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ'), [Guid]::NewGuid().ToString('N')
 $logRoot = Join-Path $logBaseRoot $runId
@@ -13,11 +14,14 @@ New-Item -ItemType Directory -Force -Path $logRoot | Out-Null
 # projects that already own the conventional development ports.
 $apiPort = if ($env:RIBOREG_API_PORT) { [int]$env:RIBOREG_API_PORT } else { 8000 }
 $webPort = if ($env:RIBOREG_WEB_PORT) { [int]$env:RIBOREG_WEB_PORT } else { 5173 }
+$startupTimeoutSeconds = if ($env:RIBOREG_STARTUP_TIMEOUT_SECONDS) { [int]$env:RIBOREG_STARTUP_TIMEOUT_SECONDS } else { 240 }
 foreach ($port in @($apiPort, $webPort)) {
     if ($port -lt 1 -or $port -gt 65535) { throw "Invalid CI smoke-test port: $port" }
 }
+if ($startupTimeoutSeconds -lt 30 -or $startupTimeoutSeconds -gt 600) { throw "Invalid startup timeout: $startupTimeoutSeconds (allowed 30-600 seconds)." }
 $apiTarget = if ($env:RIBOREG_API_TARGET) { $env:RIBOREG_API_TARGET } else { "http://127.0.0.1:$apiPort" }
 $webUri = if ($env:RIBOREG_WEB_PORT) { "http://127.0.0.1:$webPort" } elseif ($env:RIBOREG_WEB_URL) { $env:RIBOREG_WEB_URL } else { "http://127.0.0.1:$webPort" }
+$pythonExecutable = if ($env:RIBOREG_PYTHON) { (Resolve-Path -LiteralPath $env:RIBOREG_PYTHON).Path } else { (Get-Command python -ErrorAction Stop).Source }
 $previousApiTarget = $env:RIBOREG_API_TARGET
 $previousWebUrl = $env:RIBOREG_WEB_URL
 $previousPythonPath = $env:PYTHONPATH
@@ -152,11 +156,11 @@ try {
         }
     }
 
-    Start-CiService -Name 'api' -FilePath 'python' -ArgumentList @(
+    Start-CiService -Name 'api' -FilePath $pythonExecutable -ArgumentList @(
         '-m', 'uvicorn', 'riboreg_api.main:app', '--app-dir', 'apps/api/src',
         '--host', '127.0.0.1', '--port', "$apiPort"
     ) -WorkingDirectory $repoRoot
-    Start-CiService -Name 'worker' -FilePath 'python' -ArgumentList @(
+    Start-CiService -Name 'worker' -FilePath $pythonExecutable -ArgumentList @(
         '-m', 'riboreg_worker.main'
     ) -WorkingDirectory $repoRoot
     Start-CiService -Name 'web' -FilePath 'node' -ArgumentList @(
@@ -164,7 +168,7 @@ try {
     ) -WorkingDirectory (Join-Path $repoRoot 'apps/web')
 
     $apiUri = $readinessDiagnostics.api.Uri
-    $deadline = [DateTime]::UtcNow.AddSeconds(60)
+    $deadline = [DateTime]::UtcNow.AddSeconds($startupTimeoutSeconds)
     $ready = $false
     while ([DateTime]::UtcNow -lt $deadline) {
         foreach ($name in @('api', 'worker', 'web')) { Assert-CiServiceRunning -Name $name }
@@ -280,10 +284,16 @@ try {
     foreach ($process in $serviceProcesses) {
         try {
             $process.Refresh()
-            if (-not $process.HasExited) {
-                Write-Host "Stopping CI-owned process PID $($process.Id)."
-                Stop-Process -Id $process.Id -Force -ErrorAction Stop
+            $current = Get-CimInstance Win32_Process -Filter "ProcessId = $($process.Id)" -ErrorAction SilentlyContinue
+            if ($current -and $current.ExecutablePath -eq $process.Path) {
+                Write-Host "Stopping CI-owned process tree PID $($process.Id)."
+                & (Join-Path $env:SystemRoot 'System32\taskkill.exe') /PID ([string]$process.Id) /T /F | Out-Host
+                if ($LASTEXITCODE -ne 0 -and (Get-Process -Id $process.Id -ErrorAction SilentlyContinue)) {
+                    throw "taskkill failed for CI-owned PID $($process.Id) (exit $LASTEXITCODE)."
+                }
                 Wait-Process -Id $process.Id -Timeout 10 -ErrorAction SilentlyContinue
+            } elseif ($current) {
+                Write-Warning "PID $($process.Id) identity changed; did not stop it."
             }
         } catch {
             Write-Warning "Could not stop CI-owned process PID $($process.Id): $_"

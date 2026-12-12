@@ -2,13 +2,17 @@
 param(
     [switch]$SkipPythonInstall,
     [switch]$SkipWebInstall,
-    [switch]$UseExistingDatabase
+    [switch]$UseExistingDatabase,
+    [string]$DatabasePath
 )
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $runtime = Join-Path $root 'runtime-data\local'
-$database = Join-Path $runtime 'riboreg.sqlite3'
+$database = if ($DatabasePath) { $DatabasePath } elseif ($env:RIBOREG_DATABASE_PATH) { $env:RIBOREG_DATABASE_PATH } else { Join-Path $runtime 'riboreg.sqlite3' }
+$database = [IO.Path]::GetFullPath($database)
+$databaseDirectory = Split-Path -Parent $database
+$oldDatabasePath = $env:RIBOREG_DATABASE_PATH
 
 function Invoke-Checked([string]$File, [string[]]$Arguments) {
     & $File @Arguments
@@ -25,7 +29,7 @@ if ($LASTEXITCODE -ne 0 -or $nodeVersion -notmatch '^v26\.') { throw "需要 Nod
 $pnpmVersion = (& pnpm --version).Trim()
 if ($LASTEXITCODE -ne 0 -or $pnpmVersion -ne '12.25.1') { throw "需要 pnpm 12.25.1；当前版本：$pnpmVersion" }
 
-New-Item -ItemType Directory -Force -Path $runtime | Out-Null
+New-Item -ItemType Directory -Force -Path $databaseDirectory | Out-Null
 if ((Test-Path -LiteralPath $database) -and -not $UseExistingDatabase) {
     throw "本地数据库已存在，未覆盖或自动迁移：$database。检查备份后如确需升级，请显式使用 -UseExistingDatabase。"
 }
@@ -47,6 +51,7 @@ try {
     }
     Write-Output "RiboReg 本地数据库准备完成：$database"
 } finally {
-    Remove-Item Env:RIBOREG_DATABASE_PATH -ErrorAction SilentlyContinue
+    if ($null -eq $oldDatabasePath) { Remove-Item Env:RIBOREG_DATABASE_PATH -ErrorAction SilentlyContinue }
+    else { $env:RIBOREG_DATABASE_PATH = $oldDatabasePath }
     Pop-Location
 }
