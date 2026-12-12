@@ -6,6 +6,8 @@
 
 RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP 实验证据、变异影响计算和分析报告放在同一个本地工作台中。程序面向课程项目、方法演示和研究原型；它不是临床诊断工具，也不把算法预测当作实验验证。
 
+> **版本定位（2026-12-12）**：`v0.1.0-alpha.2` 是 `alpha.1` 后续的 Windows 稳定性修复预览，修复 PowerShell 安装/启动/停止/核验、Worker ready 协同和源码归档安全检查。14 文件修复提交 [b1c51fe](https://github.com/modelpiggg/RiboReg/commit/b1c51feef956bb35963692f3fef8de9b19600ff6) 已通过 [Windows CI #44](https://github.com/modelpiggg/RiboReg/actions/runs/48918222248)，并通过 [PR #4](https://github.com/modelpiggg/RiboReg/pull/4) 合并到 `main`。原 `alpha.1` 版本 [CI #41](https://github.com/modelpiggg/RiboReg/actions/runs/48552040854) / [#42](https://github.com/modelpiggg/RiboReg/actions/runs/48559716297) 的历史记录保持不变。CI 使用合成序列、PWM 与演示 PDB 验证功能路径，不代表真实 ENCODE 数据导入、真实 PDB 映射、真实人类 SNV 或实验结合结论通过了本轮验证；干净 Windows Server 2025 runner 的成功也不等同于多台 Windows 10/11 个人设备安装验收。
+
 ## 三维分子结构浏览 · Mol*
 
 **支持从 RNA 序列到三维结构的联动探索。** RiboReg 使用 Mol* 展示 PDB/mmCIF 结构，配合序列—残基映射、残基选择与三种结构表示。以下展示的是此前实际浏览器验收中使用的 **RCSB PDB 1EHZ（酵母 tRNA-Phe）**，不是人工绘制的产品概念图。
@@ -21,13 +23,7 @@ RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP �
 
 *同一真实结构的 Ball & Stick 与 Spacefill 表示；与上方 Cartoon 对应三种已验收的结构呈现方式。*
 
-![1EHZ RNA 序列与三维结构残基映射](docs/validation/screenshots/06-1EHZ-sequence-residue-mapping.png)
-
-*序列—残基映射界面。历史隔离验收记录了 1EHZ chain A 的 76/76 残基映射；截图中的上传来源字段为“未核验”，不能据此宣称产品自动认证了 PDB 来源。*
-
-> **证据边界**：上述是真实 1EHZ 结构的历史浏览器截图。当前 [Windows CI #47](https://github.com/modelpiggg/RiboReg/actions/runs/48919391023) 使用合成 PDB 验证 Mol* 交互路径，不应被表述为本轮重新完成的 1EHZ 或其他真实 PDB 验收。完整截图说明见 [截图索引](docs/validation/screenshots/README.md)。
-
-> **版本定位（2026-12-12）**：`v0.1.0-alpha.2` 是 `alpha.1` 后续的 Windows 稳定性修复预览，修复 PowerShell 安装/启动/停止/核验、Worker ready 协同和源码归档安全检查。14 文件修复提交 [b1c51fe](https://github.com/modelpiggg/RiboReg/commit/b1c51feef956bb35963692f3fef8de9b19600ff6) 已通过 [Windows CI #44](https://github.com/modelpiggg/RiboReg/actions/runs/48918222248)，并通过 [PR #4](https://github.com/modelpiggg/RiboReg/pull/4) 合并到 `main`。原 `alpha.1` 版本 [CI #41](https://github.com/modelpiggg/RiboReg/actions/runs/48552040854) / [#42](https://github.com/modelpiggg/RiboReg/actions/runs/48559716297) 的历史记录保持不变。CI 使用合成序列、PWM 与演示 PDB 验证功能路径，不代表真实 ENCODE 数据导入、真实 PDB 映射、真实人类 SNV 或实验结合结论通过了本轮验证；干净 Windows Server 2025 runner 的成功也不等同于多台 Windows 10/11 个人设备安装验收。
+> **证据边界**：以上三张为真实 1EHZ 结构的历史浏览器截图，未重新制作或替换。历史隔离验收还记录了该结构的序列—残基映射（76/76），但对应长截图存在导航栏遮挡，因此不放在 README 的主展示区。 [Windows CI #47](https://github.com/modelpiggg/RiboReg/actions/runs/48919391023) 使用合成 PDB 验证 Mol* 交互路径，不代表本轮重新完成了真实 PDB 映射验收。历史证据与截图来源见 [截图索引](docs/validation/screenshots/README.md)。
 
 ## 界面预览
 
@@ -40,8 +36,6 @@ RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP �
 ![1EHZ tRNA-Phe 序列统计](docs/validation/screenshots/02-public-tRNA-Phe-sequence-statistics.png)
 
 *RCSB PDB 1EHZ 的酵母 tRNA-Phe chain A；76 nt、GC 53.9%。修饰碱基在序列统计/MFE 中按母碱基归一。*
-
-
 
 <details>
 <summary>单任务分析报告预览（展开）</summary>
