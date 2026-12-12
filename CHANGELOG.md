@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.2
+
+Post-release reliability fixes, based on alpha.1; no new validated biological models.
+
+- Harden Windows setup/start/stop/verify scripts, port ownership and process identity checks.
+- Stabilize Worker readiness and API/Web/browser smoke orchestration.
+- Add source-archive safety verification and regression tests; tighten file exclusion rules.
+- Clarify installation, validation scope and release documentation.
+- Validation: [Windows CI #44](https://github.com/modelpiggg/RiboReg/actions/runs/48918222248), passed on the reviewed corrective commit, using synthetic demonstration inputs. This is not validation of real ENCODE imports, real PDB mapping, human SNVs, or clinical deployment.
+
 ## 0.1.0-alpha.1
 
 First public-source preview candidate.

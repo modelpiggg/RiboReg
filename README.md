@@ -1,4 +1,4 @@
-# RiboReg 0.1.0-alpha.1
+# RiboReg v0.1.0-alpha.2
 
 **面向 RNA 序列与结构分析的中文生物信息学平台**
 
@@ -6,7 +6,7 @@
 
 RiboReg 将 RNA 序列统计、二级结构预测、结构映射、公开 RBP 实验证据、变异影响计算和分析报告放在同一个本地工作台中。程序面向课程项目、方法演示和研究原型；它不是临床诊断工具，也不把算法预测当作实验验证。
 
-> **预览版说明**：`v0.1.0-alpha.1` 面向 Windows 本地安装和体验。该发布提交 `13b9c42f014b964a864f9a257af1297d4e1e05db` 的 [Windows CI #41（main）](https://github.com/modelpiggg/RiboReg/actions/runs/48552040854) 与 [Windows CI #42（发布标签）](https://github.com/modelpiggg/RiboReg/actions/runs/48559716297) 均通过干净 Windows Server 2025 runner 的依赖安装、Python 全量测试、前端测试与构建，以及 API、Worker、Web 和 Chromium 浏览器验收；RNA 统计、WebGL 探测、七模块综合 smoke 和独立报告 smoke 均通过。七模块测试使用仓库内明确标记的合成数据，不代表真实 ENCODE 数据导入或真实 PDB 映射已完成验收。CI 的干净 runner 结果不等同于已在多台 Windows 10/11 用户设备上完成安装验证。RiboReg 自有代码依 Apache-2.0 授权；第三方软件和数据仍遵循各自条款。
+> **版本定位（2026-12-12）**：`v0.1.0-alpha.2` 是 `alpha.1` 后续的 Windows 稳定性修复预览，修复 PowerShell 安装/启动/停止/核验、Worker ready 协同和源码归档安全检查。14 文件修复提交 [b1c51fe](https://github.com/modelpiggg/RiboReg/commit/b1c51feef956bb35963692f3fef8de9b19600ff6) 已通过 [Windows CI #44](https://github.com/modelpiggg/RiboReg/actions/runs/48918222248)，并通过 [PR #4](https://github.com/modelpiggg/RiboReg/pull/4) 合并到 `main`。原 `alpha.1` 版本 [CI #41](https://github.com/modelpiggg/RiboReg/actions/runs/48552040854) / [#42](https://github.com/modelpiggg/RiboReg/actions/runs/48559716297) 的历史记录保持不变。CI 使用合成序列、PWM 与演示 PDB 验证功能路径，不代表真实 ENCODE 数据导入、真实 PDB 映射、真实人类 SNV 或实验结合结论通过了本轮验证；干净 Windows Server 2025 runner 的成功也不等同于多台 Windows 10/11 个人设备安装验收。
 
 ## 界面预览
 
@@ -214,6 +214,8 @@ ENCODE 下载、PWM 输入和结构映射的细节见 `INSTALLATION_GUIDE.md` �
 
 ## 测试与构建
 
+**alpha.2 修复验证：**[Windows CI #44（修复分支）](https://github.com/modelpiggg/RiboReg/actions/runs/48918222248) 通过 Python 完整测试、前端测试与生产构建、源码包环境与私有运行数据排除核验、隔离数据库初始化及 API/Worker/Web/Playwright 浏览器 smoke。此前的 alpha.1 测试链接属于独立的历史版本，不应视作 alpha.2 的新增真实数据验证。
+
 ```powershell
 python -m pytest tests -q
 pnpm test
@@ -235,6 +237,8 @@ GitHub Actions 的 Windows CI 在干净 Windows runner 上安装依赖，运行 
 
 ## 已知限制
 
+以下限制在 alpha.2 中仍然适用；本次修复不引入新的生物学模型或临床证据。
+
 - 尚无通过完整 WGS → GRCh38 → exon/peak → 转录本 REF/ALT 核验链的真实人类 SNV 候选。
 - PWM 匹配是算法预测，不是 eCLIP 或结合实验结果。
 - 项目编辑/删除操作尚未提供。
@@ -248,3 +252,9 @@ GitHub Actions 的 Windows CI 在干净 Windows runner 上安装依赖，运行 
 ## 许可证
 
 项目自有代码采用 Apache License 2.0，见根目录 `LICENSE` 和 `NOTICE`。该许可证不覆盖第三方依赖、ENCODE/CISBP-RNA 数据或用户上传内容；具体边界见 `DEPENDENCY_LICENSES.md`、`THIRD_PARTY_NOTICES.md` 与 `DATA_SOURCES_AND_ATTRIBUTION.md`。
+
+
+## 版本与发布记录
+
+- [v0.1.0-alpha.2 修复说明](RELEASE_NOTES.md) 与 [CHANGELOG](CHANGELOG.md)；以 GitHub Releases 中实际创建的标签为正式版本标识。
+- [v0.1.0-alpha.1（历史预览版）](https://github.com/modelpiggg/RiboReg/releases/tag/v0.1.0-alpha.1)。
